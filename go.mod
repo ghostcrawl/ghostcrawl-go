@@ -1,6 +1,6 @@
 module github.com/GhostCrawl/ghostcrawl-go/v2
 
-// sdk-version: 2.4.0 (Go modules version by git tag, not an in-source constant;
+// sdk-version: 2.4.1 (Go modules version by git tag, not an in-source constant;
 // this comment line is the mechanical version-stamp gate source of truth for
 // check_version_stamp.sh — keep it in sync with the v2.4.0 tag on publish).
 go 1.26.0
