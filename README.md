@@ -5,7 +5,7 @@ Collect web data at scale — scrape, crawl, search, and extract structured data
 
 ## Install
 
-The current release is **2.4.0**, delivered as the Go module tag `v2.4.0`:
+The current release is **2.4.1**, delivered as the Go module tag `v2.4.1`:
 
 ```bash
 go get github.com/GhostCrawl/ghostcrawl-go/v2@latest

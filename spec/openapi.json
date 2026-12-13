@@ -711,6 +711,21 @@
         "title": "ClosePopupsBody",
         "type": "object"
       },
+      "ConfirmKeyRequest": {
+        "properties": {
+          "token": {
+            "maxLength": 128,
+            "minLength": 16,
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "title": "ConfirmKeyRequest",
+        "type": "object"
+      },
       "ContentRequest": {
         "description": "POST /v1/content request body, render a URL and return its content.",
         "properties": {
@@ -1569,7 +1584,7 @@
         "type": "object"
       },
       "MapBody": {
-        "description": "Firecrawl-compatible /v1/map request body. naming convention warnings for intentional camelCase).",
+        "description": "Compatible /v1/map request body. naming convention warnings for intentional camelCase).",
         "properties": {
           "ignoreSitemap": {
             "default": false,
@@ -1980,6 +1995,20 @@
         "title": "RTViewportBody",
         "type": "object"
       },
+      "RequestKeyRequest": {
+        "properties": {
+          "email": {
+            "format": "email",
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "RequestKeyRequest",
+        "type": "object"
+      },
       "RetryDeliveryResponse": {
         "description": "Response for POST /v1/webhooks/{id}/deliveries/{delivery_id}/retry (202 Accepted). The original event_id is preserved so downstream consumers can detect the retry; a fresh delivery_id is assigned for the new attempt.",
         "properties": {
@@ -2123,6 +2152,95 @@
         "additionalProperties": true,
         "description": "One per-URL scrape result inside ScrapeResult.results. Additional diagnostic members (headers, resolved_url, identity_id, result_error,.) may be present and vary by engine; the documented core fields are what every SDK reads.",
         "properties": {
+          "behavior": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pre-extraction behavior-plan outcome {planned, dispatched} (self-host lane).",
+            "title": "Behavior"
+          },
+          "captcha_cleared_by_engine": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "True when the FRESH post-solve capture verified clean (honest gate).",
+            "title": "Captcha Cleared By Engine"
+          },
+          "captcha_solved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "True when an engines-side captcha solve cleared the challenge on a fresh recapture.",
+            "title": "Captcha Solved"
+          },
+          "captcha_stages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Number of sequential clearance stages attempted (multi-stage verify pages).",
+            "title": "Captcha Stages"
+          },
+          "captcha_stop_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the solve loop stopped (e.g. cleared / budget_exhausted / unsolvable).",
+            "title": "Captcha Stop Reason"
+          },
+          "captcha_trace": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Per-stage captcha observations {stage, title, marker, clearance_issued}.",
+            "title": "Captcha Trace"
+          },
+          "captcha_unsolvable": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Unsolvable reason when the challenge could not be cleared (e.g. reputation_challenge).",
+            "title": "Captcha Unsolvable"
+          },
           "html": {
             "anyOf": [
               {
@@ -2329,6 +2447,12 @@
             "description": "Optional browser language tag (e.g. 'en-US','es-ES','de-DE'). Sets the identity's locale and language headers coherently, independent of the exit country. When omitted, the identity's default locale is used. Available on every tier.",
             "title": "Language"
           },
+          "pdf_only": {
+            "default": false,
+            "description": "When true, capture the PDF and OMIT the heavy text payload (html/markdown) from the result, the response carries only the PDF + metadata. Implies pdf capture.",
+            "title": "Pdf Only",
+            "type": "boolean"
+          },
           "profile": {
             "anyOf": [
               {
@@ -2368,6 +2492,12 @@
             "default": false,
             "description": "When true, a screenshot is captured during the fetch and returned as a base64-encoded PNG in result['screenshot']. Off by default.",
             "title": "Screenshot",
+            "type": "boolean"
+          },
+          "screenshot_only": {
+            "default": false,
+            "description": "When true, capture the screenshot and OMIT the heavy text payload (html/markdown) from the result. Implies screenshot capture.",
+            "title": "Screenshot Only",
             "type": "boolean"
           },
           "screenshot_selector": {
@@ -3528,71 +3658,6 @@
         },
         "title": "ProfileUpdateRequest",
         "type": "object"
-      },
-      "ErrorCode": {
-        "type": "string",
-        "enum": [
-          "bad_request",
-          "unauthorized",
-          "forbidden",
-          "payment_required",
-          "not_found",
-          "conflict",
-          "byo_proxy_invalid",
-          "tier_unavailable",
-          "routing_mode_incoherent_claim_os",
-          "rate_limited",
-          "quota_backend_unavailable",
-          "pool_exhausted",
-          "egress_integrity_failed",
-          "render_hung",
-          "engine_crashed",
-          "render_timeout",
-          "engine_timeout",
-          "service_unavailable",
-          "internal_error",
-          "target_http_error",
-          "navigation_failed",
-          "blocked",
-          "captcha_required",
-          "empty_content"
-        ],
-        "description": "Stable, machine-readable error code. The same vocabulary is used across every endpoint and every SDK. Codes are grouped into two channels: codes returned on a non-2xx response (a problem on our side) and codes returned inside a 200 response body (a problem reaching the target)."
-      },
-      "ResultError": {
-        "type": "object",
-        "description": "Present inside a 200 response when the request ran but the target site could not be retrieved successfully (an HTTP error from the site, a site block, a CAPTCHA, an unreachable host, or no extractable content). The result also carries `ok: false`.",
-        "properties": {
-          "code": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ErrorCode"
-              }
-            ],
-            "description": "The stable, machine-readable error code."
-          },
-          "retryable": {
-            "type": "boolean",
-            "description": "Whether retrying could succeed. For a blocked page or CAPTCHA this is `true` and means retry with a different identity; for a definitive client error from the site it is `false`.",
-            "example": false
-          },
-          "target_status": {
-            "type": "integer",
-            "nullable": true,
-            "description": "The HTTP status the target site returned, when known (for example `404` or `503`).",
-            "example": 404
-          },
-          "reason": {
-            "type": "string",
-            "nullable": true,
-            "description": "An optional sub-reason giving more detail (for example a connection or name-resolution failure when the host could not be reached).",
-            "example": "dns_error"
-          }
-        },
-        "required": [
-          "code",
-          "retryable"
-        ]
       },
       "CancelAction": {
         "additionalProperties": false,
@@ -5292,6 +5357,71 @@
         ],
         "title": "RecordingLifecycleResponse",
         "type": "object"
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "bad_request",
+          "unauthorized",
+          "forbidden",
+          "payment_required",
+          "not_found",
+          "conflict",
+          "byo_proxy_invalid",
+          "tier_unavailable",
+          "routing_mode_incoherent_claim_os",
+          "rate_limited",
+          "quota_backend_unavailable",
+          "pool_exhausted",
+          "egress_integrity_failed",
+          "render_hung",
+          "engine_crashed",
+          "render_timeout",
+          "engine_timeout",
+          "service_unavailable",
+          "internal_error",
+          "target_http_error",
+          "navigation_failed",
+          "blocked",
+          "captcha_required",
+          "empty_content"
+        ],
+        "description": "Stable, machine-readable error code. The same vocabulary is used across every endpoint and every SDK. Codes are grouped into two channels: codes returned on a non-2xx response (a problem on our side) and codes returned inside a 200 response body (a problem reaching the target)."
+      },
+      "ResultError": {
+        "type": "object",
+        "description": "Present inside a 200 response when the request ran but the target site could not be retrieved successfully (an HTTP error from the site, a site block, a CAPTCHA, an unreachable host, or no extractable content). The result also carries `ok: false`.",
+        "properties": {
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorCode"
+              }
+            ],
+            "description": "The stable, machine-readable error code."
+          },
+          "retryable": {
+            "type": "boolean",
+            "description": "Whether retrying could succeed. For a blocked page or CAPTCHA this is `true` and means retry with a different identity; for a definitive client error from the site it is `false`.",
+            "example": false
+          },
+          "target_status": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The HTTP status the target site returned, when known (for example `404` or `503`).",
+            "example": 404
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true,
+            "description": "An optional sub-reason giving more detail (for example a connection or name-resolution failure when the host could not be reached).",
+            "example": "dns_error"
+          }
+        },
+        "required": [
+          "code",
+          "retryable"
+        ]
       }
     },
     "securitySchemes": {
@@ -5404,7 +5534,7 @@
   "info": {
     "description": "The GhostCrawl web data API: scrape, crawl, search, and extract any URL with real browser engines and consistent identity profiles.",
     "title": "GhostCrawl API",
-    "version": "2.4.1"
+    "version": "2.4.2"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -5688,7 +5818,7 @@
               "application/json": {
                 "example": {
                   "expires_in_seconds": 120,
-                  "url": "wss://example.com/cdp/sess_123"
+                  "url": "wss://api.ghostcrawl.io/v1/cdp/cloud/sess_123?token=<short_ttl_token>"
                 },
                 "schema": {
                   "type": "object",
@@ -6032,7 +6162,29 @@
             "description": "Crawl run accepted."
           },
           "400": {
-            "$ref": "#/components/responses/BadRequest"
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "message"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Request body failed `CrawlRunRequest` validation (canonical error envelope)."
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
@@ -10342,6 +10494,20 @@
               "title": "Job Id",
               "type": "string"
             }
+          },
+          {
+            "description": "Long-poll hold (seconds, max 30): wait until the job leaves 'running' instead of returning immediately. Default 0 = immediate.",
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Long-poll hold (seconds, max 30): wait until the job leaves 'running' instead of returning immediately. Default 0 = immediate.",
+              "maximum": 30,
+              "minimum": 0,
+              "title": "Wait",
+              "type": "number"
+            }
           }
         ],
         "responses": {
@@ -10610,6 +10776,218 @@
           }
         ],
         "summary": "Self-host only — set the bring-your-own proxy configuration",
+        "tags": [
+          "selfhost",
+          "selfhost"
+        ]
+      }
+    },
+    "/v1/selfhost/confirm": {
+      "post": {
+        "operationId": "confirm_selfhost_key_v1_selfhost_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Confirm Selfhost Key V1 Selfhost Confirm Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "summary": "Self-host only — Confirm Selfhost Key",
+        "tags": [
+          "selfhost",
+          "selfhost"
+        ],
+        "description": "Applies to self-hosted GhostCrawl deployments only; not applicable on the managed SaaS."
+      }
+    },
+    "/v1/selfhost/confirm-new-key": {
+      "post": {
+        "description": "**Self-host deployments only.** Confirm a rotation: revoke the old key, mint the new one, email it.",
+        "operationId": "confirm_new_selfhost_key_v1_selfhost_confirm_new_key_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Confirm New Selfhost Key V1 Selfhost Confirm New Key Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "summary": "Self-host only — Confirm New Selfhost Key",
+        "tags": [
+          "selfhost",
+          "selfhost"
+        ]
+      }
+    },
+    "/v1/selfhost/request-key": {
+      "post": {
+        "operationId": "request_selfhost_key_v1_selfhost_request_key_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Request Selfhost Key V1 Selfhost Request Key Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "summary": "Self-host only — Request Selfhost Key",
+        "tags": [
+          "selfhost",
+          "selfhost"
+        ],
+        "description": "Applies to self-hosted GhostCrawl deployments only; not applicable on the managed SaaS."
+      }
+    },
+    "/v1/selfhost/request-new-key": {
+      "post": {
+        "description": "Lost/leaked key: request a replacement. Always 202, no enumeration. - A live key exists on this email: a rotation-confirm email goes out. The old key keeps working until the replacement is confirmed. - No key on this email: a \"no key here yet\" email points at /self-host. - The response is identical either way; only the email owner can tell.",
+        "operationId": "request_new_selfhost_key_v1_selfhost_request_new_key_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Request New Selfhost Key V1 Selfhost Request New Key Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "summary": "Self-host only — Request New Selfhost Key",
         "tags": [
           "selfhost",
           "selfhost"
