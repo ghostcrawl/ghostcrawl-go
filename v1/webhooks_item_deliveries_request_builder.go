@@ -4,93 +4,101 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // WebhooksItemDeliveriesRequestBuilder builds and executes requests for operations under \v1\webhooks\{webhook_id}\deliveries
 type WebhooksItemDeliveriesRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // WebhooksItemDeliveriesRequestBuilderGetQueryParameters gET /v1/webhooks/{webhook_id}/deliveries.
 type WebhooksItemDeliveriesRequestBuilderGetQueryParameters struct {
-    Created_at_from *string "uriparametername:\"created_at_from\""
-    Created_at_to *string "uriparametername:\"created_at_to\""
-    Cursor *string "uriparametername:\"cursor\""
-    Limit *int32 "uriparametername:\"limit\""
-    Tags *string "uriparametername:\"tags\""
+	Created_at_from *string "uriparametername:\"created_at_from\""
+	Created_at_to   *string "uriparametername:\"created_at_to\""
+	Cursor          *string "uriparametername:\"cursor\""
+	Limit           *int32  "uriparametername:\"limit\""
+	Tags            *string "uriparametername:\"tags\""
 }
+
 // WebhooksItemDeliveriesRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type WebhooksItemDeliveriesRequestBuilderGetRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
-    // Request query parameters
-    QueryParameters *WebhooksItemDeliveriesRequestBuilderGetQueryParameters
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request query parameters
+	QueryParameters *WebhooksItemDeliveriesRequestBuilderGetQueryParameters
 }
+
 // ByDelivery_id gets an item from the github.com/GhostCrawl/ghostcrawl-go/v2.v1.webhooks.item.deliveries.item collection
 // returns a *WebhooksItemDeliveriesWithDelivery_ItemRequestBuilder when successful
-func (m *WebhooksItemDeliveriesRequestBuilder) ByDelivery_id(delivery_id string)(*WebhooksItemDeliveriesWithDelivery_ItemRequestBuilder) {
-    urlTplParams := make(map[string]string)
-    for idx, item := range m.BaseRequestBuilder.PathParameters {
-        urlTplParams[idx] = item
-    }
-    if delivery_id != "" {
-        urlTplParams["delivery_id"] = delivery_id
-    }
-    return NewWebhooksItemDeliveriesWithDelivery_ItemRequestBuilderInternal(urlTplParams, m.BaseRequestBuilder.RequestAdapter)
+func (m *WebhooksItemDeliveriesRequestBuilder) ByDelivery_id(delivery_id string) *WebhooksItemDeliveriesWithDelivery_ItemRequestBuilder {
+	urlTplParams := make(map[string]string)
+	for idx, item := range m.BaseRequestBuilder.PathParameters {
+		urlTplParams[idx] = item
+	}
+	if delivery_id != "" {
+		urlTplParams["delivery_id"] = delivery_id
+	}
+	return NewWebhooksItemDeliveriesWithDelivery_ItemRequestBuilderInternal(urlTplParams, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // NewWebhooksItemDeliveriesRequestBuilderInternal instantiates a new WebhooksItemDeliveriesRequestBuilder and sets the default values.
-func NewWebhooksItemDeliveriesRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*WebhooksItemDeliveriesRequestBuilder) {
-    m := &WebhooksItemDeliveriesRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/webhooks/{webhook_id}/deliveries{?created_at_from*,created_at_to*,cursor*,limit*,tags*}", pathParameters),
-    }
-    return m
+func NewWebhooksItemDeliveriesRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *WebhooksItemDeliveriesRequestBuilder {
+	m := &WebhooksItemDeliveriesRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/webhooks/{webhook_id}/deliveries{?created_at_from*,created_at_to*,cursor*,limit*,tags*}", pathParameters),
+	}
+	return m
 }
+
 // NewWebhooksItemDeliveriesRequestBuilder instantiates a new WebhooksItemDeliveriesRequestBuilder and sets the default values.
-func NewWebhooksItemDeliveriesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*WebhooksItemDeliveriesRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewWebhooksItemDeliveriesRequestBuilderInternal(urlParams, requestAdapter)
+func NewWebhooksItemDeliveriesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *WebhooksItemDeliveriesRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewWebhooksItemDeliveriesRequestBuilderInternal(urlParams, requestAdapter)
 }
+
 // Get gET /v1/webhooks/{webhook_id}/deliveries.
 // returns a WebhookDeliveryListResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *WebhooksItemDeliveriesRequestBuilder) Get(ctx context.Context, requestConfiguration *WebhooksItemDeliveriesRequestBuilderGetRequestConfiguration)(ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.WebhookDeliveryListResponseable, error) {
-    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateWebhookDeliveryListResponseFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.WebhookDeliveryListResponseable), nil
+func (m *WebhooksItemDeliveriesRequestBuilder) Get(ctx context.Context, requestConfiguration *WebhooksItemDeliveriesRequestBuilderGetRequestConfiguration) (ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.WebhookDeliveryListResponseable, error) {
+	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateWebhookDeliveryListResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.WebhookDeliveryListResponseable), nil
 }
+
 // ToGetRequestInformation gET /v1/webhooks/{webhook_id}/deliveries.
 // returns a *RequestInformation when successful
-func (m *WebhooksItemDeliveriesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *WebhooksItemDeliveriesRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        if requestConfiguration.QueryParameters != nil {
-            requestInfo.AddQueryParameters(*(requestConfiguration.QueryParameters))
-        }
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    return requestInfo, nil
+func (m *WebhooksItemDeliveriesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *WebhooksItemDeliveriesRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		if requestConfiguration.QueryParameters != nil {
+			requestInfo.AddQueryParameters(*(requestConfiguration.QueryParameters))
+		}
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *WebhooksItemDeliveriesRequestBuilder when successful
-func (m *WebhooksItemDeliveriesRequestBuilder) WithUrl(rawUrl string)(*WebhooksItemDeliveriesRequestBuilder) {
-    return NewWebhooksItemDeliveriesRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *WebhooksItemDeliveriesRequestBuilder) WithUrl(rawUrl string) *WebhooksItemDeliveriesRequestBuilder {
+	return NewWebhooksItemDeliveriesRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }

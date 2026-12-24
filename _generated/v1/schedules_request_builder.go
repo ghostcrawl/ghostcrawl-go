@@ -53,10 +53,10 @@ func NewSchedulesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee2633
     urlParams["request-raw-url"] = rawUrl
     return NewSchedulesRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get list.
-// returns a UntypedNodeable when successful
+// Get list schedules in your account. Purpose: retrieve the cron schedules you have created for recurring scrapes and crawls. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: none. Request: GET /v1/schedules. Success: 200 with a JSON list of schedule objects, each with id, target URL, cron expression, and last-run status. Errors: 401 for missing credentials and 403 if your key lacks read permission. Billing: listing is free and counts as a read request. Limits: the list is scoped to your account. Data and privacy: this read-only operation returns schedule metadata from your own account; GhostCrawl retains it for the life of your account. See the Privacy Policy and Cookie Notice.
+// returns a []Schedulesable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *SchedulesRequestBuilder) Get(ctx context.Context, requestConfiguration *SchedulesRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *SchedulesRequestBuilder) Get(ctx context.Context, requestConfiguration *SchedulesRequestBuilderGetRequestConfiguration)([]Schedulesable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -64,14 +64,17 @@ func (m *SchedulesRequestBuilder) Get(ctx context.Context, requestConfiguration 
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.SendCollection(ctx, requestInfo, CreateSchedulesFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
-    if res == nil {
-        return nil, nil
+    val := make([]Schedulesable, len(res))
+    for i, v := range res {
+        if v != nil {
+            val[i] = v.(Schedulesable)
+        }
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return val, nil
 }
 // Post create a cron-triggered scrape/crawl schedule. Validations: cron_expr must parse (422 invalid_cron) job_type must be 'scrape', 'crawl', or 'change_monitor' (422 invalid_job_type) notify_webhook must be SSRF-safe HTTPS URL if provided (422 invalid_webhook) per-org count < cap (429 schedule_cap_reached) unique name per org (409 schedule_exists)
 // returns a UntypedNodeable when successful
@@ -93,7 +96,7 @@ func (m *SchedulesRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9
     }
     return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
 }
-// ToGetRequestInformation list.
+// ToGetRequestInformation list schedules in your account. Purpose: retrieve the cron schedules you have created for recurring scrapes and crawls. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: none. Request: GET /v1/schedules. Success: 200 with a JSON list of schedule objects, each with id, target URL, cron expression, and last-run status. Errors: 401 for missing credentials and 403 if your key lacks read permission. Billing: listing is free and counts as a read request. Limits: the list is scoped to your account. Data and privacy: this read-only operation returns schedule metadata from your own account; GhostCrawl retains it for the life of your account. See the Privacy Policy and Cookie Notice.
 // returns a *RequestInformation when successful
 func (m *SchedulesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *SchedulesRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

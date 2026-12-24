@@ -13,7 +13,7 @@ import (
 type WebhooksRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// WebhooksRequestBuilderGetQueryParameters cursor pagination. without it → 403.
+// WebhooksRequestBuilderGetQueryParameters list webhooks with cursor pagination. Purpose: retrieve the webhook endpoints registered in your account. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page. On the initial request omit the cursor; when a next_cursor is returned, pass it as `cursor` to fetch the following page. Errors: 401 for missing credentials and 403 if your key is not entitled to use a restricted filter (that filtered view is available only to keys with the corresponding permission). Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total": 3}, where each item is a webhook object with id, url, and event list; secrets are never returned. Billing: listing is free and counts as a read request. Limits: page size is capped; next_cursor may be empty on the last page. Data and privacy: this read-only operation returns webhook configuration from your own account; webhook secrets are never included. See the Privacy Policy and Cookie Notice.
 type WebhooksRequestBuilderGetQueryParameters struct {
     Created_at_from *string "uriparametername:\"created_at_from\""
     Created_at_to *string "uriparametername:\"created_at_to\""
@@ -62,7 +62,7 @@ func NewWebhooksRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
     urlParams["request-raw-url"] = rawUrl
     return NewWebhooksRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get cursor pagination. without it → 403.
+// Get list webhooks with cursor pagination. Purpose: retrieve the webhook endpoints registered in your account. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page. On the initial request omit the cursor; when a next_cursor is returned, pass it as `cursor` to fetch the following page. Errors: 401 for missing credentials and 403 if your key is not entitled to use a restricted filter (that filtered view is available only to keys with the corresponding permission). Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total": 3}, where each item is a webhook object with id, url, and event list; secrets are never returned. Billing: listing is free and counts as a read request. Limits: page size is capped; next_cursor may be empty on the last page. Data and privacy: this read-only operation returns webhook configuration from your own account; webhook secrets are never included. See the Privacy Policy and Cookie Notice.
 // returns a WebhookListResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
 func (m *WebhooksRequestBuilder) Get(ctx context.Context, requestConfiguration *WebhooksRequestBuilderGetRequestConfiguration)(ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.WebhookListResponseable, error) {
@@ -102,7 +102,7 @@ func (m *WebhooksRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9d
     }
     return res.(ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.WebhookCreateResponseable), nil
 }
-// ToGetRequestInformation cursor pagination. without it → 403.
+// ToGetRequestInformation list webhooks with cursor pagination. Purpose: retrieve the webhook endpoints registered in your account. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page. On the initial request omit the cursor; when a next_cursor is returned, pass it as `cursor` to fetch the following page. Errors: 401 for missing credentials and 403 if your key is not entitled to use a restricted filter (that filtered view is available only to keys with the corresponding permission). Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total": 3}, where each item is a webhook object with id, url, and event list; secrets are never returned. Billing: listing is free and counts as a read request. Limits: page size is capped; next_cursor may be empty on the last page. Data and privacy: this read-only operation returns webhook configuration from your own account; webhook secrets are never included. See the Privacy Policy and Cookie Notice.
 // returns a *RequestInformation when successful
 func (m *WebhooksRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *WebhooksRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

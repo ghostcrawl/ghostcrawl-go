@@ -14,7 +14,7 @@ import (
 type DatasetsRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// DatasetsRequestBuilderGetQueryParameters cursor pagination. (created_at, id) base64 tuple; created_at_from > created_at_to → 400 (not 422).
+// DatasetsRequestBuilderGetQueryParameters list datasets with cursor pagination. Purpose: retrieve the datasets stored in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/datasets?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 4}, where each item is a dataset object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns dataset metadata from your own account; a dataset you saved is retained until you delete it. See the Privacy Policy and Cookie Notice.
 type DatasetsRequestBuilderGetQueryParameters struct {
     Created_at_from *string "uriparametername:\"created_at_from\""
     Created_at_to *string "uriparametername:\"created_at_to\""
@@ -63,10 +63,11 @@ func NewDatasetsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
     urlParams["request-raw-url"] = rawUrl
     return NewDatasetsRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get cursor pagination. (created_at, id) base64 tuple; created_at_from > created_at_to → 400 (not 422).
-// returns a UntypedNodeable when successful
+// Get list datasets with cursor pagination. Purpose: retrieve the datasets stored in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/datasets?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 4}, where each item is a dataset object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns dataset metadata from your own account; a dataset you saved is retained until you delete it. See the Privacy Policy and Cookie Notice.
+// Deprecated: This method is obsolete. Use GetAsDatasetsGetResponse instead.
+// returns a DatasetsResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *DatasetsRequestBuilder) Get(ctx context.Context, requestConfiguration *DatasetsRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *DatasetsRequestBuilder) Get(ctx context.Context, requestConfiguration *DatasetsRequestBuilderGetRequestConfiguration)(DatasetsResponseable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -74,14 +75,34 @@ func (m *DatasetsRequestBuilder) Get(ctx context.Context, requestConfiguration *
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateDatasetsResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(DatasetsResponseable), nil
+}
+// GetAsDatasetsGetResponse list datasets with cursor pagination. Purpose: retrieve the datasets stored in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/datasets?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 4}, where each item is a dataset object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns dataset metadata from your own account; a dataset you saved is retained until you delete it. See the Privacy Policy and Cookie Notice.
+// returns a DatasetsGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *DatasetsRequestBuilder) GetAsDatasetsGetResponse(ctx context.Context, requestConfiguration *DatasetsRequestBuilderGetRequestConfiguration)(DatasetsGetResponseable, error) {
+    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateDatasetsGetResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(DatasetsGetResponseable), nil
 }
 // Post register a new dataset sink. Credentials are stored encrypted and are never returned in the response. Duplicate names return 400 dataset_name_conflict. Success returns 201 with dataset metadata.
 // returns a UntypedNodeable when successful
@@ -103,7 +124,7 @@ func (m *DatasetsRequestBuilder) Post(ctx context.Context, body DatasetsPostRequ
     }
     return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
 }
-// ToGetRequestInformation cursor pagination. (created_at, id) base64 tuple; created_at_from > created_at_to → 400 (not 422).
+// ToGetRequestInformation list datasets with cursor pagination. Purpose: retrieve the datasets stored in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/datasets?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 4}, where each item is a dataset object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns dataset metadata from your own account; a dataset you saved is retained until you delete it. See the Privacy Policy and Cookie Notice.
 // returns a *RequestInformation when successful
 func (m *DatasetsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *DatasetsRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

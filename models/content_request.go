@@ -4,739 +4,966 @@
 package models
 
 import (
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 // ContentRequest pOST /v1/content request body, render a URL and return its content.
 type ContentRequest struct {
-    // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additionalData map[string]any
-    // Engine override (content works on every engine).
-    engine *ContentRequest_engine
-    // Content format: rendered post-JS 'html' (default) or 'markdown'.
-    format *ContentRequest_format
-    // Re-use a persisted identity.
-    identity ContentRequest_ContentRequest_identityable
-    // Two-letter country code to pin the exit country.
-    identity_country ContentRequest_ContentRequest_identity_countryable
-    // Inline identity specification.
-    identity_spec i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-    // Browser language tag override (e.g. 'en-US').
-    language ContentRequest_ContentRequest_languageable
-    // Named persistent profile.
-    profile ContentRequest_ContentRequest_profileable
-    // Override proxy URL for this request.
-    proxy ContentRequest_ContentRequest_proxyable
-    // URL to render and return content for.
-    url *string
+	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+	additionalData map[string]any
+	// Engine override (content works on every engine).
+	engine *ContentRequest_engine
+	// Content format: rendered post-JS 'html' (default) or 'markdown'.
+	format *ContentRequest_format
+	// Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
+	geo_force *bool
+	// Re-use a persisted identity.
+	identity ContentRequest_ContentRequest_identityable
+	// Two-letter country code to pin the exit country.
+	identity_country ContentRequest_ContentRequest_identity_countryable
+	// Inline identity specification.
+	identity_spec i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// Browser language tag override (e.g. 'en-US').
+	language ContentRequest_ContentRequest_languageable
+	// Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+	max_credits ContentRequest_ContentRequest_max_creditsable
+	// Named persistent profile.
+	profile ContentRequest_ContentRequest_profileable
+	// Override proxy URL for this request.
+	proxy ContentRequest_ContentRequest_proxyable
+	// URL to render and return content for.
+	url *string
 }
+
 // ContentRequest_ContentRequest_identity composed type wrapper for classes ContentRequest_identityMember1able, string
 type ContentRequest_ContentRequest_identity struct {
-    // Composed type representation for type ContentRequest_identityMember1able
-    contentRequest_identityMember1 ContentRequest_identityMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ContentRequest_identityMember1able
+	contentRequest_identityMember1 ContentRequest_identityMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewContentRequest_ContentRequest_identity instantiates a new ContentRequest_ContentRequest_identity and sets the default values.
-func NewContentRequest_ContentRequest_identity()(*ContentRequest_ContentRequest_identity) {
-    m := &ContentRequest_ContentRequest_identity{
-    }
-    return m
+func NewContentRequest_ContentRequest_identity() *ContentRequest_ContentRequest_identity {
+	m := &ContentRequest_ContentRequest_identity{}
+	return m
 }
+
 // CreateContentRequest_ContentRequest_identityFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateContentRequest_ContentRequest_identityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewContentRequest_ContentRequest_identity()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateContentRequest_identityMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ContentRequest_identityMember1able); ok {
-                result.SetContentRequestIdentityMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateContentRequest_ContentRequest_identityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewContentRequest_ContentRequest_identity()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateContentRequest_identityMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ContentRequest_identityMember1able); ok {
+				result.SetContentRequestIdentityMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetContentRequestIdentityMember1 gets the ContentRequest_identityMember1 property value. Composed type representation for type ContentRequest_identityMember1able
 // returns a ContentRequest_identityMember1able when successful
-func (m *ContentRequest_ContentRequest_identity) GetContentRequestIdentityMember1()(ContentRequest_identityMember1able) {
-    return m.contentRequest_identityMember1
+func (m *ContentRequest_ContentRequest_identity) GetContentRequestIdentityMember1() ContentRequest_identityMember1able {
+	return m.contentRequest_identityMember1
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ContentRequest_ContentRequest_identity) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest_ContentRequest_identity) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ContentRequest_ContentRequest_identity) GetIsComposedType()(bool) {
-    return true
+func (m *ContentRequest_ContentRequest_identity) GetIsComposedType() bool {
+	return true
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ContentRequest_ContentRequest_identity) GetString()(*string) {
-    return m.string
+func (m *ContentRequest_ContentRequest_identity) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ContentRequest_ContentRequest_identity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetContentRequestIdentityMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetContentRequestIdentityMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ContentRequest_ContentRequest_identity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetContentRequestIdentityMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetContentRequestIdentityMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetContentRequestIdentityMember1 sets the ContentRequest_identityMember1 property value. Composed type representation for type ContentRequest_identityMember1able
-func (m *ContentRequest_ContentRequest_identity) SetContentRequestIdentityMember1(value ContentRequest_identityMember1able)() {
-    m.contentRequest_identityMember1 = value
+func (m *ContentRequest_ContentRequest_identity) SetContentRequestIdentityMember1(value ContentRequest_identityMember1able) {
+	m.contentRequest_identityMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ContentRequest_ContentRequest_identity) SetString(value *string)() {
-    m.string = value
+func (m *ContentRequest_ContentRequest_identity) SetString(value *string) {
+	m.string = value
 }
+
 // ContentRequest_ContentRequest_identity_country composed type wrapper for classes ContentRequest_identity_countryMember1able, string
 type ContentRequest_ContentRequest_identity_country struct {
-    // Composed type representation for type ContentRequest_identity_countryMember1able
-    contentRequest_identity_countryMember1 ContentRequest_identity_countryMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ContentRequest_identity_countryMember1able
+	contentRequest_identity_countryMember1 ContentRequest_identity_countryMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewContentRequest_ContentRequest_identity_country instantiates a new ContentRequest_ContentRequest_identity_country and sets the default values.
-func NewContentRequest_ContentRequest_identity_country()(*ContentRequest_ContentRequest_identity_country) {
-    m := &ContentRequest_ContentRequest_identity_country{
-    }
-    return m
+func NewContentRequest_ContentRequest_identity_country() *ContentRequest_ContentRequest_identity_country {
+	m := &ContentRequest_ContentRequest_identity_country{}
+	return m
 }
+
 // CreateContentRequest_ContentRequest_identity_countryFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateContentRequest_ContentRequest_identity_countryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewContentRequest_ContentRequest_identity_country()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateContentRequest_identity_countryMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ContentRequest_identity_countryMember1able); ok {
-                result.SetContentRequestIdentityCountryMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateContentRequest_ContentRequest_identity_countryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewContentRequest_ContentRequest_identity_country()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateContentRequest_identity_countryMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ContentRequest_identity_countryMember1able); ok {
+				result.SetContentRequestIdentityCountryMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetContentRequestIdentityCountryMember1 gets the ContentRequest_identity_countryMember1 property value. Composed type representation for type ContentRequest_identity_countryMember1able
 // returns a ContentRequest_identity_countryMember1able when successful
-func (m *ContentRequest_ContentRequest_identity_country) GetContentRequestIdentityCountryMember1()(ContentRequest_identity_countryMember1able) {
-    return m.contentRequest_identity_countryMember1
+func (m *ContentRequest_ContentRequest_identity_country) GetContentRequestIdentityCountryMember1() ContentRequest_identity_countryMember1able {
+	return m.contentRequest_identity_countryMember1
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ContentRequest_ContentRequest_identity_country) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest_ContentRequest_identity_country) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ContentRequest_ContentRequest_identity_country) GetIsComposedType()(bool) {
-    return true
+func (m *ContentRequest_ContentRequest_identity_country) GetIsComposedType() bool {
+	return true
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ContentRequest_ContentRequest_identity_country) GetString()(*string) {
-    return m.string
+func (m *ContentRequest_ContentRequest_identity_country) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ContentRequest_ContentRequest_identity_country) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetContentRequestIdentityCountryMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetContentRequestIdentityCountryMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ContentRequest_ContentRequest_identity_country) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetContentRequestIdentityCountryMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetContentRequestIdentityCountryMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetContentRequestIdentityCountryMember1 sets the ContentRequest_identity_countryMember1 property value. Composed type representation for type ContentRequest_identity_countryMember1able
-func (m *ContentRequest_ContentRequest_identity_country) SetContentRequestIdentityCountryMember1(value ContentRequest_identity_countryMember1able)() {
-    m.contentRequest_identity_countryMember1 = value
+func (m *ContentRequest_ContentRequest_identity_country) SetContentRequestIdentityCountryMember1(value ContentRequest_identity_countryMember1able) {
+	m.contentRequest_identity_countryMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ContentRequest_ContentRequest_identity_country) SetString(value *string)() {
-    m.string = value
+func (m *ContentRequest_ContentRequest_identity_country) SetString(value *string) {
+	m.string = value
 }
+
 // ContentRequest_ContentRequest_language composed type wrapper for classes ContentRequest_languageMember1able, string
 type ContentRequest_ContentRequest_language struct {
-    // Composed type representation for type ContentRequest_languageMember1able
-    contentRequest_languageMember1 ContentRequest_languageMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ContentRequest_languageMember1able
+	contentRequest_languageMember1 ContentRequest_languageMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewContentRequest_ContentRequest_language instantiates a new ContentRequest_ContentRequest_language and sets the default values.
-func NewContentRequest_ContentRequest_language()(*ContentRequest_ContentRequest_language) {
-    m := &ContentRequest_ContentRequest_language{
-    }
-    return m
+func NewContentRequest_ContentRequest_language() *ContentRequest_ContentRequest_language {
+	m := &ContentRequest_ContentRequest_language{}
+	return m
 }
+
 // CreateContentRequest_ContentRequest_languageFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateContentRequest_ContentRequest_languageFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewContentRequest_ContentRequest_language()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateContentRequest_languageMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ContentRequest_languageMember1able); ok {
-                result.SetContentRequestLanguageMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateContentRequest_ContentRequest_languageFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewContentRequest_ContentRequest_language()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateContentRequest_languageMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ContentRequest_languageMember1able); ok {
+				result.SetContentRequestLanguageMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetContentRequestLanguageMember1 gets the ContentRequest_languageMember1 property value. Composed type representation for type ContentRequest_languageMember1able
 // returns a ContentRequest_languageMember1able when successful
-func (m *ContentRequest_ContentRequest_language) GetContentRequestLanguageMember1()(ContentRequest_languageMember1able) {
-    return m.contentRequest_languageMember1
+func (m *ContentRequest_ContentRequest_language) GetContentRequestLanguageMember1() ContentRequest_languageMember1able {
+	return m.contentRequest_languageMember1
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ContentRequest_ContentRequest_language) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest_ContentRequest_language) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ContentRequest_ContentRequest_language) GetIsComposedType()(bool) {
-    return true
+func (m *ContentRequest_ContentRequest_language) GetIsComposedType() bool {
+	return true
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ContentRequest_ContentRequest_language) GetString()(*string) {
-    return m.string
+func (m *ContentRequest_ContentRequest_language) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ContentRequest_ContentRequest_language) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetContentRequestLanguageMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetContentRequestLanguageMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ContentRequest_ContentRequest_language) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetContentRequestLanguageMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetContentRequestLanguageMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetContentRequestLanguageMember1 sets the ContentRequest_languageMember1 property value. Composed type representation for type ContentRequest_languageMember1able
-func (m *ContentRequest_ContentRequest_language) SetContentRequestLanguageMember1(value ContentRequest_languageMember1able)() {
-    m.contentRequest_languageMember1 = value
+func (m *ContentRequest_ContentRequest_language) SetContentRequestLanguageMember1(value ContentRequest_languageMember1able) {
+	m.contentRequest_languageMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ContentRequest_ContentRequest_language) SetString(value *string)() {
-    m.string = value
+func (m *ContentRequest_ContentRequest_language) SetString(value *string) {
+	m.string = value
 }
+
+// ContentRequest_ContentRequest_max_credits composed type wrapper for classes ContentRequest_max_creditsMember1able, float64
+type ContentRequest_ContentRequest_max_credits struct {
+	// Composed type representation for type ContentRequest_max_creditsMember1able
+	contentRequest_max_creditsMember1 ContentRequest_max_creditsMember1able
+	// Composed type representation for type float64
+	double *float64
+}
+
+// NewContentRequest_ContentRequest_max_credits instantiates a new ContentRequest_ContentRequest_max_credits and sets the default values.
+func NewContentRequest_ContentRequest_max_credits() *ContentRequest_ContentRequest_max_credits {
+	m := &ContentRequest_ContentRequest_max_credits{}
+	return m
+}
+
+// CreateContentRequest_ContentRequest_max_creditsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateContentRequest_ContentRequest_max_creditsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewContentRequest_ContentRequest_max_credits()
+	if parseNode != nil {
+		if val, err := parseNode.GetFloat64Value(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetDouble(val)
+		} else if val, err := parseNode.GetObjectValue(CreateContentRequest_max_creditsMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ContentRequest_max_creditsMember1able); ok {
+				result.SetContentRequestMaxCreditsMember1(cast)
+			}
+		}
+	}
+	return result, nil
+}
+
+// GetContentRequestMaxCreditsMember1 gets the ContentRequest_max_creditsMember1 property value. Composed type representation for type ContentRequest_max_creditsMember1able
+// returns a ContentRequest_max_creditsMember1able when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetContentRequestMaxCreditsMember1() ContentRequest_max_creditsMember1able {
+	return m.contentRequest_max_creditsMember1
+}
+
+// GetDouble gets the double property value. Composed type representation for type float64
+// returns a *float64 when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetDouble() *float64 {
+	return m.double
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetIsComposedType() bool {
+	return true
+}
+
+// Serialize serializes information the current object
+func (m *ContentRequest_ContentRequest_max_credits) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetDouble() != nil {
+		err := writer.WriteFloat64Value("", m.GetDouble())
+		if err != nil {
+			return err
+		}
+	} else if m.GetContentRequestMaxCreditsMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetContentRequestMaxCreditsMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetContentRequestMaxCreditsMember1 sets the ContentRequest_max_creditsMember1 property value. Composed type representation for type ContentRequest_max_creditsMember1able
+func (m *ContentRequest_ContentRequest_max_credits) SetContentRequestMaxCreditsMember1(value ContentRequest_max_creditsMember1able) {
+	m.contentRequest_max_creditsMember1 = value
+}
+
+// SetDouble sets the double property value. Composed type representation for type float64
+func (m *ContentRequest_ContentRequest_max_credits) SetDouble(value *float64) {
+	m.double = value
+}
+
 // ContentRequest_ContentRequest_profile composed type wrapper for classes ContentRequest_profileMember1able, string
 type ContentRequest_ContentRequest_profile struct {
-    // Composed type representation for type ContentRequest_profileMember1able
-    contentRequest_profileMember1 ContentRequest_profileMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ContentRequest_profileMember1able
+	contentRequest_profileMember1 ContentRequest_profileMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewContentRequest_ContentRequest_profile instantiates a new ContentRequest_ContentRequest_profile and sets the default values.
-func NewContentRequest_ContentRequest_profile()(*ContentRequest_ContentRequest_profile) {
-    m := &ContentRequest_ContentRequest_profile{
-    }
-    return m
+func NewContentRequest_ContentRequest_profile() *ContentRequest_ContentRequest_profile {
+	m := &ContentRequest_ContentRequest_profile{}
+	return m
 }
+
 // CreateContentRequest_ContentRequest_profileFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateContentRequest_ContentRequest_profileFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewContentRequest_ContentRequest_profile()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateContentRequest_profileMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ContentRequest_profileMember1able); ok {
-                result.SetContentRequestProfileMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateContentRequest_ContentRequest_profileFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewContentRequest_ContentRequest_profile()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateContentRequest_profileMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ContentRequest_profileMember1able); ok {
+				result.SetContentRequestProfileMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetContentRequestProfileMember1 gets the ContentRequest_profileMember1 property value. Composed type representation for type ContentRequest_profileMember1able
 // returns a ContentRequest_profileMember1able when successful
-func (m *ContentRequest_ContentRequest_profile) GetContentRequestProfileMember1()(ContentRequest_profileMember1able) {
-    return m.contentRequest_profileMember1
+func (m *ContentRequest_ContentRequest_profile) GetContentRequestProfileMember1() ContentRequest_profileMember1able {
+	return m.contentRequest_profileMember1
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ContentRequest_ContentRequest_profile) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest_ContentRequest_profile) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ContentRequest_ContentRequest_profile) GetIsComposedType()(bool) {
-    return true
+func (m *ContentRequest_ContentRequest_profile) GetIsComposedType() bool {
+	return true
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ContentRequest_ContentRequest_profile) GetString()(*string) {
-    return m.string
+func (m *ContentRequest_ContentRequest_profile) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ContentRequest_ContentRequest_profile) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetContentRequestProfileMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetContentRequestProfileMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ContentRequest_ContentRequest_profile) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetContentRequestProfileMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetContentRequestProfileMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetContentRequestProfileMember1 sets the ContentRequest_profileMember1 property value. Composed type representation for type ContentRequest_profileMember1able
-func (m *ContentRequest_ContentRequest_profile) SetContentRequestProfileMember1(value ContentRequest_profileMember1able)() {
-    m.contentRequest_profileMember1 = value
+func (m *ContentRequest_ContentRequest_profile) SetContentRequestProfileMember1(value ContentRequest_profileMember1able) {
+	m.contentRequest_profileMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ContentRequest_ContentRequest_profile) SetString(value *string)() {
-    m.string = value
+func (m *ContentRequest_ContentRequest_profile) SetString(value *string) {
+	m.string = value
 }
+
 // ContentRequest_ContentRequest_proxy composed type wrapper for classes ContentRequest_proxyMember1able, string
 type ContentRequest_ContentRequest_proxy struct {
-    // Composed type representation for type ContentRequest_proxyMember1able
-    contentRequest_proxyMember1 ContentRequest_proxyMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ContentRequest_proxyMember1able
+	contentRequest_proxyMember1 ContentRequest_proxyMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewContentRequest_ContentRequest_proxy instantiates a new ContentRequest_ContentRequest_proxy and sets the default values.
-func NewContentRequest_ContentRequest_proxy()(*ContentRequest_ContentRequest_proxy) {
-    m := &ContentRequest_ContentRequest_proxy{
-    }
-    return m
+func NewContentRequest_ContentRequest_proxy() *ContentRequest_ContentRequest_proxy {
+	m := &ContentRequest_ContentRequest_proxy{}
+	return m
 }
+
 // CreateContentRequest_ContentRequest_proxyFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateContentRequest_ContentRequest_proxyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewContentRequest_ContentRequest_proxy()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateContentRequest_proxyMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ContentRequest_proxyMember1able); ok {
-                result.SetContentRequestProxyMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateContentRequest_ContentRequest_proxyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewContentRequest_ContentRequest_proxy()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateContentRequest_proxyMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ContentRequest_proxyMember1able); ok {
+				result.SetContentRequestProxyMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetContentRequestProxyMember1 gets the ContentRequest_proxyMember1 property value. Composed type representation for type ContentRequest_proxyMember1able
 // returns a ContentRequest_proxyMember1able when successful
-func (m *ContentRequest_ContentRequest_proxy) GetContentRequestProxyMember1()(ContentRequest_proxyMember1able) {
-    return m.contentRequest_proxyMember1
+func (m *ContentRequest_ContentRequest_proxy) GetContentRequestProxyMember1() ContentRequest_proxyMember1able {
+	return m.contentRequest_proxyMember1
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ContentRequest_ContentRequest_proxy) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest_ContentRequest_proxy) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ContentRequest_ContentRequest_proxy) GetIsComposedType()(bool) {
-    return true
+func (m *ContentRequest_ContentRequest_proxy) GetIsComposedType() bool {
+	return true
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ContentRequest_ContentRequest_proxy) GetString()(*string) {
-    return m.string
+func (m *ContentRequest_ContentRequest_proxy) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ContentRequest_ContentRequest_proxy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetContentRequestProxyMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetContentRequestProxyMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ContentRequest_ContentRequest_proxy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetContentRequestProxyMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetContentRequestProxyMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetContentRequestProxyMember1 sets the ContentRequest_proxyMember1 property value. Composed type representation for type ContentRequest_proxyMember1able
-func (m *ContentRequest_ContentRequest_proxy) SetContentRequestProxyMember1(value ContentRequest_proxyMember1able)() {
-    m.contentRequest_proxyMember1 = value
+func (m *ContentRequest_ContentRequest_proxy) SetContentRequestProxyMember1(value ContentRequest_proxyMember1able) {
+	m.contentRequest_proxyMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ContentRequest_ContentRequest_proxy) SetString(value *string)() {
-    m.string = value
+func (m *ContentRequest_ContentRequest_proxy) SetString(value *string) {
+	m.string = value
 }
+
 type ContentRequest_ContentRequest_identity_countryable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetContentRequestIdentityCountryMember1()(ContentRequest_identity_countryMember1able)
-    GetString()(*string)
-    SetContentRequestIdentityCountryMember1(value ContentRequest_identity_countryMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentRequestIdentityCountryMember1() ContentRequest_identity_countryMember1able
+	GetString() *string
+	SetContentRequestIdentityCountryMember1(value ContentRequest_identity_countryMember1able)
+	SetString(value *string)
 }
 type ContentRequest_ContentRequest_identityable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetContentRequestIdentityMember1()(ContentRequest_identityMember1able)
-    GetString()(*string)
-    SetContentRequestIdentityMember1(value ContentRequest_identityMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentRequestIdentityMember1() ContentRequest_identityMember1able
+	GetString() *string
+	SetContentRequestIdentityMember1(value ContentRequest_identityMember1able)
+	SetString(value *string)
 }
 type ContentRequest_ContentRequest_languageable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetContentRequestLanguageMember1()(ContentRequest_languageMember1able)
-    GetString()(*string)
-    SetContentRequestLanguageMember1(value ContentRequest_languageMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentRequestLanguageMember1() ContentRequest_languageMember1able
+	GetString() *string
+	SetContentRequestLanguageMember1(value ContentRequest_languageMember1able)
+	SetString(value *string)
+}
+type ContentRequest_ContentRequest_max_creditsable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentRequestMaxCreditsMember1() ContentRequest_max_creditsMember1able
+	GetDouble() *float64
+	SetContentRequestMaxCreditsMember1(value ContentRequest_max_creditsMember1able)
+	SetDouble(value *float64)
 }
 type ContentRequest_ContentRequest_profileable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetContentRequestProfileMember1()(ContentRequest_profileMember1able)
-    GetString()(*string)
-    SetContentRequestProfileMember1(value ContentRequest_profileMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentRequestProfileMember1() ContentRequest_profileMember1able
+	GetString() *string
+	SetContentRequestProfileMember1(value ContentRequest_profileMember1able)
+	SetString(value *string)
 }
 type ContentRequest_ContentRequest_proxyable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetContentRequestProxyMember1()(ContentRequest_proxyMember1able)
-    GetString()(*string)
-    SetContentRequestProxyMember1(value ContentRequest_proxyMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentRequestProxyMember1() ContentRequest_proxyMember1able
+	GetString() *string
+	SetContentRequestProxyMember1(value ContentRequest_proxyMember1able)
+	SetString(value *string)
 }
+
 // NewContentRequest instantiates a new ContentRequest and sets the default values.
-func NewContentRequest()(*ContentRequest) {
-    m := &ContentRequest{
-    }
-    m.SetAdditionalData(make(map[string]any))
-    engineValue := AUTO_CONTENTREQUEST_ENGINE
-    m.SetEngine(&engineValue)
-    formatValue := HTML_CONTENTREQUEST_FORMAT
-    m.SetFormat(&formatValue)
-    return m
+func NewContentRequest() *ContentRequest {
+	m := &ContentRequest{}
+	m.SetAdditionalData(make(map[string]any))
+	engineValue := AUTO_CONTENTREQUEST_ENGINE
+	m.SetEngine(&engineValue)
+	formatValue := HTML_CONTENTREQUEST_FORMAT
+	m.SetFormat(&formatValue)
+	geo_forceValue := false
+	m.SetGeoForce(&geo_forceValue)
+	return m
 }
+
 // CreateContentRequestFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateContentRequestFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewContentRequest(), nil
+func CreateContentRequestFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewContentRequest(), nil
 }
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *ContentRequest) GetAdditionalData()(map[string]any) {
-    return m.additionalData
+func (m *ContentRequest) GetAdditionalData() map[string]any {
+	return m.additionalData
 }
+
 // GetEngine gets the engine property value. Engine override (content works on every engine).
 // returns a *ContentRequest_engine when successful
-func (m *ContentRequest) GetEngine()(*ContentRequest_engine) {
-    return m.engine
+func (m *ContentRequest) GetEngine() *ContentRequest_engine {
+	return m.engine
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ContentRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["engine"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetEnumValue(ParseContentRequest_engine)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetEngine(val.(*ContentRequest_engine))
-        }
-        return nil
-    }
-    res["format"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetEnumValue(ParseContentRequest_format)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetFormat(val.(*ContentRequest_format))
-        }
-        return nil
-    }
-    res["identity"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_identityFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetIdentity(val.(ContentRequest_ContentRequest_identityable))
-        }
-        return nil
-    }
-    res["identity_country"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_identity_countryFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetIdentityCountry(val.(ContentRequest_ContentRequest_identity_countryable))
-        }
-        return nil
-    }
-    res["identity_spec"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetIdentitySpec(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-        }
-        return nil
-    }
-    res["language"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_languageFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetLanguage(val.(ContentRequest_ContentRequest_languageable))
-        }
-        return nil
-    }
-    res["profile"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_profileFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetProfile(val.(ContentRequest_ContentRequest_profileable))
-        }
-        return nil
-    }
-    res["proxy"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_proxyFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetProxy(val.(ContentRequest_ContentRequest_proxyable))
-        }
-        return nil
-    }
-    res["url"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetUrl(val)
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["engine"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseContentRequest_engine)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEngine(val.(*ContentRequest_engine))
+		}
+		return nil
+	}
+	res["format"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseContentRequest_format)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFormat(val.(*ContentRequest_format))
+		}
+		return nil
+	}
+	res["geo_force"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetGeoForce(val)
+		}
+		return nil
+	}
+	res["identity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_identityFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentity(val.(ContentRequest_ContentRequest_identityable))
+		}
+		return nil
+	}
+	res["identity_country"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_identity_countryFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentityCountry(val.(ContentRequest_ContentRequest_identity_countryable))
+		}
+		return nil
+	}
+	res["identity_spec"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentitySpec(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["language"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_languageFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLanguage(val.(ContentRequest_ContentRequest_languageable))
+		}
+		return nil
+	}
+	res["max_credits"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_max_creditsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMaxCredits(val.(ContentRequest_ContentRequest_max_creditsable))
+		}
+		return nil
+	}
+	res["profile"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_profileFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetProfile(val.(ContentRequest_ContentRequest_profileable))
+		}
+		return nil
+	}
+	res["proxy"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_proxyFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetProxy(val.(ContentRequest_ContentRequest_proxyable))
+		}
+		return nil
+	}
+	res["url"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUrl(val)
+		}
+		return nil
+	}
+	return res
 }
+
 // GetFormat gets the format property value. Content format: rendered post-JS 'html' (default) or 'markdown'.
 // returns a *ContentRequest_format when successful
-func (m *ContentRequest) GetFormat()(*ContentRequest_format) {
-    return m.format
+func (m *ContentRequest) GetFormat() *ContentRequest_format {
+	return m.format
 }
+
+// GetGeoForce gets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
+// returns a *bool when successful
+func (m *ContentRequest) GetGeoForce() *bool {
+	return m.geo_force
+}
+
 // GetIdentity gets the identity property value. Re-use a persisted identity.
 // returns a ContentRequest_ContentRequest_identityable when successful
-func (m *ContentRequest) GetIdentity()(ContentRequest_ContentRequest_identityable) {
-    return m.identity
+func (m *ContentRequest) GetIdentity() ContentRequest_ContentRequest_identityable {
+	return m.identity
 }
+
 // GetIdentityCountry gets the identity_country property value. Two-letter country code to pin the exit country.
 // returns a ContentRequest_ContentRequest_identity_countryable when successful
-func (m *ContentRequest) GetIdentityCountry()(ContentRequest_ContentRequest_identity_countryable) {
-    return m.identity_country
+func (m *ContentRequest) GetIdentityCountry() ContentRequest_ContentRequest_identity_countryable {
+	return m.identity_country
 }
+
 // GetIdentitySpec gets the identity_spec property value. Inline identity specification.
 // returns a UntypedNodeable when successful
-func (m *ContentRequest) GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-    return m.identity_spec
+func (m *ContentRequest) GetIdentitySpec() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.identity_spec
 }
+
 // GetLanguage gets the language property value. Browser language tag override (e.g. 'en-US').
 // returns a ContentRequest_ContentRequest_languageable when successful
-func (m *ContentRequest) GetLanguage()(ContentRequest_ContentRequest_languageable) {
-    return m.language
+func (m *ContentRequest) GetLanguage() ContentRequest_ContentRequest_languageable {
+	return m.language
 }
+
+// GetMaxCredits gets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+// returns a ContentRequest_ContentRequest_max_creditsable when successful
+func (m *ContentRequest) GetMaxCredits() ContentRequest_ContentRequest_max_creditsable {
+	return m.max_credits
+}
+
 // GetProfile gets the profile property value. Named persistent profile.
 // returns a ContentRequest_ContentRequest_profileable when successful
-func (m *ContentRequest) GetProfile()(ContentRequest_ContentRequest_profileable) {
-    return m.profile
+func (m *ContentRequest) GetProfile() ContentRequest_ContentRequest_profileable {
+	return m.profile
 }
+
 // GetProxy gets the proxy property value. Override proxy URL for this request.
 // returns a ContentRequest_ContentRequest_proxyable when successful
-func (m *ContentRequest) GetProxy()(ContentRequest_ContentRequest_proxyable) {
-    return m.proxy
+func (m *ContentRequest) GetProxy() ContentRequest_ContentRequest_proxyable {
+	return m.proxy
 }
+
 // GetUrl gets the url property value. URL to render and return content for.
 // returns a *string when successful
-func (m *ContentRequest) GetUrl()(*string) {
-    return m.url
+func (m *ContentRequest) GetUrl() *string {
+	return m.url
 }
+
 // Serialize serializes information the current object
-func (m *ContentRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetEngine() != nil {
-        cast := (*m.GetEngine()).String()
-        err := writer.WriteStringValue("engine", &cast)
-        if err != nil {
-            return err
-        }
-    }
-    if m.GetFormat() != nil {
-        cast := (*m.GetFormat()).String()
-        err := writer.WriteStringValue("format", &cast)
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("identity", m.GetIdentity())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("identity_country", m.GetIdentityCountry())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("identity_spec", m.GetIdentitySpec())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("language", m.GetLanguage())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("profile", m.GetProfile())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("proxy", m.GetProxy())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("url", m.GetUrl())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteAdditionalData(m.GetAdditionalData())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ContentRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetEngine() != nil {
+		cast := (*m.GetEngine()).String()
+		err := writer.WriteStringValue("engine", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetFormat() != nil {
+		cast := (*m.GetFormat()).String()
+		err := writer.WriteStringValue("format", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("geo_force", m.GetGeoForce())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("identity", m.GetIdentity())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("identity_country", m.GetIdentityCountry())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("identity_spec", m.GetIdentitySpec())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("language", m.GetLanguage())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("max_credits", m.GetMaxCredits())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("profile", m.GetProfile())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("proxy", m.GetProxy())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("url", m.GetUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *ContentRequest) SetAdditionalData(value map[string]any)() {
-    m.additionalData = value
+func (m *ContentRequest) SetAdditionalData(value map[string]any) {
+	m.additionalData = value
 }
+
 // SetEngine sets the engine property value. Engine override (content works on every engine).
-func (m *ContentRequest) SetEngine(value *ContentRequest_engine)() {
-    m.engine = value
+func (m *ContentRequest) SetEngine(value *ContentRequest_engine) {
+	m.engine = value
 }
+
 // SetFormat sets the format property value. Content format: rendered post-JS 'html' (default) or 'markdown'.
-func (m *ContentRequest) SetFormat(value *ContentRequest_format)() {
-    m.format = value
+func (m *ContentRequest) SetFormat(value *ContentRequest_format) {
+	m.format = value
 }
+
+// SetGeoForce sets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
+func (m *ContentRequest) SetGeoForce(value *bool) {
+	m.geo_force = value
+}
+
 // SetIdentity sets the identity property value. Re-use a persisted identity.
-func (m *ContentRequest) SetIdentity(value ContentRequest_ContentRequest_identityable)() {
-    m.identity = value
+func (m *ContentRequest) SetIdentity(value ContentRequest_ContentRequest_identityable) {
+	m.identity = value
 }
+
 // SetIdentityCountry sets the identity_country property value. Two-letter country code to pin the exit country.
-func (m *ContentRequest) SetIdentityCountry(value ContentRequest_ContentRequest_identity_countryable)() {
-    m.identity_country = value
+func (m *ContentRequest) SetIdentityCountry(value ContentRequest_ContentRequest_identity_countryable) {
+	m.identity_country = value
 }
+
 // SetIdentitySpec sets the identity_spec property value. Inline identity specification.
-func (m *ContentRequest) SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)() {
-    m.identity_spec = value
+func (m *ContentRequest) SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.identity_spec = value
 }
+
 // SetLanguage sets the language property value. Browser language tag override (e.g. 'en-US').
-func (m *ContentRequest) SetLanguage(value ContentRequest_ContentRequest_languageable)() {
-    m.language = value
+func (m *ContentRequest) SetLanguage(value ContentRequest_ContentRequest_languageable) {
+	m.language = value
 }
+
+// SetMaxCredits sets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+func (m *ContentRequest) SetMaxCredits(value ContentRequest_ContentRequest_max_creditsable) {
+	m.max_credits = value
+}
+
 // SetProfile sets the profile property value. Named persistent profile.
-func (m *ContentRequest) SetProfile(value ContentRequest_ContentRequest_profileable)() {
-    m.profile = value
+func (m *ContentRequest) SetProfile(value ContentRequest_ContentRequest_profileable) {
+	m.profile = value
 }
+
 // SetProxy sets the proxy property value. Override proxy URL for this request.
-func (m *ContentRequest) SetProxy(value ContentRequest_ContentRequest_proxyable)() {
-    m.proxy = value
+func (m *ContentRequest) SetProxy(value ContentRequest_ContentRequest_proxyable) {
+	m.proxy = value
 }
+
 // SetUrl sets the url property value. URL to render and return content for.
-func (m *ContentRequest) SetUrl(value *string)() {
-    m.url = value
+func (m *ContentRequest) SetUrl(value *string) {
+	m.url = value
 }
+
 type ContentRequestable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetEngine()(*ContentRequest_engine)
-    GetFormat()(*ContentRequest_format)
-    GetIdentity()(ContentRequest_ContentRequest_identityable)
-    GetIdentityCountry()(ContentRequest_ContentRequest_identity_countryable)
-    GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-    GetLanguage()(ContentRequest_ContentRequest_languageable)
-    GetProfile()(ContentRequest_ContentRequest_profileable)
-    GetProxy()(ContentRequest_ContentRequest_proxyable)
-    GetUrl()(*string)
-    SetEngine(value *ContentRequest_engine)()
-    SetFormat(value *ContentRequest_format)()
-    SetIdentity(value ContentRequest_ContentRequest_identityable)()
-    SetIdentityCountry(value ContentRequest_ContentRequest_identity_countryable)()
-    SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
-    SetLanguage(value ContentRequest_ContentRequest_languageable)()
-    SetProfile(value ContentRequest_ContentRequest_profileable)()
-    SetProxy(value ContentRequest_ContentRequest_proxyable)()
-    SetUrl(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetEngine() *ContentRequest_engine
+	GetFormat() *ContentRequest_format
+	GetGeoForce() *bool
+	GetIdentity() ContentRequest_ContentRequest_identityable
+	GetIdentityCountry() ContentRequest_ContentRequest_identity_countryable
+	GetIdentitySpec() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetLanguage() ContentRequest_ContentRequest_languageable
+	GetMaxCredits() ContentRequest_ContentRequest_max_creditsable
+	GetProfile() ContentRequest_ContentRequest_profileable
+	GetProxy() ContentRequest_ContentRequest_proxyable
+	GetUrl() *string
+	SetEngine(value *ContentRequest_engine)
+	SetFormat(value *ContentRequest_format)
+	SetGeoForce(value *bool)
+	SetIdentity(value ContentRequest_ContentRequest_identityable)
+	SetIdentityCountry(value ContentRequest_ContentRequest_identity_countryable)
+	SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetLanguage(value ContentRequest_ContentRequest_languageable)
+	SetMaxCredits(value ContentRequest_ContentRequest_max_creditsable)
+	SetProfile(value ContentRequest_ContentRequest_profileable)
+	SetProxy(value ContentRequest_ContentRequest_proxyable)
+	SetUrl(value *string)
 }

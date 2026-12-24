@@ -14,7 +14,7 @@ import (
 type ProfilesRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// ProfilesRequestBuilderGetQueryParameters cursor pagination. new endpoint. silently created_at_from > created_at_to → 400 (not 422).
+// ProfilesRequestBuilderGetQueryParameters list browser profiles with cursor pagination. Purpose: retrieve the browser profiles saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/profiles?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 7}, where each item is a profile object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns profile metadata from your own account; GhostCrawl retains profile metadata for the life of your account. See the Privacy Policy and Cookie Notice.
 type ProfilesRequestBuilderGetQueryParameters struct {
     Created_at_from *string "uriparametername:\"created_at_from\""
     Created_at_to *string "uriparametername:\"created_at_to\""
@@ -63,10 +63,11 @@ func NewProfilesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
     urlParams["request-raw-url"] = rawUrl
     return NewProfilesRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get cursor pagination. new endpoint. silently created_at_from > created_at_to → 400 (not 422).
-// returns a UntypedNodeable when successful
+// Get list browser profiles with cursor pagination. Purpose: retrieve the browser profiles saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/profiles?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 7}, where each item is a profile object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns profile metadata from your own account; GhostCrawl retains profile metadata for the life of your account. See the Privacy Policy and Cookie Notice.
+// Deprecated: This method is obsolete. Use GetAsProfilesGetResponse instead.
+// returns a ProfilesResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *ProfilesRequestBuilder) Get(ctx context.Context, requestConfiguration *ProfilesRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *ProfilesRequestBuilder) Get(ctx context.Context, requestConfiguration *ProfilesRequestBuilderGetRequestConfiguration)(ProfilesResponseable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -74,14 +75,34 @@ func (m *ProfilesRequestBuilder) Get(ctx context.Context, requestConfiguration *
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateProfilesResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(ProfilesResponseable), nil
+}
+// GetAsProfilesGetResponse list browser profiles with cursor pagination. Purpose: retrieve the browser profiles saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/profiles?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 7}, where each item is a profile object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns profile metadata from your own account; GhostCrawl retains profile metadata for the life of your account. See the Privacy Policy and Cookie Notice.
+// returns a ProfilesGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *ProfilesRequestBuilder) GetAsProfilesGetResponse(ctx context.Context, requestConfiguration *ProfilesRequestBuilderGetRequestConfiguration)(ProfilesGetResponseable, error) {
+    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateProfilesGetResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(ProfilesGetResponseable), nil
 }
 // Post mint a durable {org, name} → identity binding. 409 on duplicate name; 422 on invalid identity_spec.
 // returns a UntypedNodeable when successful
@@ -103,7 +124,7 @@ func (m *ProfilesRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9d
     }
     return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
 }
-// ToGetRequestInformation cursor pagination. new endpoint. silently created_at_from > created_at_to → 400 (not 422).
+// ToGetRequestInformation list browser profiles with cursor pagination. Purpose: retrieve the browser profiles saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/profiles?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 7}, where each item is a profile object with id, name, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns profile metadata from your own account; GhostCrawl retains profile metadata for the life of your account. See the Privacy Policy and Cookie Notice.
 // returns a *RequestInformation when successful
 func (m *ProfilesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ProfilesRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

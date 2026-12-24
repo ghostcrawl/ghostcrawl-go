@@ -4,63 +4,103 @@
 package v1
 
 import (
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // PageRequestBuilder builds and executes requests for operations under \v1\page
 type PageRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
+// Arrival the arrival property
+// returns a *PageArrivalRequestBuilder when successful
+func (m *PageRequestBuilder) Arrival() *PageArrivalRequestBuilder {
+	return NewPageArrivalRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// ClosePopups the closePopups property
+// returns a *PageClosePopupsRequestBuilder when successful
+func (m *PageRequestBuilder) ClosePopups() *PageClosePopupsRequestBuilder {
+	return NewPageClosePopupsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewPageRequestBuilderInternal instantiates a new PageRequestBuilder and sets the default values.
-func NewPageRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*PageRequestBuilder) {
-    m := &PageRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/page", pathParameters),
-    }
-    return m
+func NewPageRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *PageRequestBuilder {
+	m := &PageRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/page", pathParameters),
+	}
+	return m
 }
+
 // NewPageRequestBuilder instantiates a new PageRequestBuilder and sets the default values.
-func NewPageRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*PageRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewPageRequestBuilderInternal(urlParams, requestAdapter)
+func NewPageRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *PageRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewPageRequestBuilderInternal(urlParams, requestAdapter)
 }
+
 // Cookies the cookies property
 // returns a *PageCookiesRequestBuilder when successful
-func (m *PageRequestBuilder) Cookies()(*PageCookiesRequestBuilder) {
-    return NewPageCookiesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Cookies() *PageCookiesRequestBuilder {
+	return NewPageCookiesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Dom_snapshot the dom_snapshot property
 // returns a *PageDom_snapshotRequestBuilder when successful
-func (m *PageRequestBuilder) Dom_snapshot()(*PageDom_snapshotRequestBuilder) {
-    return NewPageDom_snapshotRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Dom_snapshot() *PageDom_snapshotRequestBuilder {
+	return NewPageDom_snapshotRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Download the download property
 // returns a *PageDownloadRequestBuilder when successful
-func (m *PageRequestBuilder) Download()(*PageDownloadRequestBuilder) {
-    return NewPageDownloadRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Download() *PageDownloadRequestBuilder {
+	return NewPageDownloadRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Eval the eval property
 // returns a *PageEvalRequestBuilder when successful
-func (m *PageRequestBuilder) Eval()(*PageEvalRequestBuilder) {
-    return NewPageEvalRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Eval() *PageEvalRequestBuilder {
+	return NewPageEvalRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Har the har property
 // returns a *PageHarRequestBuilder when successful
-func (m *PageRequestBuilder) Har()(*PageHarRequestBuilder) {
-    return NewPageHarRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Har() *PageHarRequestBuilder {
+	return NewPageHarRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// Mouse the mouse property
+// returns a *PageMouseRequestBuilder when successful
+func (m *PageRequestBuilder) Mouse() *PageMouseRequestBuilder {
+	return NewPageMouseRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Scroll the scroll property
 // returns a *PageScrollRequestBuilder when successful
-func (m *PageRequestBuilder) Scroll()(*PageScrollRequestBuilder) {
-    return NewPageScrollRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Scroll() *PageScrollRequestBuilder {
+	return NewPageScrollRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// TabVisit the tabVisit property
+// returns a *PageTabVisitRequestBuilder when successful
+func (m *PageRequestBuilder) TabVisit() *PageTabVisitRequestBuilder {
+	return NewPageTabVisitRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Touch the touch property
+// returns a *PageTouchRequestBuilder when successful
+func (m *PageRequestBuilder) Touch() *PageTouchRequestBuilder {
+	return NewPageTouchRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Upload the upload property
 // returns a *PageUploadRequestBuilder when successful
-func (m *PageRequestBuilder) Upload()(*PageUploadRequestBuilder) {
-    return NewPageUploadRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Upload() *PageUploadRequestBuilder {
+	return NewPageUploadRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Wait the wait property
 // returns a *PageWaitRequestBuilder when successful
-func (m *PageRequestBuilder) Wait()(*PageWaitRequestBuilder) {
-    return NewPageWaitRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *PageRequestBuilder) Wait() *PageWaitRequestBuilder {
+	return NewPageWaitRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }

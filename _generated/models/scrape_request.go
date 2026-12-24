@@ -13,7 +13,7 @@ type ScrapeRequest struct {
     additionalData map[string]any
     // "persist" (default): same identity for all URLs in a batch. "randomize": fresh identity per URL (each counts against quota).
     batch_identity_mode *ScrapeRequest_batch_identity_mode
-    // BYO behavior: a list of trusted-input actions replayed on the loaded page instead of the built-in browser session. Each item is {"kind":"move","x":int,"y":int} | {"kind":"wheel","x":int,"y":int,"dy":int} | {"kind":"dwell","ms":int}. Sanitized + bounded server-side (max 256 actions). Available on every tier.
+    // Custom page actions replayed on the loaded page instead of the built-in browser session. Each item is {"kind":"move","x":int,"y":int} | {"kind":"wheel","x":int,"y":int,"dy":int} | {"kind":"dwell","ms":int}. Sanitized + bounded server-side (max 256 actions). Available on every plan.
     behavior_actions ScrapeRequest_ScrapeRequest_behavior_actionsable
     // Maximum tokens per markdown chunk. Clamped server-side to [256, 32768] regardless of caller input.
     chunk_tokens *int32
@@ -25,7 +25,7 @@ type ScrapeRequest struct {
     format *ScrapeRequest_format
     // When screenshot=true, capture the FULL document height instead of just the visible viewport. Ignored when screenshot_selector is set.
     full_page *bool
-    // Override geo-coherence: use `identity_country`'s geo (timezone + geolocation) REGARDLESS of the exit IP's country. Requires a pinned `identity_country` (and the geo_select tier). Off by default, the default is IP-coherent geo (the browser identity follows the exit). Forcing may create an IP<->timezone mismatch that some sites cross-check; opt-in at your own risk.
+    // Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
     geo_force *bool
     // Previously-persisted identity_id from POST /v1/identity (persist=true).
     identity ScrapeRequest_ScrapeRequest_identityable
@@ -37,17 +37,23 @@ type ScrapeRequest struct {
     include_citations *bool
     // Optional browser language tag (e.g. 'en-US','es-ES','de-DE'). Sets the identity's locale and language headers coherently, independent of the exit country. When omitted, the identity's default locale is used. Available on every tier.
     language ScrapeRequest_ScrapeRequest_languageable
-    // Named persistent profile (multi-accounting). Resolves to a durable identity_id (→ the same browser identity every time) + optional saved storage_state (→ cookies/localStorage) for the calling org. Reuses the exact identity+cookies on every request, with no 30-minute sticky-session expiry. 404 if the named profile does not exist for the org.
+    // Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+    max_credits ScrapeRequest_ScrapeRequest_max_creditsable
+    // When true, capture the PDF and OMIT the heavy text payload (html/markdown) from the result, the response carries only the PDF + metadata. Implies pdf capture.
+    pdf_only *bool
+    // Named persistent profile (multi-accounting). Resolves to a durable identity_id (→ the same browser identity every time) + optional saved storage_state (→ cookies/localStorage) for the calling org. Reuses the exact identity+cookies on every request, with no short same-session token expiry. 404 if the named profile does not exist for the org.
     profile ScrapeRequest_ScrapeRequest_profileable
-    // Bring-your-own proxy URL. Schemes: socks5, socks5h, http, https. Any credentials in the URL are redacted from logs. Example: socks5://user:pass@host:1080.
+    // Your own proxy URL. Schemes: socks5, socks5h, http, https. Any credentials in the URL are redacted from logs. Example: socks5://host:1080. Include credentials in the URL when your provider requires them.
     proxy ScrapeRequest_ScrapeRequest_proxyable
     // Routing mode. auto (default) = we pick the cheapest network that succeeds and automatically escalate on a block. standard = normal targets only. premium = always use our premium network. Most callers should leave this at auto.
     routing_mode *ScrapeRequest_routing_mode
     // When true, a screenshot is captured during the fetch and returned as a base64-encoded PNG in result['screenshot']. Off by default.
     screenshot *bool
+    // When true, capture the screenshot and OMIT the heavy text payload (html/markdown) from the result. Implies screenshot capture.
+    screenshot_only *bool
     // When screenshot=true, clip the capture to the first DOM element matching this CSS selector (element screenshot). Takes precedence over full_page.
     screenshot_selector ScrapeRequest_ScrapeRequest_screenshot_selectorable
-    // Sticky-session token (paid tiers). Requests sharing a token reuse the same identity → same exit + cookies (returning-visitor coherence). Bounded TTL; opaque [A-Za-z0-9._-], max 128 chars.
+    // Same-session token (paid plans). Requests that share a token reuse the same browser identity, network exit, and cookies on return visits. Bounded TTL; opaque [A-Za-z0-9._-], max 128 chars.
     session ScrapeRequest_ScrapeRequest_sessionable
     // When true, returns text/event-stream with one SSE event per chunk. Per-tenant concurrency is capped (default 5). Final 'done' event carries estimated_llm_input_tokens.
     stream *bool
@@ -377,6 +383,83 @@ func (m *ScrapeRequest_ScrapeRequest_language) SetScrapeRequestLanguageMember1(v
 // SetString sets the string property value. Composed type representation for type string
 func (m *ScrapeRequest_ScrapeRequest_language) SetString(value *string)() {
     m.string = value
+}
+// ScrapeRequest_ScrapeRequest_max_credits composed type wrapper for classes float64, ScrapeRequest_max_creditsMember1able
+type ScrapeRequest_ScrapeRequest_max_credits struct {
+    // Composed type representation for type float64
+    double *float64
+    // Composed type representation for type ScrapeRequest_max_creditsMember1able
+    scrapeRequest_max_creditsMember1 ScrapeRequest_max_creditsMember1able
+}
+// NewScrapeRequest_ScrapeRequest_max_credits instantiates a new ScrapeRequest_ScrapeRequest_max_credits and sets the default values.
+func NewScrapeRequest_ScrapeRequest_max_credits()(*ScrapeRequest_ScrapeRequest_max_credits) {
+    m := &ScrapeRequest_ScrapeRequest_max_credits{
+    }
+    return m
+}
+// CreateScrapeRequest_ScrapeRequest_max_creditsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateScrapeRequest_ScrapeRequest_max_creditsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+    result := NewScrapeRequest_ScrapeRequest_max_credits()
+    if parseNode != nil {
+        if val, err := parseNode.GetFloat64Value(); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            result.SetDouble(val)
+        } else if val, err := parseNode.GetObjectValue(CreateScrapeRequest_max_creditsMember1FromDiscriminatorValue); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            if cast, ok := val.(ScrapeRequest_max_creditsMember1able); ok {
+                result.SetScrapeRequestMaxCreditsMember1(cast)
+            }
+        }
+    }
+    return result, nil
+}
+// GetDouble gets the double property value. Composed type representation for type float64
+// returns a *float64 when successful
+func (m *ScrapeRequest_ScrapeRequest_max_credits) GetDouble()(*float64) {
+    return m.double
+}
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScrapeRequest_ScrapeRequest_max_credits) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
+    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+}
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *ScrapeRequest_ScrapeRequest_max_credits) GetIsComposedType()(bool) {
+    return true
+}
+// GetScrapeRequestMaxCreditsMember1 gets the ScrapeRequest_max_creditsMember1 property value. Composed type representation for type ScrapeRequest_max_creditsMember1able
+// returns a ScrapeRequest_max_creditsMember1able when successful
+func (m *ScrapeRequest_ScrapeRequest_max_credits) GetScrapeRequestMaxCreditsMember1()(ScrapeRequest_max_creditsMember1able) {
+    return m.scrapeRequest_max_creditsMember1
+}
+// Serialize serializes information the current object
+func (m *ScrapeRequest_ScrapeRequest_max_credits) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    if m.GetDouble() != nil {
+        err := writer.WriteFloat64Value("", m.GetDouble())
+        if err != nil {
+            return err
+        }
+    } else if m.GetScrapeRequestMaxCreditsMember1() != nil {
+        err := writer.WriteObjectValue("", m.GetScrapeRequestMaxCreditsMember1())
+        if err != nil {
+            return err
+        }
+    }
+    return nil
+}
+// SetDouble sets the double property value. Composed type representation for type float64
+func (m *ScrapeRequest_ScrapeRequest_max_credits) SetDouble(value *float64)() {
+    m.double = value
+}
+// SetScrapeRequestMaxCreditsMember1 sets the ScrapeRequest_max_creditsMember1 property value. Composed type representation for type ScrapeRequest_max_creditsMember1able
+func (m *ScrapeRequest_ScrapeRequest_max_credits) SetScrapeRequestMaxCreditsMember1(value ScrapeRequest_max_creditsMember1able)() {
+    m.scrapeRequest_max_creditsMember1 = value
 }
 // ScrapeRequest_ScrapeRequest_profile composed type wrapper for classes ScrapeRequest_profileMember1able, string
 type ScrapeRequest_ScrapeRequest_profile struct {
@@ -951,6 +1034,13 @@ type ScrapeRequest_ScrapeRequest_languageable interface {
     SetScrapeRequestLanguageMember1(value ScrapeRequest_languageMember1able)()
     SetString(value *string)()
 }
+type ScrapeRequest_ScrapeRequest_max_creditsable interface {
+    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetDouble()(*float64)
+    GetScrapeRequestMaxCreditsMember1()(ScrapeRequest_max_creditsMember1able)
+    SetDouble(value *float64)()
+    SetScrapeRequestMaxCreditsMember1(value ScrapeRequest_max_creditsMember1able)()
+}
 type ScrapeRequest_ScrapeRequest_profileable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetScrapeRequestProfileMember1()(ScrapeRequest_profileMember1able)
@@ -1021,10 +1111,14 @@ func NewScrapeRequest()(*ScrapeRequest) {
     m.SetGeoForce(&geo_forceValue)
     include_citationsValue := true
     m.SetIncludeCitations(&include_citationsValue)
+    pdf_onlyValue := false
+    m.SetPdfOnly(&pdf_onlyValue)
     routing_modeValue := AUTO_SCRAPEREQUEST_ROUTING_MODE
     m.SetRoutingMode(&routing_modeValue)
     screenshotValue := false
     m.SetScreenshot(&screenshotValue)
+    screenshot_onlyValue := false
+    m.SetScreenshotOnly(&screenshot_onlyValue)
     streamValue := false
     m.SetStream(&streamValue)
     return m
@@ -1044,7 +1138,7 @@ func (m *ScrapeRequest) GetAdditionalData()(map[string]any) {
 func (m *ScrapeRequest) GetBatchIdentityMode()(*ScrapeRequest_batch_identity_mode) {
     return m.batch_identity_mode
 }
-// GetBehaviorActions gets the behavior_actions property value. BYO behavior: a list of trusted-input actions replayed on the loaded page instead of the built-in browser session. Each item is {"kind":"move","x":int,"y":int} | {"kind":"wheel","x":int,"y":int,"dy":int} | {"kind":"dwell","ms":int}. Sanitized + bounded server-side (max 256 actions). Available on every tier.
+// GetBehaviorActions gets the behavior_actions property value. Custom page actions replayed on the loaded page instead of the built-in browser session. Each item is {"kind":"move","x":int,"y":int} | {"kind":"wheel","x":int,"y":int,"dy":int} | {"kind":"dwell","ms":int}. Sanitized + bounded server-side (max 256 actions). Available on every plan.
 // returns a ScrapeRequest_ScrapeRequest_behavior_actionsable when successful
 func (m *ScrapeRequest) GetBehaviorActions()(ScrapeRequest_ScrapeRequest_behavior_actionsable) {
     return m.behavior_actions
@@ -1198,6 +1292,26 @@ func (m *ScrapeRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89d
         }
         return nil
     }
+    res["max_credits"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateScrapeRequest_ScrapeRequest_max_creditsFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetMaxCredits(val.(ScrapeRequest_ScrapeRequest_max_creditsable))
+        }
+        return nil
+    }
+    res["pdf_only"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetPdfOnly(val)
+        }
+        return nil
+    }
     res["profile"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetObjectValue(CreateScrapeRequest_ScrapeRequest_profileFromDiscriminatorValue)
         if err != nil {
@@ -1235,6 +1349,16 @@ func (m *ScrapeRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89d
         }
         if val != nil {
             m.SetScreenshot(val)
+        }
+        return nil
+    }
+    res["screenshot_only"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetScreenshotOnly(val)
         }
         return nil
     }
@@ -1310,7 +1434,7 @@ func (m *ScrapeRequest) GetFormat()(*ScrapeRequest_format) {
 func (m *ScrapeRequest) GetFullPage()(*bool) {
     return m.full_page
 }
-// GetGeoForce gets the geo_force property value. Override geo-coherence: use `identity_country`'s geo (timezone + geolocation) REGARDLESS of the exit IP's country. Requires a pinned `identity_country` (and the geo_select tier). Off by default, the default is IP-coherent geo (the browser identity follows the exit). Forcing may create an IP<->timezone mismatch that some sites cross-check; opt-in at your own risk.
+// GetGeoForce gets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
 // returns a *bool when successful
 func (m *ScrapeRequest) GetGeoForce()(*bool) {
     return m.geo_force
@@ -1340,12 +1464,22 @@ func (m *ScrapeRequest) GetIncludeCitations()(*bool) {
 func (m *ScrapeRequest) GetLanguage()(ScrapeRequest_ScrapeRequest_languageable) {
     return m.language
 }
-// GetProfile gets the profile property value. Named persistent profile (multi-accounting). Resolves to a durable identity_id (→ the same browser identity every time) + optional saved storage_state (→ cookies/localStorage) for the calling org. Reuses the exact identity+cookies on every request, with no 30-minute sticky-session expiry. 404 if the named profile does not exist for the org.
+// GetMaxCredits gets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+// returns a ScrapeRequest_ScrapeRequest_max_creditsable when successful
+func (m *ScrapeRequest) GetMaxCredits()(ScrapeRequest_ScrapeRequest_max_creditsable) {
+    return m.max_credits
+}
+// GetPdfOnly gets the pdf_only property value. When true, capture the PDF and OMIT the heavy text payload (html/markdown) from the result, the response carries only the PDF + metadata. Implies pdf capture.
+// returns a *bool when successful
+func (m *ScrapeRequest) GetPdfOnly()(*bool) {
+    return m.pdf_only
+}
+// GetProfile gets the profile property value. Named persistent profile (multi-accounting). Resolves to a durable identity_id (→ the same browser identity every time) + optional saved storage_state (→ cookies/localStorage) for the calling org. Reuses the exact identity+cookies on every request, with no short same-session token expiry. 404 if the named profile does not exist for the org.
 // returns a ScrapeRequest_ScrapeRequest_profileable when successful
 func (m *ScrapeRequest) GetProfile()(ScrapeRequest_ScrapeRequest_profileable) {
     return m.profile
 }
-// GetProxy gets the proxy property value. Bring-your-own proxy URL. Schemes: socks5, socks5h, http, https. Any credentials in the URL are redacted from logs. Example: socks5://user:pass@host:1080.
+// GetProxy gets the proxy property value. Your own proxy URL. Schemes: socks5, socks5h, http, https. Any credentials in the URL are redacted from logs. Example: socks5://host:1080. Include credentials in the URL when your provider requires them.
 // returns a ScrapeRequest_ScrapeRequest_proxyable when successful
 func (m *ScrapeRequest) GetProxy()(ScrapeRequest_ScrapeRequest_proxyable) {
     return m.proxy
@@ -1360,12 +1494,17 @@ func (m *ScrapeRequest) GetRoutingMode()(*ScrapeRequest_routing_mode) {
 func (m *ScrapeRequest) GetScreenshot()(*bool) {
     return m.screenshot
 }
+// GetScreenshotOnly gets the screenshot_only property value. When true, capture the screenshot and OMIT the heavy text payload (html/markdown) from the result. Implies screenshot capture.
+// returns a *bool when successful
+func (m *ScrapeRequest) GetScreenshotOnly()(*bool) {
+    return m.screenshot_only
+}
 // GetScreenshotSelector gets the screenshot_selector property value. When screenshot=true, clip the capture to the first DOM element matching this CSS selector (element screenshot). Takes precedence over full_page.
 // returns a ScrapeRequest_ScrapeRequest_screenshot_selectorable when successful
 func (m *ScrapeRequest) GetScreenshotSelector()(ScrapeRequest_ScrapeRequest_screenshot_selectorable) {
     return m.screenshot_selector
 }
-// GetSession gets the session property value. Sticky-session token (paid tiers). Requests sharing a token reuse the same identity → same exit + cookies (returning-visitor coherence). Bounded TTL; opaque [A-Za-z0-9._-], max 128 chars.
+// GetSession gets the session property value. Same-session token (paid plans). Requests that share a token reuse the same browser identity, network exit, and cookies on return visits. Bounded TTL; opaque [A-Za-z0-9._-], max 128 chars.
 // returns a ScrapeRequest_ScrapeRequest_sessionable when successful
 func (m *ScrapeRequest) GetSession()(ScrapeRequest_ScrapeRequest_sessionable) {
     return m.session
@@ -1475,6 +1614,18 @@ func (m *ScrapeRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
         }
     }
     {
+        err := writer.WriteObjectValue("max_credits", m.GetMaxCredits())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteBoolValue("pdf_only", m.GetPdfOnly())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteObjectValue("profile", m.GetProfile())
         if err != nil {
             return err
@@ -1495,6 +1646,12 @@ func (m *ScrapeRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
     }
     {
         err := writer.WriteBoolValue("screenshot", m.GetScreenshot())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteBoolValue("screenshot_only", m.GetScreenshotOnly())
         if err != nil {
             return err
         }
@@ -1551,7 +1708,7 @@ func (m *ScrapeRequest) SetAdditionalData(value map[string]any)() {
 func (m *ScrapeRequest) SetBatchIdentityMode(value *ScrapeRequest_batch_identity_mode)() {
     m.batch_identity_mode = value
 }
-// SetBehaviorActions sets the behavior_actions property value. BYO behavior: a list of trusted-input actions replayed on the loaded page instead of the built-in browser session. Each item is {"kind":"move","x":int,"y":int} | {"kind":"wheel","x":int,"y":int,"dy":int} | {"kind":"dwell","ms":int}. Sanitized + bounded server-side (max 256 actions). Available on every tier.
+// SetBehaviorActions sets the behavior_actions property value. Custom page actions replayed on the loaded page instead of the built-in browser session. Each item is {"kind":"move","x":int,"y":int} | {"kind":"wheel","x":int,"y":int,"dy":int} | {"kind":"dwell","ms":int}. Sanitized + bounded server-side (max 256 actions). Available on every plan.
 func (m *ScrapeRequest) SetBehaviorActions(value ScrapeRequest_ScrapeRequest_behavior_actionsable)() {
     m.behavior_actions = value
 }
@@ -1575,7 +1732,7 @@ func (m *ScrapeRequest) SetFormat(value *ScrapeRequest_format)() {
 func (m *ScrapeRequest) SetFullPage(value *bool)() {
     m.full_page = value
 }
-// SetGeoForce sets the geo_force property value. Override geo-coherence: use `identity_country`'s geo (timezone + geolocation) REGARDLESS of the exit IP's country. Requires a pinned `identity_country` (and the geo_select tier). Off by default, the default is IP-coherent geo (the browser identity follows the exit). Forcing may create an IP<->timezone mismatch that some sites cross-check; opt-in at your own risk.
+// SetGeoForce sets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
 func (m *ScrapeRequest) SetGeoForce(value *bool)() {
     m.geo_force = value
 }
@@ -1599,11 +1756,19 @@ func (m *ScrapeRequest) SetIncludeCitations(value *bool)() {
 func (m *ScrapeRequest) SetLanguage(value ScrapeRequest_ScrapeRequest_languageable)() {
     m.language = value
 }
-// SetProfile sets the profile property value. Named persistent profile (multi-accounting). Resolves to a durable identity_id (→ the same browser identity every time) + optional saved storage_state (→ cookies/localStorage) for the calling org. Reuses the exact identity+cookies on every request, with no 30-minute sticky-session expiry. 404 if the named profile does not exist for the org.
+// SetMaxCredits sets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+func (m *ScrapeRequest) SetMaxCredits(value ScrapeRequest_ScrapeRequest_max_creditsable)() {
+    m.max_credits = value
+}
+// SetPdfOnly sets the pdf_only property value. When true, capture the PDF and OMIT the heavy text payload (html/markdown) from the result, the response carries only the PDF + metadata. Implies pdf capture.
+func (m *ScrapeRequest) SetPdfOnly(value *bool)() {
+    m.pdf_only = value
+}
+// SetProfile sets the profile property value. Named persistent profile (multi-accounting). Resolves to a durable identity_id (→ the same browser identity every time) + optional saved storage_state (→ cookies/localStorage) for the calling org. Reuses the exact identity+cookies on every request, with no short same-session token expiry. 404 if the named profile does not exist for the org.
 func (m *ScrapeRequest) SetProfile(value ScrapeRequest_ScrapeRequest_profileable)() {
     m.profile = value
 }
-// SetProxy sets the proxy property value. Bring-your-own proxy URL. Schemes: socks5, socks5h, http, https. Any credentials in the URL are redacted from logs. Example: socks5://user:pass@host:1080.
+// SetProxy sets the proxy property value. Your own proxy URL. Schemes: socks5, socks5h, http, https. Any credentials in the URL are redacted from logs. Example: socks5://host:1080. Include credentials in the URL when your provider requires them.
 func (m *ScrapeRequest) SetProxy(value ScrapeRequest_ScrapeRequest_proxyable)() {
     m.proxy = value
 }
@@ -1615,11 +1780,15 @@ func (m *ScrapeRequest) SetRoutingMode(value *ScrapeRequest_routing_mode)() {
 func (m *ScrapeRequest) SetScreenshot(value *bool)() {
     m.screenshot = value
 }
+// SetScreenshotOnly sets the screenshot_only property value. When true, capture the screenshot and OMIT the heavy text payload (html/markdown) from the result. Implies screenshot capture.
+func (m *ScrapeRequest) SetScreenshotOnly(value *bool)() {
+    m.screenshot_only = value
+}
 // SetScreenshotSelector sets the screenshot_selector property value. When screenshot=true, clip the capture to the first DOM element matching this CSS selector (element screenshot). Takes precedence over full_page.
 func (m *ScrapeRequest) SetScreenshotSelector(value ScrapeRequest_ScrapeRequest_screenshot_selectorable)() {
     m.screenshot_selector = value
 }
-// SetSession sets the session property value. Sticky-session token (paid tiers). Requests sharing a token reuse the same identity → same exit + cookies (returning-visitor coherence). Bounded TTL; opaque [A-Za-z0-9._-], max 128 chars.
+// SetSession sets the session property value. Same-session token (paid plans). Requests that share a token reuse the same browser identity, network exit, and cookies on return visits. Bounded TTL; opaque [A-Za-z0-9._-], max 128 chars.
 func (m *ScrapeRequest) SetSession(value ScrapeRequest_ScrapeRequest_sessionable)() {
     m.session = value
 }
@@ -1655,10 +1824,13 @@ type ScrapeRequestable interface {
     GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
     GetIncludeCitations()(*bool)
     GetLanguage()(ScrapeRequest_ScrapeRequest_languageable)
+    GetMaxCredits()(ScrapeRequest_ScrapeRequest_max_creditsable)
+    GetPdfOnly()(*bool)
     GetProfile()(ScrapeRequest_ScrapeRequest_profileable)
     GetProxy()(ScrapeRequest_ScrapeRequest_proxyable)
     GetRoutingMode()(*ScrapeRequest_routing_mode)
     GetScreenshot()(*bool)
+    GetScreenshotOnly()(*bool)
     GetScreenshotSelector()(ScrapeRequest_ScrapeRequest_screenshot_selectorable)
     GetSession()(ScrapeRequest_ScrapeRequest_sessionable)
     GetStream()(*bool)
@@ -1678,10 +1850,13 @@ type ScrapeRequestable interface {
     SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
     SetIncludeCitations(value *bool)()
     SetLanguage(value ScrapeRequest_ScrapeRequest_languageable)()
+    SetMaxCredits(value ScrapeRequest_ScrapeRequest_max_creditsable)()
+    SetPdfOnly(value *bool)()
     SetProfile(value ScrapeRequest_ScrapeRequest_profileable)()
     SetProxy(value ScrapeRequest_ScrapeRequest_proxyable)()
     SetRoutingMode(value *ScrapeRequest_routing_mode)()
     SetScreenshot(value *bool)()
+    SetScreenshotOnly(value *bool)()
     SetScreenshotSelector(value ScrapeRequest_ScrapeRequest_screenshot_selectorable)()
     SetSession(value ScrapeRequest_ScrapeRequest_sessionable)()
     SetStream(value *bool)()

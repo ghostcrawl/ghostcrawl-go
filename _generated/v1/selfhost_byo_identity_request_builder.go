@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -35,9 +34,10 @@ func NewSelfhostByoIdentityRequestBuilder(rawUrl string, requestAdapter i2ae4187
     return NewSelfhostByoIdentityRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Put **Self-host deployments only.** Validate + persist a BYO identity JSON, then reload the provider. Contract: the JSON MUST contain all of byo_identity._REQUIRED_KEYS (8 keys). Missing any → 422 invalid_identity_json (no write). Success → write to ``<identities_dir>/<name>.json`` (name from an optional ``name`` field, else a single ``byo`` slot) + reload via LocalIdentityProvider → {reloaded}.
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PutAsIdentityPutResponse instead.
+// returns a SelfhostByoIdentityResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *SelfhostByoIdentityRequestBuilder) Put(ctx context.Context, body SelfhostByoIdentityPutRequestBodyable, requestConfiguration *SelfhostByoIdentityRequestBuilderPutRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *SelfhostByoIdentityRequestBuilder) Put(ctx context.Context, body SelfhostByoIdentityPutRequestBodyable, requestConfiguration *SelfhostByoIdentityRequestBuilderPutRequestConfiguration)(SelfhostByoIdentityResponseable, error) {
     requestInfo, err := m.ToPutRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,14 +45,34 @@ func (m *SelfhostByoIdentityRequestBuilder) Put(ctx context.Context, body Selfho
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateSelfhostByoIdentityResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(SelfhostByoIdentityResponseable), nil
+}
+// PutAsIdentityPutResponse **Self-host deployments only.** Validate + persist a BYO identity JSON, then reload the provider. Contract: the JSON MUST contain all of byo_identity._REQUIRED_KEYS (8 keys). Missing any → 422 invalid_identity_json (no write). Success → write to ``<identities_dir>/<name>.json`` (name from an optional ``name`` field, else a single ``byo`` slot) + reload via LocalIdentityProvider → {reloaded}.
+// returns a SelfhostByoIdentityPutResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *SelfhostByoIdentityRequestBuilder) PutAsIdentityPutResponse(ctx context.Context, body SelfhostByoIdentityPutRequestBodyable, requestConfiguration *SelfhostByoIdentityRequestBuilderPutRequestConfiguration)(SelfhostByoIdentityPutResponseable, error) {
+    requestInfo, err := m.ToPutRequestInformation(ctx, body, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateSelfhostByoIdentityPutResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(SelfhostByoIdentityPutResponseable), nil
 }
 // ToPutRequestInformation **Self-host deployments only.** Validate + persist a BYO identity JSON, then reload the provider. Contract: the JSON MUST contain all of byo_identity._REQUIRED_KEYS (8 keys). Missing any → 422 invalid_identity_json (no write). Success → write to ``<identities_dir>/<name>.json`` (name from an optional ``name`` field, else a single ``byo`` slot) + reload via LocalIdentityProvider → {reloaded}.
 // returns a *RequestInformation when successful

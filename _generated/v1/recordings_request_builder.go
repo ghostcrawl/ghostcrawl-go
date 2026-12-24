@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -14,7 +13,7 @@ import (
 type RecordingsRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// RecordingsRequestBuilderGetQueryParameters cursor pagination. items[*] shape unchanged. created_at_from > created_at_to → 400 (not 422).
+// RecordingsRequestBuilderGetQueryParameters list recordings with cursor pagination. Purpose: retrieve the recordings saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more. Request: GET /v1/recordings?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 5}, where each item is a recording object with id, session_id, status, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns recording metadata from your own account; GhostCrawl retains a recording until you delete it. See the Privacy Policy and Cookie Notice.
 type RecordingsRequestBuilderGetQueryParameters struct {
     Created_at_from *string "uriparametername:\"created_at_from\""
     Created_at_to *string "uriparametername:\"created_at_to\""
@@ -56,10 +55,11 @@ func NewRecordingsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263
     urlParams["request-raw-url"] = rawUrl
     return NewRecordingsRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get cursor pagination. items[*] shape unchanged. created_at_from > created_at_to → 400 (not 422).
-// returns a UntypedNodeable when successful
+// Get list recordings with cursor pagination. Purpose: retrieve the recordings saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more. Request: GET /v1/recordings?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 5}, where each item is a recording object with id, session_id, status, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns recording metadata from your own account; GhostCrawl retains a recording until you delete it. See the Privacy Policy and Cookie Notice.
+// Deprecated: This method is obsolete. Use GetAsRecordingsGetResponse instead.
+// returns a RecordingsResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *RecordingsRequestBuilder) Get(ctx context.Context, requestConfiguration *RecordingsRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *RecordingsRequestBuilder) Get(ctx context.Context, requestConfiguration *RecordingsRequestBuilderGetRequestConfiguration)(RecordingsResponseable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -67,16 +67,36 @@ func (m *RecordingsRequestBuilder) Get(ctx context.Context, requestConfiguration
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(RecordingsResponseable), nil
 }
-// ToGetRequestInformation cursor pagination. items[*] shape unchanged. created_at_from > created_at_to → 400 (not 422).
+// GetAsRecordingsGetResponse list recordings with cursor pagination. Purpose: retrieve the recordings saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more. Request: GET /v1/recordings?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 5}, where each item is a recording object with id, session_id, status, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns recording metadata from your own account; GhostCrawl retains a recording until you delete it. See the Privacy Policy and Cookie Notice.
+// returns a RecordingsGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *RecordingsRequestBuilder) GetAsRecordingsGetResponse(ctx context.Context, requestConfiguration *RecordingsRequestBuilderGetRequestConfiguration)(RecordingsGetResponseable, error) {
+    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsGetResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(RecordingsGetResponseable), nil
+}
+// ToGetRequestInformation list recordings with cursor pagination. Purpose: retrieve the recordings saved in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it initially and pass the returned `next_cursor` to fetch more. Request: GET /v1/recordings?limit=20. Success: 200 with {"items": [.], "next_cursor": "<opaque>", "total_count": 5}, where each item is a recording object with id, session_id, status, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to`. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns recording metadata from your own account; GhostCrawl retains a recording until you delete it. See the Privacy Policy and Cookie Notice.
 // returns a *RequestInformation when successful
 func (m *RecordingsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *RecordingsRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

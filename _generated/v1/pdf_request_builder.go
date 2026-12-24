@@ -33,7 +33,7 @@ func NewPdfRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c
     urlParams["request-raw-url"] = rawUrl
     return NewPdfRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post render a URL to PDF. Equivalent to /v1/scrape with format=pdf. Returns application/pdf bytes. Supported on Chrome identities; Firefox and WebKit return 400. The URL is validated and all traffic egresses through your configured proxy. Requires a paid plan and is subject to your request quota (same as /v1/extract).
+// Post render a URL to PDF. Equivalent to /v1/scrape with format=pdf. Returns real application/pdf bytes for every requested engine (PDF-capable engine selected automatically). The URL is validated and all traffic egresses through your configured proxy. Requires a paid plan and is subject to your request quota (same as /v1/extract).
 // returns a []byte when successful
 // returns a ProblemDetails error when the service returns a 422 status code
 func (m *PdfRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.PdfRequestable, requestConfiguration *PdfRequestBuilderPostRequestConfiguration)([]byte, error) {
@@ -53,7 +53,7 @@ func (m *PdfRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383
     }
     return res.([]byte), nil
 }
-// ToPostRequestInformation render a URL to PDF. Equivalent to /v1/scrape with format=pdf. Returns application/pdf bytes. Supported on Chrome identities; Firefox and WebKit return 400. The URL is validated and all traffic egresses through your configured proxy. Requires a paid plan and is subject to your request quota (same as /v1/extract).
+// ToPostRequestInformation render a URL to PDF. Equivalent to /v1/scrape with format=pdf. Returns real application/pdf bytes for every requested engine (PDF-capable engine selected automatically). The URL is validated and all traffic egresses through your configured proxy. Requires a paid plan and is subject to your request quota (same as /v1/extract).
 // returns a *RequestInformation when successful
 func (m *PdfRequestBuilder) ToPostRequestInformation(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.PdfRequestable, requestConfiguration *PdfRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

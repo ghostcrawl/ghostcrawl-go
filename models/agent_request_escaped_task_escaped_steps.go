@@ -4,139 +4,151 @@
 package models
 
 import (
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 type AgentRequest_task_steps struct {
-    // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additionalData map[string]any
-    // Required for observe/act.
-    instruction *string
-    // Required for extract.
-    schema AgentRequest_task_steps_schemaable
-    // The type property
-    typeEscaped *AgentRequest_task_steps_type
+	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+	additionalData map[string]any
+	// Required for observe/act.
+	instruction *string
+	// Required for extract.
+	schema AgentRequest_task_steps_schemaable
+	// The type property
+	typeEscaped *AgentRequest_task_steps_type
 }
+
 // NewAgentRequest_task_steps instantiates a new AgentRequest_task_steps and sets the default values.
-func NewAgentRequest_task_steps()(*AgentRequest_task_steps) {
-    m := &AgentRequest_task_steps{
-    }
-    m.SetAdditionalData(make(map[string]any))
-    return m
+func NewAgentRequest_task_steps() *AgentRequest_task_steps {
+	m := &AgentRequest_task_steps{}
+	m.SetAdditionalData(make(map[string]any))
+	return m
 }
+
 // CreateAgentRequest_task_stepsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateAgentRequest_task_stepsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewAgentRequest_task_steps(), nil
+func CreateAgentRequest_task_stepsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewAgentRequest_task_steps(), nil
 }
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *AgentRequest_task_steps) GetAdditionalData()(map[string]any) {
-    return m.additionalData
+func (m *AgentRequest_task_steps) GetAdditionalData() map[string]any {
+	return m.additionalData
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *AgentRequest_task_steps) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["instruction"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetInstruction(val)
-        }
-        return nil
-    }
-    res["schema"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateAgentRequest_task_steps_schemaFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetSchema(val.(AgentRequest_task_steps_schemaable))
-        }
-        return nil
-    }
-    res["type"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetEnumValue(ParseAgentRequest_task_steps_type)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetTypeEscaped(val.(*AgentRequest_task_steps_type))
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *AgentRequest_task_steps) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["instruction"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetInstruction(val)
+		}
+		return nil
+	}
+	res["schema"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateAgentRequest_task_steps_schemaFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSchema(val.(AgentRequest_task_steps_schemaable))
+		}
+		return nil
+	}
+	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseAgentRequest_task_steps_type)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTypeEscaped(val.(*AgentRequest_task_steps_type))
+		}
+		return nil
+	}
+	return res
 }
+
 // GetInstruction gets the instruction property value. Required for observe/act.
 // returns a *string when successful
-func (m *AgentRequest_task_steps) GetInstruction()(*string) {
-    return m.instruction
+func (m *AgentRequest_task_steps) GetInstruction() *string {
+	return m.instruction
 }
+
 // GetSchema gets the schema property value. Required for extract.
 // returns a AgentRequest_task_steps_schemaable when successful
-func (m *AgentRequest_task_steps) GetSchema()(AgentRequest_task_steps_schemaable) {
-    return m.schema
+func (m *AgentRequest_task_steps) GetSchema() AgentRequest_task_steps_schemaable {
+	return m.schema
 }
+
 // GetTypeEscaped gets the type property value. The type property
 // returns a *AgentRequest_task_steps_type when successful
-func (m *AgentRequest_task_steps) GetTypeEscaped()(*AgentRequest_task_steps_type) {
-    return m.typeEscaped
+func (m *AgentRequest_task_steps) GetTypeEscaped() *AgentRequest_task_steps_type {
+	return m.typeEscaped
 }
+
 // Serialize serializes information the current object
-func (m *AgentRequest_task_steps) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    {
-        err := writer.WriteStringValue("instruction", m.GetInstruction())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("schema", m.GetSchema())
-        if err != nil {
-            return err
-        }
-    }
-    if m.GetTypeEscaped() != nil {
-        cast := (*m.GetTypeEscaped()).String()
-        err := writer.WriteStringValue("type", &cast)
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteAdditionalData(m.GetAdditionalData())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *AgentRequest_task_steps) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("instruction", m.GetInstruction())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("schema", m.GetSchema())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetTypeEscaped() != nil {
+		cast := (*m.GetTypeEscaped()).String()
+		err := writer.WriteStringValue("type", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *AgentRequest_task_steps) SetAdditionalData(value map[string]any)() {
-    m.additionalData = value
+func (m *AgentRequest_task_steps) SetAdditionalData(value map[string]any) {
+	m.additionalData = value
 }
+
 // SetInstruction sets the instruction property value. Required for observe/act.
-func (m *AgentRequest_task_steps) SetInstruction(value *string)() {
-    m.instruction = value
+func (m *AgentRequest_task_steps) SetInstruction(value *string) {
+	m.instruction = value
 }
+
 // SetSchema sets the schema property value. Required for extract.
-func (m *AgentRequest_task_steps) SetSchema(value AgentRequest_task_steps_schemaable)() {
-    m.schema = value
+func (m *AgentRequest_task_steps) SetSchema(value AgentRequest_task_steps_schemaable) {
+	m.schema = value
 }
+
 // SetTypeEscaped sets the type property value. The type property
-func (m *AgentRequest_task_steps) SetTypeEscaped(value *AgentRequest_task_steps_type)() {
-    m.typeEscaped = value
+func (m *AgentRequest_task_steps) SetTypeEscaped(value *AgentRequest_task_steps_type) {
+	m.typeEscaped = value
 }
+
 type AgentRequest_task_stepsable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetInstruction()(*string)
-    GetSchema()(AgentRequest_task_steps_schemaable)
-    GetTypeEscaped()(*AgentRequest_task_steps_type)
-    SetInstruction(value *string)()
-    SetSchema(value AgentRequest_task_steps_schemaable)()
-    SetTypeEscaped(value *AgentRequest_task_steps_type)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetInstruction() *string
+	GetSchema() AgentRequest_task_steps_schemaable
+	GetTypeEscaped() *AgentRequest_task_steps_type
+	SetInstruction(value *string)
+	SetSchema(value AgentRequest_task_steps_schemaable)
+	SetTypeEscaped(value *AgentRequest_task_steps_type)
 }

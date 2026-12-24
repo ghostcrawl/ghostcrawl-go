@@ -2,41 +2,42 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 type BatchScrapeRequest_engine int
 
 const (
-    AUTO_BATCHSCRAPEREQUEST_ENGINE BatchScrapeRequest_engine = iota
-    CHROME_BATCHSCRAPEREQUEST_ENGINE
-    FIREFOX_BATCHSCRAPEREQUEST_ENGINE
-    WEBKIT_BATCHSCRAPEREQUEST_ENGINE
+	AUTO_BATCHSCRAPEREQUEST_ENGINE BatchScrapeRequest_engine = iota
+	CHROME_BATCHSCRAPEREQUEST_ENGINE
+	FIREFOX_BATCHSCRAPEREQUEST_ENGINE
+	WEBKIT_BATCHSCRAPEREQUEST_ENGINE
 )
 
 func (i BatchScrapeRequest_engine) String() string {
-    return []string{"auto", "chrome", "firefox", "webkit"}[i]
+	return []string{"auto", "chrome", "firefox", "webkit"}[i]
 }
 func ParseBatchScrapeRequest_engine(v string) (any, error) {
-    result := AUTO_BATCHSCRAPEREQUEST_ENGINE
-    switch v {
-        case "auto":
-            result = AUTO_BATCHSCRAPEREQUEST_ENGINE
-        case "chrome":
-            result = CHROME_BATCHSCRAPEREQUEST_ENGINE
-        case "firefox":
-            result = FIREFOX_BATCHSCRAPEREQUEST_ENGINE
-        case "webkit":
-            result = WEBKIT_BATCHSCRAPEREQUEST_ENGINE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := AUTO_BATCHSCRAPEREQUEST_ENGINE
+	switch v {
+	case "auto":
+		result = AUTO_BATCHSCRAPEREQUEST_ENGINE
+	case "chrome":
+		result = CHROME_BATCHSCRAPEREQUEST_ENGINE
+	case "firefox":
+		result = FIREFOX_BATCHSCRAPEREQUEST_ENGINE
+	case "webkit":
+		result = WEBKIT_BATCHSCRAPEREQUEST_ENGINE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeBatchScrapeRequest_engine(values []BatchScrapeRequest_engine) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i BatchScrapeRequest_engine) isMultiValue() bool {
-    return false
+	return false
 }

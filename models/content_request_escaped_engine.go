@@ -2,42 +2,43 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 // Engine override (content works on every engine).
 type ContentRequest_engine int
 
 const (
-    AUTO_CONTENTREQUEST_ENGINE ContentRequest_engine = iota
-    CHROME_CONTENTREQUEST_ENGINE
-    FIREFOX_CONTENTREQUEST_ENGINE
-    WEBKIT_CONTENTREQUEST_ENGINE
+	AUTO_CONTENTREQUEST_ENGINE ContentRequest_engine = iota
+	CHROME_CONTENTREQUEST_ENGINE
+	FIREFOX_CONTENTREQUEST_ENGINE
+	WEBKIT_CONTENTREQUEST_ENGINE
 )
 
 func (i ContentRequest_engine) String() string {
-    return []string{"auto", "chrome", "firefox", "webkit"}[i]
+	return []string{"auto", "chrome", "firefox", "webkit"}[i]
 }
 func ParseContentRequest_engine(v string) (any, error) {
-    result := AUTO_CONTENTREQUEST_ENGINE
-    switch v {
-        case "auto":
-            result = AUTO_CONTENTREQUEST_ENGINE
-        case "chrome":
-            result = CHROME_CONTENTREQUEST_ENGINE
-        case "firefox":
-            result = FIREFOX_CONTENTREQUEST_ENGINE
-        case "webkit":
-            result = WEBKIT_CONTENTREQUEST_ENGINE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := AUTO_CONTENTREQUEST_ENGINE
+	switch v {
+	case "auto":
+		result = AUTO_CONTENTREQUEST_ENGINE
+	case "chrome":
+		result = CHROME_CONTENTREQUEST_ENGINE
+	case "firefox":
+		result = FIREFOX_CONTENTREQUEST_ENGINE
+	case "webkit":
+		result = WEBKIT_CONTENTREQUEST_ENGINE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeContentRequest_engine(values []ContentRequest_engine) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i ContentRequest_engine) isMultiValue() bool {
-    return false
+	return false
 }

@@ -2,42 +2,43 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
-// Engine override. Engine override. PDF output is produced by the PDF-capable engine regardless of the requested value (transparent capability pin).
+
+// Engine override. PDF output is produced by the PDF-capable engine regardless of the requested value (transparent capability pin).
 type PdfRequest_engine int
 
 const (
-    AUTO_PDFREQUEST_ENGINE PdfRequest_engine = iota
-    CHROME_PDFREQUEST_ENGINE
-    FIREFOX_PDFREQUEST_ENGINE
-    WEBKIT_PDFREQUEST_ENGINE
+	AUTO_PDFREQUEST_ENGINE PdfRequest_engine = iota
+	CHROME_PDFREQUEST_ENGINE
+	FIREFOX_PDFREQUEST_ENGINE
+	WEBKIT_PDFREQUEST_ENGINE
 )
 
 func (i PdfRequest_engine) String() string {
-    return []string{"auto", "chrome", "firefox", "webkit"}[i]
+	return []string{"auto", "chrome", "firefox", "webkit"}[i]
 }
 func ParsePdfRequest_engine(v string) (any, error) {
-    result := AUTO_PDFREQUEST_ENGINE
-    switch v {
-        case "auto":
-            result = AUTO_PDFREQUEST_ENGINE
-        case "chrome":
-            result = CHROME_PDFREQUEST_ENGINE
-        case "firefox":
-            result = FIREFOX_PDFREQUEST_ENGINE
-        case "webkit":
-            result = WEBKIT_PDFREQUEST_ENGINE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := AUTO_PDFREQUEST_ENGINE
+	switch v {
+	case "auto":
+		result = AUTO_PDFREQUEST_ENGINE
+	case "chrome":
+		result = CHROME_PDFREQUEST_ENGINE
+	case "firefox":
+		result = FIREFOX_PDFREQUEST_ENGINE
+	case "webkit":
+		result = WEBKIT_PDFREQUEST_ENGINE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializePdfRequest_engine(values []PdfRequest_engine) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i PdfRequest_engine) isMultiValue() bool {
-    return false
+	return false
 }

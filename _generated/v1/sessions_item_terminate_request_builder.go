@@ -34,7 +34,7 @@ func NewSessionsItemTerminateRequestBuilder(rawUrl string, requestAdapter i2ae41
     urlParams["request-raw-url"] = rawUrl
     return NewSessionsItemTerminateRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post end the session by deleting its lease. Owner-checked against the lease (cross-org → 404,. Unlike /release (which only unpins), terminate removes the lease so the session is gone; any live browser behind it is then torn down on the next cleanup sweep. Idempotent-ish: a second terminate → 404 (already gone).
+// Post end the session. Owner-checked (cross-org → 404,. Unlike /release (which only unpins), terminate removes the session record so the session is gone; any live browser behind it is then torn down on the next cleanup sweep. Idempotent-ish: a second terminate → 404 (already gone).
 // returns a UntypedNodeable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
 func (m *SessionsItemTerminateRequestBuilder) Post(ctx context.Context, requestConfiguration *SessionsItemTerminateRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
@@ -54,7 +54,7 @@ func (m *SessionsItemTerminateRequestBuilder) Post(ctx context.Context, requestC
     }
     return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
 }
-// ToPostRequestInformation end the session by deleting its lease. Owner-checked against the lease (cross-org → 404,. Unlike /release (which only unpins), terminate removes the lease so the session is gone; any live browser behind it is then torn down on the next cleanup sweep. Idempotent-ish: a second terminate → 404 (already gone).
+// ToPostRequestInformation end the session. Owner-checked (cross-org → 404,. Unlike /release (which only unpins), terminate removes the session record so the session is gone; any live browser behind it is then torn down on the next cleanup sweep. Idempotent-ish: a second terminate → 404 (already gone).
 // returns a *RequestInformation when successful
 func (m *SessionsItemTerminateRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *SessionsItemTerminateRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

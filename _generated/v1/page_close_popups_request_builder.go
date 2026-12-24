@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -35,9 +34,10 @@ func NewPageClosePopupsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7da
     return NewPageClosePopupsRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Post close any popup tab opened on a live cloud session (works on every engine). Every non-primary, off-host http page is closed while the primary page and same-host tabs are kept. Returns ``{closed: [urls], count}``. Tier and ownership checks mirror the other page tools.
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PostAsClosePopupsPostResponse instead.
+// returns a PageClosePopupsResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *PageClosePopupsRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ClosePopupsBodyable, requestConfiguration *PageClosePopupsRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *PageClosePopupsRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ClosePopupsBodyable, requestConfiguration *PageClosePopupsRequestBuilderPostRequestConfiguration)(PageClosePopupsResponseable, error) {
     requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,14 +45,34 @@ func (m *PageClosePopupsRequestBuilder) Post(ctx context.Context, body ib5cfef42
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreatePageClosePopupsResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(PageClosePopupsResponseable), nil
+}
+// PostAsClosePopupsPostResponse close any popup tab opened on a live cloud session (works on every engine). Every non-primary, off-host http page is closed while the primary page and same-host tabs are kept. Returns ``{closed: [urls], count}``. Tier and ownership checks mirror the other page tools.
+// returns a PageClosePopupsPostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *PageClosePopupsRequestBuilder) PostAsClosePopupsPostResponse(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ClosePopupsBodyable, requestConfiguration *PageClosePopupsRequestBuilderPostRequestConfiguration)(PageClosePopupsPostResponseable, error) {
+    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreatePageClosePopupsPostResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(PageClosePopupsPostResponseable), nil
 }
 // ToPostRequestInformation close any popup tab opened on a live cloud session (works on every engine). Every non-primary, off-host http page is closed while the primary page and same-host tabs are kept. Returns ``{closed: [urls], count}``. Tier and ownership checks mirror the other page tools.
 // returns a *RequestInformation when successful

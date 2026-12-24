@@ -4,73 +4,96 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // RecordingsItemVisualStopRequestBuilder builds and executes requests for operations under \v1\recordings\{recording_-id}\visual\stop
 type RecordingsItemVisualStopRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // RecordingsItemVisualStopRequestBuilderPostRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type RecordingsItemVisualStopRequestBuilderPostRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
+
 // NewRecordingsItemVisualStopRequestBuilderInternal instantiates a new RecordingsItemVisualStopRequestBuilder and sets the default values.
-func NewRecordingsItemVisualStopRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*RecordingsItemVisualStopRequestBuilder) {
-    m := &RecordingsItemVisualStopRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/recordings/{recording_%2Did}/visual/stop", pathParameters),
-    }
-    return m
+func NewRecordingsItemVisualStopRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *RecordingsItemVisualStopRequestBuilder {
+	m := &RecordingsItemVisualStopRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/recordings/{recording_%2Did}/visual/stop", pathParameters),
+	}
+	return m
 }
+
 // NewRecordingsItemVisualStopRequestBuilder instantiates a new RecordingsItemVisualStopRequestBuilder and sets the default values.
-func NewRecordingsItemVisualStopRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*RecordingsItemVisualStopRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewRecordingsItemVisualStopRequestBuilderInternal(urlParams, requestAdapter)
+func NewRecordingsItemVisualStopRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *RecordingsItemVisualStopRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewRecordingsItemVisualStopRequestBuilderInternal(urlParams, requestAdapter)
 }
+
 // Post stop a visual recording and finalize (assemble m3u8 manifest). Returns 200 with manifest_ref.
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PostAsStopPostResponse instead.
+// returns a RecordingsItemVisualStopResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *RecordingsItemVisualStopRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AuthContextable, requestConfiguration *RecordingsItemVisualStopRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
-    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+func (m *RecordingsItemVisualStopRequestBuilder) Post(ctx context.Context, requestConfiguration *RecordingsItemVisualStopRequestBuilderPostRequestConfiguration) (RecordingsItemVisualStopResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualStopResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(RecordingsItemVisualStopResponseable), nil
 }
+
+// PostAsStopPostResponse stop a visual recording and finalize (assemble m3u8 manifest). Returns 200 with manifest_ref.
+// returns a RecordingsItemVisualStopPostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *RecordingsItemVisualStopRequestBuilder) PostAsStopPostResponse(ctx context.Context, requestConfiguration *RecordingsItemVisualStopRequestBuilderPostRequestConfiguration) (RecordingsItemVisualStopPostResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualStopPostResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(RecordingsItemVisualStopPostResponseable), nil
+}
+
 // ToPostRequestInformation stop a visual recording and finalize (assemble m3u8 manifest). Returns 200 with manifest_ref.
 // returns a *RequestInformation when successful
-func (m *RecordingsItemVisualStopRequestBuilder) ToPostRequestInformation(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AuthContextable, requestConfiguration *RecordingsItemVisualStopRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
-    if err != nil {
-        return nil, err
-    }
-    return requestInfo, nil
+func (m *RecordingsItemVisualStopRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *RecordingsItemVisualStopRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *RecordingsItemVisualStopRequestBuilder when successful
-func (m *RecordingsItemVisualStopRequestBuilder) WithUrl(rawUrl string)(*RecordingsItemVisualStopRequestBuilder) {
-    return NewRecordingsItemVisualStopRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *RecordingsItemVisualStopRequestBuilder) WithUrl(rawUrl string) *RecordingsItemVisualStopRequestBuilder {
+	return NewRecordingsItemVisualStopRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }

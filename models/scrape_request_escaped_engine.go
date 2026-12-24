@@ -2,42 +2,43 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 // Engine override. 'auto' (default): the identity's browser decides the engine. 'chrome'|'firefox'|'webkit': force that engine, enforced only if coherent with the identity (e.g. iOS identities are always webkit); incoherent picks are rejected, never coerced to a hybrid.
 type ScrapeRequest_engine int
 
 const (
-    AUTO_SCRAPEREQUEST_ENGINE ScrapeRequest_engine = iota
-    CHROME_SCRAPEREQUEST_ENGINE
-    FIREFOX_SCRAPEREQUEST_ENGINE
-    WEBKIT_SCRAPEREQUEST_ENGINE
+	AUTO_SCRAPEREQUEST_ENGINE ScrapeRequest_engine = iota
+	CHROME_SCRAPEREQUEST_ENGINE
+	FIREFOX_SCRAPEREQUEST_ENGINE
+	WEBKIT_SCRAPEREQUEST_ENGINE
 )
 
 func (i ScrapeRequest_engine) String() string {
-    return []string{"auto", "chrome", "firefox", "webkit"}[i]
+	return []string{"auto", "chrome", "firefox", "webkit"}[i]
 }
 func ParseScrapeRequest_engine(v string) (any, error) {
-    result := AUTO_SCRAPEREQUEST_ENGINE
-    switch v {
-        case "auto":
-            result = AUTO_SCRAPEREQUEST_ENGINE
-        case "chrome":
-            result = CHROME_SCRAPEREQUEST_ENGINE
-        case "firefox":
-            result = FIREFOX_SCRAPEREQUEST_ENGINE
-        case "webkit":
-            result = WEBKIT_SCRAPEREQUEST_ENGINE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := AUTO_SCRAPEREQUEST_ENGINE
+	switch v {
+	case "auto":
+		result = AUTO_SCRAPEREQUEST_ENGINE
+	case "chrome":
+		result = CHROME_SCRAPEREQUEST_ENGINE
+	case "firefox":
+		result = FIREFOX_SCRAPEREQUEST_ENGINE
+	case "webkit":
+		result = WEBKIT_SCRAPEREQUEST_ENGINE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeScrapeRequest_engine(values []ScrapeRequest_engine) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i ScrapeRequest_engine) isMultiValue() bool {
-    return false
+	return false
 }

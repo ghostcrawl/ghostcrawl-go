@@ -4,76 +4,82 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // AgentRequestBuilder builds and executes requests for operations under \v1\agent
 type AgentRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // AgentRequestBuilderPostRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type AgentRequestBuilderPostRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
+
 // NewAgentRequestBuilderInternal instantiates a new AgentRequestBuilder and sets the default values.
-func NewAgentRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*AgentRequestBuilder) {
-    m := &AgentRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/agent", pathParameters),
-    }
-    return m
+func NewAgentRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *AgentRequestBuilder {
+	m := &AgentRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/agent", pathParameters),
+	}
+	return m
 }
+
 // NewAgentRequestBuilder instantiates a new AgentRequestBuilder and sets the default values.
-func NewAgentRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*AgentRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewAgentRequestBuilderInternal(urlParams, requestAdapter)
+func NewAgentRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *AgentRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewAgentRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post start agent lane request
-// returns a []byte when successful
+
+// Post bETA / opt-in. The REST agent lane is disabled by default and returns 404 until enabled for your account/deployment (see the 404 response below). The agent capability is generally available via the MCP `ghostcrawl_agent` tool; this REST surface is still stabilising. Contact support to enable it.
+// returns a AgentCompletedEnvelopeable when successful
 // returns a ErrorEnvelope error when the service returns a 400 status code
-// returns a Agent404Error error when the service returns a 404 status code
+// returns a AgentCompletedEnvelope404Error error when the service returns a 404 status code
 // returns a ErrorEnvelope error when the service returns a 503 status code
-func (m *AgentRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AgentRequestable, requestConfiguration *AgentRequestBuilderPostRequestConfiguration)([]byte, error) {
-    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "400": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateErrorEnvelopeFromDiscriminatorValue,
-        "404": CreateAgent404ErrorFromDiscriminatorValue,
-        "503": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateErrorEnvelopeFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.SendPrimitive(ctx, requestInfo, "[]byte", errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.([]byte), nil
+func (m *AgentRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AgentRequestable, requestConfiguration *AgentRequestBuilderPostRequestConfiguration) (ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AgentCompletedEnvelopeable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"400": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateErrorEnvelopeFromDiscriminatorValue,
+		"404": CreateAgentCompletedEnvelope404ErrorFromDiscriminatorValue,
+		"503": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateErrorEnvelopeFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateAgentCompletedEnvelopeFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AgentCompletedEnvelopeable), nil
 }
-// ToPostRequestInformation start agent lane request
+
+// ToPostRequestInformation bETA / opt-in. The REST agent lane is disabled by default and returns 404 until enabled for your account/deployment (see the 404 response below). The agent capability is generally available via the MCP `ghostcrawl_agent` tool; this REST surface is still stabilising. Contact support to enable it.
 // returns a *RequestInformation when successful
-func (m *AgentRequestBuilder) ToPostRequestInformation(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AgentRequestable, requestConfiguration *AgentRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json, application/problem+json")
-    err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
-    if err != nil {
-        return nil, err
-    }
-    return requestInfo, nil
+func (m *AgentRequestBuilder) ToPostRequestInformation(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AgentRequestable, requestConfiguration *AgentRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
+	if err != nil {
+		return nil, err
+	}
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *AgentRequestBuilder when successful
-func (m *AgentRequestBuilder) WithUrl(rawUrl string)(*AgentRequestBuilder) {
-    return NewAgentRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *AgentRequestBuilder) WithUrl(rawUrl string) *AgentRequestBuilder {
+	return NewAgentRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }

@@ -4,28 +4,55 @@
 package v1
 
 import (
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // SelfhostRequestBuilder builds and executes requests for operations under \v1\selfhost
 type SelfhostRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // Byo the byo property
 // returns a *SelfhostByoRequestBuilder when successful
-func (m *SelfhostRequestBuilder) Byo()(*SelfhostByoRequestBuilder) {
-    return NewSelfhostByoRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *SelfhostRequestBuilder) Byo() *SelfhostByoRequestBuilder {
+	return NewSelfhostByoRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// Confirm the confirm property
+// returns a *SelfhostConfirmRequestBuilder when successful
+func (m *SelfhostRequestBuilder) Confirm() *SelfhostConfirmRequestBuilder {
+	return NewSelfhostConfirmRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// ConfirmNewKey the confirmNewKey property
+// returns a *SelfhostConfirmNewKeyRequestBuilder when successful
+func (m *SelfhostRequestBuilder) ConfirmNewKey() *SelfhostConfirmNewKeyRequestBuilder {
+	return NewSelfhostConfirmNewKeyRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewSelfhostRequestBuilderInternal instantiates a new SelfhostRequestBuilder and sets the default values.
-func NewSelfhostRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*SelfhostRequestBuilder) {
-    m := &SelfhostRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/selfhost", pathParameters),
-    }
-    return m
+func NewSelfhostRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SelfhostRequestBuilder {
+	m := &SelfhostRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/selfhost", pathParameters),
+	}
+	return m
 }
+
 // NewSelfhostRequestBuilder instantiates a new SelfhostRequestBuilder and sets the default values.
-func NewSelfhostRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*SelfhostRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewSelfhostRequestBuilderInternal(urlParams, requestAdapter)
+func NewSelfhostRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SelfhostRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewSelfhostRequestBuilderInternal(urlParams, requestAdapter)
+}
+
+// RequestKey the requestKey property
+// returns a *SelfhostRequestKeyRequestBuilder when successful
+func (m *SelfhostRequestBuilder) RequestKey() *SelfhostRequestKeyRequestBuilder {
+	return NewSelfhostRequestKeyRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// RequestNewKey the requestNewKey property
+// returns a *SelfhostRequestNewKeyRequestBuilder when successful
+func (m *SelfhostRequestBuilder) RequestNewKey() *SelfhostRequestNewKeyRequestBuilder {
+	return NewSelfhostRequestNewKeyRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }

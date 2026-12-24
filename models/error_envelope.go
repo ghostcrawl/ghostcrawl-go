@@ -4,350 +4,378 @@
 package models
 
 import (
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22 "github.com/google/uuid"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22 "github.com/google/uuid"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 type ErrorEnvelope struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ApiError
-    // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additionalData map[string]any
-    // The detail property
-    detail *string
-    // The error property
-    errorEscaped *string
-    // The field property
-    field *string
-    // The lane property
-    lane *string
-    // The limits property
-    limits ErrorEnvelope_limitsable
-    // The ok property
-    ok *bool
-    // The reason property
-    reason *string
-    // The route property
-    route *string
-    // The session_id property
-    session_id *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
-    // The status property
-    status *int32
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ApiError
+	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+	additionalData map[string]any
+	// The detail property
+	detail *string
+	// The error property
+	errorEscaped *string
+	// The field property
+	field *string
+	// The lane property
+	lane *string
+	// The limits property
+	limits ErrorEnvelope_limitsable
+	// The ok property
+	ok *bool
+	// The reason property
+	reason *string
+	// The route property
+	route *string
+	// The session_id property
+	session_id *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
+	// The status property
+	status *int32
 }
+
 // NewErrorEnvelope instantiates a new ErrorEnvelope and sets the default values.
-func NewErrorEnvelope()(*ErrorEnvelope) {
-    m := &ErrorEnvelope{
-        ApiError: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewApiError(),
-    }
-    m.SetAdditionalData(make(map[string]any))
-    return m
+func NewErrorEnvelope() *ErrorEnvelope {
+	m := &ErrorEnvelope{
+		ApiError: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewApiError(),
+	}
+	m.SetAdditionalData(make(map[string]any))
+	return m
 }
+
 // CreateErrorEnvelopeFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateErrorEnvelopeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewErrorEnvelope(), nil
+func CreateErrorEnvelopeFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewErrorEnvelope(), nil
 }
+
 // Error the primary error message.
 // returns a string when successful
-func (m *ErrorEnvelope) Error()(string) {
-    return m.ApiError.Error()
+func (m *ErrorEnvelope) Error() string {
+	return m.ApiError.Error()
 }
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *ErrorEnvelope) GetAdditionalData()(map[string]any) {
-    return m.additionalData
+func (m *ErrorEnvelope) GetAdditionalData() map[string]any {
+	return m.additionalData
 }
+
 // GetDetail gets the detail property value. The detail property
 // returns a *string when successful
-func (m *ErrorEnvelope) GetDetail()(*string) {
-    return m.detail
+func (m *ErrorEnvelope) GetDetail() *string {
+	return m.detail
 }
+
 // GetErrorEscaped gets the error property value. The error property
 // returns a *string when successful
-func (m *ErrorEnvelope) GetErrorEscaped()(*string) {
-    return m.errorEscaped
+func (m *ErrorEnvelope) GetErrorEscaped() *string {
+	return m.errorEscaped
 }
+
 // GetField gets the field property value. The field property
 // returns a *string when successful
-func (m *ErrorEnvelope) GetField()(*string) {
-    return m.field
+func (m *ErrorEnvelope) GetField() *string {
+	return m.field
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ErrorEnvelope) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["detail"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetDetail(val)
-        }
-        return nil
-    }
-    res["error"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetErrorEscaped(val)
-        }
-        return nil
-    }
-    res["field"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetField(val)
-        }
-        return nil
-    }
-    res["lane"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetLane(val)
-        }
-        return nil
-    }
-    res["limits"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateErrorEnvelope_limitsFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetLimits(val.(ErrorEnvelope_limitsable))
-        }
-        return nil
-    }
-    res["ok"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetBoolValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetOk(val)
-        }
-        return nil
-    }
-    res["reason"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetReason(val)
-        }
-        return nil
-    }
-    res["route"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetRoute(val)
-        }
-        return nil
-    }
-    res["session_id"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetUUIDValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetSessionId(val)
-        }
-        return nil
-    }
-    res["status"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetInt32Value()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetStatus(val)
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ErrorEnvelope) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["detail"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetDetail(val)
+		}
+		return nil
+	}
+	res["error"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetErrorEscaped(val)
+		}
+		return nil
+	}
+	res["field"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetField(val)
+		}
+		return nil
+	}
+	res["lane"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLane(val)
+		}
+		return nil
+	}
+	res["limits"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateErrorEnvelope_limitsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLimits(val.(ErrorEnvelope_limitsable))
+		}
+		return nil
+	}
+	res["ok"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOk(val)
+		}
+		return nil
+	}
+	res["reason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetReason(val)
+		}
+		return nil
+	}
+	res["route"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRoute(val)
+		}
+		return nil
+	}
+	res["session_id"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetUUIDValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSessionId(val)
+		}
+		return nil
+	}
+	res["status"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetStatus(val)
+		}
+		return nil
+	}
+	return res
 }
+
 // GetLane gets the lane property value. The lane property
 // returns a *string when successful
-func (m *ErrorEnvelope) GetLane()(*string) {
-    return m.lane
+func (m *ErrorEnvelope) GetLane() *string {
+	return m.lane
 }
+
 // GetLimits gets the limits property value. The limits property
 // returns a ErrorEnvelope_limitsable when successful
-func (m *ErrorEnvelope) GetLimits()(ErrorEnvelope_limitsable) {
-    return m.limits
+func (m *ErrorEnvelope) GetLimits() ErrorEnvelope_limitsable {
+	return m.limits
 }
+
 // GetOk gets the ok property value. The ok property
 // returns a *bool when successful
-func (m *ErrorEnvelope) GetOk()(*bool) {
-    return m.ok
+func (m *ErrorEnvelope) GetOk() *bool {
+	return m.ok
 }
+
 // GetReason gets the reason property value. The reason property
 // returns a *string when successful
-func (m *ErrorEnvelope) GetReason()(*string) {
-    return m.reason
+func (m *ErrorEnvelope) GetReason() *string {
+	return m.reason
 }
+
 // GetRoute gets the route property value. The route property
 // returns a *string when successful
-func (m *ErrorEnvelope) GetRoute()(*string) {
-    return m.route
+func (m *ErrorEnvelope) GetRoute() *string {
+	return m.route
 }
+
 // GetSessionId gets the session_id property value. The session_id property
 // returns a *UUID when successful
-func (m *ErrorEnvelope) GetSessionId()(*i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID) {
-    return m.session_id
+func (m *ErrorEnvelope) GetSessionId() *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID {
+	return m.session_id
 }
+
 // GetStatus gets the status property value. The status property
 // returns a *int32 when successful
-func (m *ErrorEnvelope) GetStatus()(*int32) {
-    return m.status
+func (m *ErrorEnvelope) GetStatus() *int32 {
+	return m.status
 }
+
 // Serialize serializes information the current object
-func (m *ErrorEnvelope) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    {
-        err := writer.WriteStringValue("detail", m.GetDetail())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("error", m.GetErrorEscaped())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("field", m.GetField())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("lane", m.GetLane())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("limits", m.GetLimits())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteBoolValue("ok", m.GetOk())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("reason", m.GetReason())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("route", m.GetRoute())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteUUIDValue("session_id", m.GetSessionId())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteInt32Value("status", m.GetStatus())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteAdditionalData(m.GetAdditionalData())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ErrorEnvelope) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("detail", m.GetDetail())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("error", m.GetErrorEscaped())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("field", m.GetField())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("lane", m.GetLane())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("limits", m.GetLimits())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("ok", m.GetOk())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("reason", m.GetReason())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("route", m.GetRoute())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteUUIDValue("session_id", m.GetSessionId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("status", m.GetStatus())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *ErrorEnvelope) SetAdditionalData(value map[string]any)() {
-    m.additionalData = value
+func (m *ErrorEnvelope) SetAdditionalData(value map[string]any) {
+	m.additionalData = value
 }
+
 // SetDetail sets the detail property value. The detail property
-func (m *ErrorEnvelope) SetDetail(value *string)() {
-    m.detail = value
+func (m *ErrorEnvelope) SetDetail(value *string) {
+	m.detail = value
 }
+
 // SetErrorEscaped sets the error property value. The error property
-func (m *ErrorEnvelope) SetErrorEscaped(value *string)() {
-    m.errorEscaped = value
+func (m *ErrorEnvelope) SetErrorEscaped(value *string) {
+	m.errorEscaped = value
 }
+
 // SetField sets the field property value. The field property
-func (m *ErrorEnvelope) SetField(value *string)() {
-    m.field = value
+func (m *ErrorEnvelope) SetField(value *string) {
+	m.field = value
 }
+
 // SetLane sets the lane property value. The lane property
-func (m *ErrorEnvelope) SetLane(value *string)() {
-    m.lane = value
+func (m *ErrorEnvelope) SetLane(value *string) {
+	m.lane = value
 }
+
 // SetLimits sets the limits property value. The limits property
-func (m *ErrorEnvelope) SetLimits(value ErrorEnvelope_limitsable)() {
-    m.limits = value
+func (m *ErrorEnvelope) SetLimits(value ErrorEnvelope_limitsable) {
+	m.limits = value
 }
+
 // SetOk sets the ok property value. The ok property
-func (m *ErrorEnvelope) SetOk(value *bool)() {
-    m.ok = value
+func (m *ErrorEnvelope) SetOk(value *bool) {
+	m.ok = value
 }
+
 // SetReason sets the reason property value. The reason property
-func (m *ErrorEnvelope) SetReason(value *string)() {
-    m.reason = value
+func (m *ErrorEnvelope) SetReason(value *string) {
+	m.reason = value
 }
+
 // SetRoute sets the route property value. The route property
-func (m *ErrorEnvelope) SetRoute(value *string)() {
-    m.route = value
+func (m *ErrorEnvelope) SetRoute(value *string) {
+	m.route = value
 }
+
 // SetSessionId sets the session_id property value. The session_id property
-func (m *ErrorEnvelope) SetSessionId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)() {
-    m.session_id = value
+func (m *ErrorEnvelope) SetSessionId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID) {
+	m.session_id = value
 }
+
 // SetStatus sets the status property value. The status property
-func (m *ErrorEnvelope) SetStatus(value *int32)() {
-    m.status = value
+func (m *ErrorEnvelope) SetStatus(value *int32) {
+	m.status = value
 }
+
 type ErrorEnvelopeable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetDetail()(*string)
-    GetErrorEscaped()(*string)
-    GetField()(*string)
-    GetLane()(*string)
-    GetLimits()(ErrorEnvelope_limitsable)
-    GetOk()(*bool)
-    GetReason()(*string)
-    GetRoute()(*string)
-    GetSessionId()(*i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)
-    GetStatus()(*int32)
-    SetDetail(value *string)()
-    SetErrorEscaped(value *string)()
-    SetField(value *string)()
-    SetLane(value *string)()
-    SetLimits(value ErrorEnvelope_limitsable)()
-    SetOk(value *bool)()
-    SetReason(value *string)()
-    SetRoute(value *string)()
-    SetSessionId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)()
-    SetStatus(value *int32)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetDetail() *string
+	GetErrorEscaped() *string
+	GetField() *string
+	GetLane() *string
+	GetLimits() ErrorEnvelope_limitsable
+	GetOk() *bool
+	GetReason() *string
+	GetRoute() *string
+	GetSessionId() *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
+	GetStatus() *int32
+	SetDetail(value *string)
+	SetErrorEscaped(value *string)
+	SetField(value *string)
+	SetLane(value *string)
+	SetLimits(value ErrorEnvelope_limitsable)
+	SetOk(value *bool)
+	SetReason(value *string)
+	SetRoute(value *string)
+	SetSessionId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)
+	SetStatus(value *int32)
 }

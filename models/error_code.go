@@ -2,99 +2,103 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 // Stable, machine-readable error code. The same vocabulary is used across every endpoint and every SDK. Codes are grouped into two channels: codes returned on a non-2xx response (a problem on our side) and codes returned inside a 200 response body (a problem reaching the target).
 type ErrorCode int
 
 const (
-    BAD_REQUEST_ERRORCODE ErrorCode = iota
-    UNAUTHORIZED_ERRORCODE
-    FORBIDDEN_ERRORCODE
-    PAYMENT_REQUIRED_ERRORCODE
-    NOT_FOUND_ERRORCODE
-    CONFLICT_ERRORCODE
-    BYO_PROXY_INVALID_ERRORCODE
-    TIER_UNAVAILABLE_ERRORCODE
-    RATE_LIMITED_ERRORCODE
-    QUOTA_BACKEND_UNAVAILABLE_ERRORCODE
-    POOL_EXHAUSTED_ERRORCODE
-    EGRESS_INTEGRITY_FAILED_ERRORCODE
-    RENDER_HUNG_ERRORCODE
-    ENGINE_CRASHED_ERRORCODE
-    RENDER_TIMEOUT_ERRORCODE
-    ENGINE_TIMEOUT_ERRORCODE
-    SERVICE_UNAVAILABLE_ERRORCODE
-    INTERNAL_ERROR_ERRORCODE
-    TARGET_HTTP_ERROR_ERRORCODE
-    NAVIGATION_FAILED_ERRORCODE
-    BLOCKED_ERRORCODE
-    CAPTCHA_REQUIRED_ERRORCODE
-    EMPTY_CONTENT_ERRORCODE
+	BAD_REQUEST_ERRORCODE ErrorCode = iota
+	UNAUTHORIZED_ERRORCODE
+	FORBIDDEN_ERRORCODE
+	PAYMENT_REQUIRED_ERRORCODE
+	NOT_FOUND_ERRORCODE
+	CONFLICT_ERRORCODE
+	BYO_PROXY_INVALID_ERRORCODE
+	TIER_UNAVAILABLE_ERRORCODE
+	ROUTING_MODE_INCOHERENT_CLAIM_OS_ERRORCODE
+	RATE_LIMITED_ERRORCODE
+	QUOTA_BACKEND_UNAVAILABLE_ERRORCODE
+	POOL_EXHAUSTED_ERRORCODE
+	EGRESS_INTEGRITY_FAILED_ERRORCODE
+	RENDER_HUNG_ERRORCODE
+	ENGINE_CRASHED_ERRORCODE
+	RENDER_TIMEOUT_ERRORCODE
+	ENGINE_TIMEOUT_ERRORCODE
+	SERVICE_UNAVAILABLE_ERRORCODE
+	INTERNAL_ERROR_ERRORCODE
+	TARGET_HTTP_ERROR_ERRORCODE
+	NAVIGATION_FAILED_ERRORCODE
+	BLOCKED_ERRORCODE
+	CAPTCHA_REQUIRED_ERRORCODE
+	EMPTY_CONTENT_ERRORCODE
 )
 
 func (i ErrorCode) String() string {
-    return []string{"bad_request", "unauthorized", "forbidden", "payment_required", "not_found", "conflict", "byo_proxy_invalid", "tier_unavailable", "rate_limited", "quota_backend_unavailable", "pool_exhausted", "egress_integrity_failed", "render_hung", "engine_crashed", "render_timeout", "engine_timeout", "service_unavailable", "internal_error", "target_http_error", "navigation_failed", "blocked", "captcha_required", "empty_content"}[i]
+	return []string{"bad_request", "unauthorized", "forbidden", "payment_required", "not_found", "conflict", "byo_proxy_invalid", "tier_unavailable", "routing_mode_incoherent_claim_os", "rate_limited", "quota_backend_unavailable", "pool_exhausted", "egress_integrity_failed", "render_hung", "engine_crashed", "render_timeout", "engine_timeout", "service_unavailable", "internal_error", "target_http_error", "navigation_failed", "blocked", "captcha_required", "empty_content"}[i]
 }
 func ParseErrorCode(v string) (any, error) {
-    result := BAD_REQUEST_ERRORCODE
-    switch v {
-        case "bad_request":
-            result = BAD_REQUEST_ERRORCODE
-        case "unauthorized":
-            result = UNAUTHORIZED_ERRORCODE
-        case "forbidden":
-            result = FORBIDDEN_ERRORCODE
-        case "payment_required":
-            result = PAYMENT_REQUIRED_ERRORCODE
-        case "not_found":
-            result = NOT_FOUND_ERRORCODE
-        case "conflict":
-            result = CONFLICT_ERRORCODE
-        case "byo_proxy_invalid":
-            result = BYO_PROXY_INVALID_ERRORCODE
-        case "tier_unavailable":
-            result = TIER_UNAVAILABLE_ERRORCODE
-        case "rate_limited":
-            result = RATE_LIMITED_ERRORCODE
-        case "quota_backend_unavailable":
-            result = QUOTA_BACKEND_UNAVAILABLE_ERRORCODE
-        case "pool_exhausted":
-            result = POOL_EXHAUSTED_ERRORCODE
-        case "egress_integrity_failed":
-            result = EGRESS_INTEGRITY_FAILED_ERRORCODE
-        case "render_hung":
-            result = RENDER_HUNG_ERRORCODE
-        case "engine_crashed":
-            result = ENGINE_CRASHED_ERRORCODE
-        case "render_timeout":
-            result = RENDER_TIMEOUT_ERRORCODE
-        case "engine_timeout":
-            result = ENGINE_TIMEOUT_ERRORCODE
-        case "service_unavailable":
-            result = SERVICE_UNAVAILABLE_ERRORCODE
-        case "internal_error":
-            result = INTERNAL_ERROR_ERRORCODE
-        case "target_http_error":
-            result = TARGET_HTTP_ERROR_ERRORCODE
-        case "navigation_failed":
-            result = NAVIGATION_FAILED_ERRORCODE
-        case "blocked":
-            result = BLOCKED_ERRORCODE
-        case "captcha_required":
-            result = CAPTCHA_REQUIRED_ERRORCODE
-        case "empty_content":
-            result = EMPTY_CONTENT_ERRORCODE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := BAD_REQUEST_ERRORCODE
+	switch v {
+	case "bad_request":
+		result = BAD_REQUEST_ERRORCODE
+	case "unauthorized":
+		result = UNAUTHORIZED_ERRORCODE
+	case "forbidden":
+		result = FORBIDDEN_ERRORCODE
+	case "payment_required":
+		result = PAYMENT_REQUIRED_ERRORCODE
+	case "not_found":
+		result = NOT_FOUND_ERRORCODE
+	case "conflict":
+		result = CONFLICT_ERRORCODE
+	case "byo_proxy_invalid":
+		result = BYO_PROXY_INVALID_ERRORCODE
+	case "tier_unavailable":
+		result = TIER_UNAVAILABLE_ERRORCODE
+	case "routing_mode_incoherent_claim_os":
+		result = ROUTING_MODE_INCOHERENT_CLAIM_OS_ERRORCODE
+	case "rate_limited":
+		result = RATE_LIMITED_ERRORCODE
+	case "quota_backend_unavailable":
+		result = QUOTA_BACKEND_UNAVAILABLE_ERRORCODE
+	case "pool_exhausted":
+		result = POOL_EXHAUSTED_ERRORCODE
+	case "egress_integrity_failed":
+		result = EGRESS_INTEGRITY_FAILED_ERRORCODE
+	case "render_hung":
+		result = RENDER_HUNG_ERRORCODE
+	case "engine_crashed":
+		result = ENGINE_CRASHED_ERRORCODE
+	case "render_timeout":
+		result = RENDER_TIMEOUT_ERRORCODE
+	case "engine_timeout":
+		result = ENGINE_TIMEOUT_ERRORCODE
+	case "service_unavailable":
+		result = SERVICE_UNAVAILABLE_ERRORCODE
+	case "internal_error":
+		result = INTERNAL_ERROR_ERRORCODE
+	case "target_http_error":
+		result = TARGET_HTTP_ERROR_ERRORCODE
+	case "navigation_failed":
+		result = NAVIGATION_FAILED_ERRORCODE
+	case "blocked":
+		result = BLOCKED_ERRORCODE
+	case "captcha_required":
+		result = CAPTCHA_REQUIRED_ERRORCODE
+	case "empty_content":
+		result = EMPTY_CONTENT_ERRORCODE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeErrorCode(values []ErrorCode) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i ErrorCode) isMultiValue() bool {
-    return false
+	return false
 }

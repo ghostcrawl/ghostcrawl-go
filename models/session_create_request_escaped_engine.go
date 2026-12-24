@@ -2,41 +2,42 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 type SessionCreateRequest_engine int
 
 const (
-    CHROME_SESSIONCREATEREQUEST_ENGINE SessionCreateRequest_engine = iota
-    FIREFOX_SESSIONCREATEREQUEST_ENGINE
-    WEBKIT_SESSIONCREATEREQUEST_ENGINE
-    AUTO_SESSIONCREATEREQUEST_ENGINE
+	CHROME_SESSIONCREATEREQUEST_ENGINE SessionCreateRequest_engine = iota
+	FIREFOX_SESSIONCREATEREQUEST_ENGINE
+	WEBKIT_SESSIONCREATEREQUEST_ENGINE
+	AUTO_SESSIONCREATEREQUEST_ENGINE
 )
 
 func (i SessionCreateRequest_engine) String() string {
-    return []string{"chrome", "firefox", "webkit", "auto"}[i]
+	return []string{"chrome", "firefox", "webkit", "auto"}[i]
 }
 func ParseSessionCreateRequest_engine(v string) (any, error) {
-    result := CHROME_SESSIONCREATEREQUEST_ENGINE
-    switch v {
-        case "chrome":
-            result = CHROME_SESSIONCREATEREQUEST_ENGINE
-        case "firefox":
-            result = FIREFOX_SESSIONCREATEREQUEST_ENGINE
-        case "webkit":
-            result = WEBKIT_SESSIONCREATEREQUEST_ENGINE
-        case "auto":
-            result = AUTO_SESSIONCREATEREQUEST_ENGINE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := CHROME_SESSIONCREATEREQUEST_ENGINE
+	switch v {
+	case "chrome":
+		result = CHROME_SESSIONCREATEREQUEST_ENGINE
+	case "firefox":
+		result = FIREFOX_SESSIONCREATEREQUEST_ENGINE
+	case "webkit":
+		result = WEBKIT_SESSIONCREATEREQUEST_ENGINE
+	case "auto":
+		result = AUTO_SESSIONCREATEREQUEST_ENGINE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeSessionCreateRequest_engine(values []SessionCreateRequest_engine) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i SessionCreateRequest_engine) isMultiValue() bool {
-    return false
+	return false
 }

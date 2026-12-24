@@ -7,8 +7,9 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
+// TakeoverActionBody request body for starting or ending an interactive takeover.
 type TakeoverActionBody struct {
-    // 'mint' or 'release'
+    // 'mint' to start, 'release' to end
     action *string
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
@@ -25,7 +26,7 @@ func NewTakeoverActionBody()(*TakeoverActionBody) {
 func CreateTakeoverActionBodyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
     return NewTakeoverActionBody(), nil
 }
-// GetAction gets the action property value. 'mint' or 'release'
+// GetAction gets the action property value. 'mint' to start, 'release' to end
 // returns a *string when successful
 func (m *TakeoverActionBody) GetAction()(*string) {
     return m.action
@@ -67,7 +68,7 @@ func (m *TakeoverActionBody) Serialize(writer i878a80d2330e89d26896388a3f487eef2
     }
     return nil
 }
-// SetAction sets the action property value. 'mint' or 'release'
+// SetAction sets the action property value. 'mint' to start, 'release' to end
 func (m *TakeoverActionBody) SetAction(value *string)() {
     m.action = value
 }

@@ -4,196 +4,212 @@
 package models
 
 import (
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 type ErrorEnvelope_limits struct {
-    // The active property
-    active *int32
-    // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additionalData map[string]any
-    // The max_active property
-    max_active *int32
-    // The max_queue property
-    max_queue *int32
-    // The queued property
-    queued *int32
-    // The reason property
-    reason *string
+	// The active property
+	active *int32
+	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+	additionalData map[string]any
+	// The max_active property
+	max_active *int32
+	// The max_queue property
+	max_queue *int32
+	// The queued property
+	queued *int32
+	// The reason property
+	reason *string
 }
+
 // NewErrorEnvelope_limits instantiates a new ErrorEnvelope_limits and sets the default values.
-func NewErrorEnvelope_limits()(*ErrorEnvelope_limits) {
-    m := &ErrorEnvelope_limits{
-    }
-    m.SetAdditionalData(make(map[string]any))
-    return m
+func NewErrorEnvelope_limits() *ErrorEnvelope_limits {
+	m := &ErrorEnvelope_limits{}
+	m.SetAdditionalData(make(map[string]any))
+	return m
 }
+
 // CreateErrorEnvelope_limitsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateErrorEnvelope_limitsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewErrorEnvelope_limits(), nil
+func CreateErrorEnvelope_limitsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewErrorEnvelope_limits(), nil
 }
+
 // GetActive gets the active property value. The active property
 // returns a *int32 when successful
-func (m *ErrorEnvelope_limits) GetActive()(*int32) {
-    return m.active
+func (m *ErrorEnvelope_limits) GetActive() *int32 {
+	return m.active
 }
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *ErrorEnvelope_limits) GetAdditionalData()(map[string]any) {
-    return m.additionalData
+func (m *ErrorEnvelope_limits) GetAdditionalData() map[string]any {
+	return m.additionalData
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ErrorEnvelope_limits) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["active"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetInt32Value()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetActive(val)
-        }
-        return nil
-    }
-    res["max_active"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetInt32Value()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetMaxActive(val)
-        }
-        return nil
-    }
-    res["max_queue"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetInt32Value()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetMaxQueue(val)
-        }
-        return nil
-    }
-    res["queued"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetInt32Value()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetQueued(val)
-        }
-        return nil
-    }
-    res["reason"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetReason(val)
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ErrorEnvelope_limits) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["active"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetActive(val)
+		}
+		return nil
+	}
+	res["max_active"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMaxActive(val)
+		}
+		return nil
+	}
+	res["max_queue"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMaxQueue(val)
+		}
+		return nil
+	}
+	res["queued"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetQueued(val)
+		}
+		return nil
+	}
+	res["reason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetReason(val)
+		}
+		return nil
+	}
+	return res
 }
+
 // GetMaxActive gets the max_active property value. The max_active property
 // returns a *int32 when successful
-func (m *ErrorEnvelope_limits) GetMaxActive()(*int32) {
-    return m.max_active
+func (m *ErrorEnvelope_limits) GetMaxActive() *int32 {
+	return m.max_active
 }
+
 // GetMaxQueue gets the max_queue property value. The max_queue property
 // returns a *int32 when successful
-func (m *ErrorEnvelope_limits) GetMaxQueue()(*int32) {
-    return m.max_queue
+func (m *ErrorEnvelope_limits) GetMaxQueue() *int32 {
+	return m.max_queue
 }
+
 // GetQueued gets the queued property value. The queued property
 // returns a *int32 when successful
-func (m *ErrorEnvelope_limits) GetQueued()(*int32) {
-    return m.queued
+func (m *ErrorEnvelope_limits) GetQueued() *int32 {
+	return m.queued
 }
+
 // GetReason gets the reason property value. The reason property
 // returns a *string when successful
-func (m *ErrorEnvelope_limits) GetReason()(*string) {
-    return m.reason
+func (m *ErrorEnvelope_limits) GetReason() *string {
+	return m.reason
 }
+
 // Serialize serializes information the current object
-func (m *ErrorEnvelope_limits) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    {
-        err := writer.WriteInt32Value("active", m.GetActive())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteInt32Value("max_active", m.GetMaxActive())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteInt32Value("max_queue", m.GetMaxQueue())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteInt32Value("queued", m.GetQueued())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("reason", m.GetReason())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteAdditionalData(m.GetAdditionalData())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ErrorEnvelope_limits) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteInt32Value("active", m.GetActive())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("max_active", m.GetMaxActive())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("max_queue", m.GetMaxQueue())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteInt32Value("queued", m.GetQueued())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("reason", m.GetReason())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetActive sets the active property value. The active property
-func (m *ErrorEnvelope_limits) SetActive(value *int32)() {
-    m.active = value
+func (m *ErrorEnvelope_limits) SetActive(value *int32) {
+	m.active = value
 }
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *ErrorEnvelope_limits) SetAdditionalData(value map[string]any)() {
-    m.additionalData = value
+func (m *ErrorEnvelope_limits) SetAdditionalData(value map[string]any) {
+	m.additionalData = value
 }
+
 // SetMaxActive sets the max_active property value. The max_active property
-func (m *ErrorEnvelope_limits) SetMaxActive(value *int32)() {
-    m.max_active = value
+func (m *ErrorEnvelope_limits) SetMaxActive(value *int32) {
+	m.max_active = value
 }
+
 // SetMaxQueue sets the max_queue property value. The max_queue property
-func (m *ErrorEnvelope_limits) SetMaxQueue(value *int32)() {
-    m.max_queue = value
+func (m *ErrorEnvelope_limits) SetMaxQueue(value *int32) {
+	m.max_queue = value
 }
+
 // SetQueued sets the queued property value. The queued property
-func (m *ErrorEnvelope_limits) SetQueued(value *int32)() {
-    m.queued = value
+func (m *ErrorEnvelope_limits) SetQueued(value *int32) {
+	m.queued = value
 }
+
 // SetReason sets the reason property value. The reason property
-func (m *ErrorEnvelope_limits) SetReason(value *string)() {
-    m.reason = value
+func (m *ErrorEnvelope_limits) SetReason(value *string) {
+	m.reason = value
 }
+
 type ErrorEnvelope_limitsable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetActive()(*int32)
-    GetMaxActive()(*int32)
-    GetMaxQueue()(*int32)
-    GetQueued()(*int32)
-    GetReason()(*string)
-    SetActive(value *int32)()
-    SetMaxActive(value *int32)()
-    SetMaxQueue(value *int32)()
-    SetQueued(value *int32)()
-    SetReason(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetActive() *int32
+	GetMaxActive() *int32
+	GetMaxQueue() *int32
+	GetQueued() *int32
+	GetReason() *string
+	SetActive(value *int32)
+	SetMaxActive(value *int32)
+	SetMaxQueue(value *int32)
+	SetQueued(value *int32)
+	SetReason(value *string)
 }

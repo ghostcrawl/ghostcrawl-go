@@ -47,24 +47,20 @@ func NewStorageStatesWithId_or_nameItemRequestBuilder(rawUrl string, requestAdap
     return NewStorageStatesWithId_or_nameItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Delete cascade binding via. Returns 204 on success, 404 (storage_state_not_found) on miss.
-// returns a UntypedNodeable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *StorageStatesWithId_or_nameItemRequestBuilder) Delete(ctx context.Context, requestConfiguration *StorageStatesWithId_or_nameItemRequestBuilderDeleteRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *StorageStatesWithId_or_nameItemRequestBuilder) Delete(ctx context.Context, requestConfiguration *StorageStatesWithId_or_nameItemRequestBuilderDeleteRequestConfiguration)(error) {
     requestInfo, err := m.ToDeleteRequestInformation(ctx, requestConfiguration);
     if err != nil {
-        return nil, err
+        return err
     }
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    err = m.BaseRequestBuilder.RequestAdapter.SendNoContent(ctx, requestInfo, errorMapping)
     if err != nil {
-        return nil, err
+        return err
     }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return nil
 }
 // Get metadata only.
 // returns a UntypedNodeable when successful
@@ -94,7 +90,7 @@ func (m *StorageStatesWithId_or_nameItemRequestBuilder) ToDeleteRequestInformati
         requestInfo.Headers.AddAll(requestConfiguration.Headers)
         requestInfo.AddRequestOptions(requestConfiguration.Options)
     }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
+    requestInfo.Headers.TryAdd("Accept", "application/problem+json")
     return requestInfo, nil
 }
 // ToGetRequestInformation metadata only.

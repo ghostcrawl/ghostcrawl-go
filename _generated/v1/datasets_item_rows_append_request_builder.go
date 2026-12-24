@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -35,9 +34,10 @@ func NewDatasetsItemRowsAppendRequestBuilder(rawUrl string, requestAdapter i2ae4
     return NewDatasetsItemRowsAppendRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Post append rows to an existing dataset. Returns {appended: N} on success. Rejects when rows is not a list of objects (422) or exceeds the per-request cap (413).
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PostAsAppendPostResponse instead.
+// returns a DatasetsItemRowsAppendResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *DatasetsItemRowsAppendRequestBuilder) Post(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *DatasetsItemRowsAppendRequestBuilder) Post(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration)(DatasetsItemRowsAppendResponseable, error) {
     requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,14 +45,34 @@ func (m *DatasetsItemRowsAppendRequestBuilder) Post(ctx context.Context, body Da
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateDatasetsItemRowsAppendResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(DatasetsItemRowsAppendResponseable), nil
+}
+// PostAsAppendPostResponse append rows to an existing dataset. Returns {appended: N} on success. Rejects when rows is not a list of objects (422) or exceeds the per-request cap (413).
+// returns a DatasetsItemRowsAppendPostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *DatasetsItemRowsAppendRequestBuilder) PostAsAppendPostResponse(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration)(DatasetsItemRowsAppendPostResponseable, error) {
+    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateDatasetsItemRowsAppendPostResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(DatasetsItemRowsAppendPostResponseable), nil
 }
 // ToPostRequestInformation append rows to an existing dataset. Returns {appended: N} on success. Rejects when rows is not a list of objects (422) or exceeds the per-request cap (413).
 // returns a *RequestInformation when successful

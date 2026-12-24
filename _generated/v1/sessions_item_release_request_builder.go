@@ -34,7 +34,7 @@ func NewSessionsItemReleaseRequestBuilder(rawUrl string, requestAdapter i2ae4187
     urlParams["request-raw-url"] = rawUrl
     return NewSessionsItemReleaseRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post unpin the session and free the slot. Reads session, verifies org ownership, then writes back `pinned=False` + `released_at=<epoch>`.
+// Post unpin the session and free the slot. Verifies org ownership, then marks the session unpinned (`pinned=False` + `released_at=<epoch>`). The session record is not deleted, its lifetime is managed automatically; we only unpin.
 // returns a UntypedNodeable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
 func (m *SessionsItemReleaseRequestBuilder) Post(ctx context.Context, requestConfiguration *SessionsItemReleaseRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
@@ -54,7 +54,7 @@ func (m *SessionsItemReleaseRequestBuilder) Post(ctx context.Context, requestCon
     }
     return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
 }
-// ToPostRequestInformation unpin the session and free the slot. Reads session, verifies org ownership, then writes back `pinned=False` + `released_at=<epoch>`.
+// ToPostRequestInformation unpin the session and free the slot. Verifies org ownership, then marks the session unpinned (`pinned=False` + `released_at=<epoch>`). The session record is not deleted, its lifetime is managed automatically; we only unpin.
 // returns a *RequestInformation when successful
 func (m *SessionsItemReleaseRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *SessionsItemReleaseRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

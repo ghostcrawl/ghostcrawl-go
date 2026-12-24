@@ -10,13 +10,19 @@ import (
 type SessionCreateRequest struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // Device class for the population identity draw. 'random' (default) = the unchanged population draw for the requested engine. 'random_desktop' (windows/macos/linux), 'random_mobile' (ios/android), 'random_windows', 'random_android', 'random_ios' restrict WHICH real-population devices may be drawn; the weights inside the class stay the real OS/browser/device shares. When engine is omitted (or 'auto') the engine is routed from the drawn device: iOS -> webkit (always), android -> chrome, desktop -> chrome/firefox/webkit per the real browser share. An explicit engine the class cannot render on (e.g. random_ios + chrome) is rejected with 422 device_engine_mismatch, never re-routed. With identity_config/profile the operating system must lie inside the class (422 device_identity_mismatch). 'static' pins ONE fixed device: pass device_seed (the same seed always yields the same device and a byte-stable fingerprint), or a profile, or an identity_config carrying reuse_identity_seed (422 device_static_requires_seed otherwise).
+    // The bandwidth_class property
+    bandwidth_class SessionCreateRequest_SessionCreateRequest_bandwidth_classable
+    // The browser_behavior property
+    browser_behavior *bool
+    // Wait for a CDP/WS endpoint before returning. Chromium always does; for firefox/webkit the create returns as soon as the browser context is ready.
+    cdp *bool
+    // Device class for the population identity draw. 'random' (default) = the unchanged population draw for the requested engine. 'random_desktop' (windows/macos/linux), 'random_mobile' (ios/android), 'random_windows', 'random_android', 'random_ios' restrict WHICH real-population devices may be drawn; the weights inside the class stay the real OS/browser/device shares. When engine is omitted (or 'auto') the engine is routed from the drawn device: iOS -> webkit (always), android -> chrome, desktop -> chrome/firefox/webkit per the real browser share. An explicit engine the class cannot render on (e.g. random_ios + chrome) is rejected with 422 device_engine_mismatch, never re-routed. With random_ios / random_mobile, leave engine unset or set it to 'auto' so the engine follows the drawn device. With identity_config/profile the operating system must lie inside the class (422 device_identity_mismatch). 'static' pins ONE fixed device: pass device_seed (the same seed always yields the same device and a byte-stable fingerprint), or a profile, or an identity_config carrying reuse_identity_seed (422 device_static_requires_seed otherwise).
     device *SessionCreateRequest_device
     // device='static' only: a stable non-negative integer, scoped to YOUR organization (the server derives the identity from org + seed, so another org's seed 1 is a different device). Seeds the population device draw AND pins the fingerprint, so every create from this org with the same seed (and engine) is the same device. Store it to bring the same device back.
     device_seed SessionCreateRequest_SessionCreateRequest_device_seedable
     // The engine property
     engine *SessionCreateRequest_engine
-    // Explicit identity claim (IdentityRequest shape: operating system, browser, device_model, viewport, locale, timezone, reuse_identity_seed). viewport is optional: a desktop claim (windows/macos/linux) without viewport defaults to "any" (a prevalence-weighted real windowed size for that claim, the same draw as the population default). A mobile claim (ios/android) takes its viewport from device_model; without device_model a prevalence-weighted catalog device is drawn. Omit identity_config entirely to draw a population identity for the requested engine. reuse_identity_seed (returning visitor): send back the `reuse_identity_seed` value a previous create from YOUR org returned to get the same device again; it is scoped to your organization server-side (another org sending the same value gets an unrelated device). identity_id is NOT a replay handle; a non-integer value is ignored (fresh device).
+    // Explicit identity claim (IdentityRequest shape: operating system, browser, device_model, viewport, locale, timezone, reuse_identity_seed). viewport is optional: a desktop claim (windows/macos/linux) without viewport defaults to "any" (a prevalence-weighted real windowed size for that claim, the same draw as the population default). A mobile claim (ios/android) takes its viewport from device_model; without device_model a prevalence-weighted catalog device is drawn. Omit identity_config entirely to draw a population identity for the requested engine. reuse_identity_seed (returning browser identity): send back the `reuse_identity_seed` value a previous create from YOUR org returned to get the same device again; it is scoped to your organization server-side (another org sending the same value gets an unrelated device). identity_id is NOT a replay handle; a non-integer value is ignored (fresh device).
     identity_config i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
     // Geo-pin for the residential exit (ISO country, e.g. 'US'). The session's timezone/geolocation follow the drawn exit's country (geo-coherence).
     identity_country SessionCreateRequest_SessionCreateRequest_identity_countryable
@@ -24,6 +30,83 @@ type SessionCreateRequest struct {
     profile SessionCreateRequest_SessionCreateRequest_profileable
     // The proxy property
     proxy i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+}
+// SessionCreateRequest_SessionCreateRequest_bandwidth_class composed type wrapper for classes SessionCreateRequest_bandwidth_classMember1able, string
+type SessionCreateRequest_SessionCreateRequest_bandwidth_class struct {
+    // Composed type representation for type SessionCreateRequest_bandwidth_classMember1able
+    sessionCreateRequest_bandwidth_classMember1 SessionCreateRequest_bandwidth_classMember1able
+    // Composed type representation for type string
+    string *string
+}
+// NewSessionCreateRequest_SessionCreateRequest_bandwidth_class instantiates a new SessionCreateRequest_SessionCreateRequest_bandwidth_class and sets the default values.
+func NewSessionCreateRequest_SessionCreateRequest_bandwidth_class()(*SessionCreateRequest_SessionCreateRequest_bandwidth_class) {
+    m := &SessionCreateRequest_SessionCreateRequest_bandwidth_class{
+    }
+    return m
+}
+// CreateSessionCreateRequest_SessionCreateRequest_bandwidth_classFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateSessionCreateRequest_SessionCreateRequest_bandwidth_classFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+    result := NewSessionCreateRequest_SessionCreateRequest_bandwidth_class()
+    if parseNode != nil {
+        if val, err := parseNode.GetStringValue(); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            result.SetString(val)
+        } else if val, err := parseNode.GetObjectValue(CreateSessionCreateRequest_bandwidth_classMember1FromDiscriminatorValue); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            if cast, ok := val.(SessionCreateRequest_bandwidth_classMember1able); ok {
+                result.SetSessionCreateRequestBandwidthClassMember1(cast)
+            }
+        }
+    }
+    return result, nil
+}
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *SessionCreateRequest_SessionCreateRequest_bandwidth_class) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
+    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+}
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *SessionCreateRequest_SessionCreateRequest_bandwidth_class) GetIsComposedType()(bool) {
+    return true
+}
+// GetSessionCreateRequestBandwidthClassMember1 gets the SessionCreateRequest_bandwidth_classMember1 property value. Composed type representation for type SessionCreateRequest_bandwidth_classMember1able
+// returns a SessionCreateRequest_bandwidth_classMember1able when successful
+func (m *SessionCreateRequest_SessionCreateRequest_bandwidth_class) GetSessionCreateRequestBandwidthClassMember1()(SessionCreateRequest_bandwidth_classMember1able) {
+    return m.sessionCreateRequest_bandwidth_classMember1
+}
+// GetString gets the string property value. Composed type representation for type string
+// returns a *string when successful
+func (m *SessionCreateRequest_SessionCreateRequest_bandwidth_class) GetString()(*string) {
+    return m.string
+}
+// Serialize serializes information the current object
+func (m *SessionCreateRequest_SessionCreateRequest_bandwidth_class) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    if m.GetString() != nil {
+        err := writer.WriteStringValue("", m.GetString())
+        if err != nil {
+            return err
+        }
+    } else if m.GetSessionCreateRequestBandwidthClassMember1() != nil {
+        err := writer.WriteObjectValue("", m.GetSessionCreateRequestBandwidthClassMember1())
+        if err != nil {
+            return err
+        }
+    }
+    return nil
+}
+// SetSessionCreateRequestBandwidthClassMember1 sets the SessionCreateRequest_bandwidth_classMember1 property value. Composed type representation for type SessionCreateRequest_bandwidth_classMember1able
+func (m *SessionCreateRequest_SessionCreateRequest_bandwidth_class) SetSessionCreateRequestBandwidthClassMember1(value SessionCreateRequest_bandwidth_classMember1able)() {
+    m.sessionCreateRequest_bandwidth_classMember1 = value
+}
+// SetString sets the string property value. Composed type representation for type string
+func (m *SessionCreateRequest_SessionCreateRequest_bandwidth_class) SetString(value *string)() {
+    m.string = value
 }
 // SessionCreateRequest_SessionCreateRequest_device_seed composed type wrapper for classes int32, SessionCreateRequest_device_seedMember1able
 type SessionCreateRequest_SessionCreateRequest_device_seed struct {
@@ -256,6 +339,13 @@ func (m *SessionCreateRequest_SessionCreateRequest_profile) SetSessionCreateRequ
 func (m *SessionCreateRequest_SessionCreateRequest_profile) SetString(value *string)() {
     m.string = value
 }
+type SessionCreateRequest_SessionCreateRequest_bandwidth_classable interface {
+    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetSessionCreateRequestBandwidthClassMember1()(SessionCreateRequest_bandwidth_classMember1able)
+    GetString()(*string)
+    SetSessionCreateRequestBandwidthClassMember1(value SessionCreateRequest_bandwidth_classMember1able)()
+    SetString(value *string)()
+}
 type SessionCreateRequest_SessionCreateRequest_device_seedable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetInteger()(*int32)
@@ -282,6 +372,10 @@ func NewSessionCreateRequest()(*SessionCreateRequest) {
     m := &SessionCreateRequest{
     }
     m.SetAdditionalData(make(map[string]any))
+    browser_behaviorValue := false
+    m.SetBrowserBehavior(&browser_behaviorValue)
+    cdpValue := false
+    m.SetCdp(&cdpValue)
     deviceValue := RANDOM_SESSIONCREATEREQUEST_DEVICE
     m.SetDevice(&deviceValue)
     engineValue := CHROME_SESSIONCREATEREQUEST_ENGINE
@@ -298,7 +392,22 @@ func CreateSessionCreateRequestFromDiscriminatorValue(parseNode i878a80d2330e89d
 func (m *SessionCreateRequest) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetDevice gets the device property value. Device class for the population identity draw. 'random' (default) = the unchanged population draw for the requested engine. 'random_desktop' (windows/macos/linux), 'random_mobile' (ios/android), 'random_windows', 'random_android', 'random_ios' restrict WHICH real-population devices may be drawn; the weights inside the class stay the real OS/browser/device shares. When engine is omitted (or 'auto') the engine is routed from the drawn device: iOS -> webkit (always), android -> chrome, desktop -> chrome/firefox/webkit per the real browser share. An explicit engine the class cannot render on (e.g. random_ios + chrome) is rejected with 422 device_engine_mismatch, never re-routed. With identity_config/profile the operating system must lie inside the class (422 device_identity_mismatch). 'static' pins ONE fixed device: pass device_seed (the same seed always yields the same device and a byte-stable fingerprint), or a profile, or an identity_config carrying reuse_identity_seed (422 device_static_requires_seed otherwise).
+// GetBandwidthClass gets the bandwidth_class property value. The bandwidth_class property
+// returns a SessionCreateRequest_SessionCreateRequest_bandwidth_classable when successful
+func (m *SessionCreateRequest) GetBandwidthClass()(SessionCreateRequest_SessionCreateRequest_bandwidth_classable) {
+    return m.bandwidth_class
+}
+// GetBrowserBehavior gets the browser_behavior property value. The browser_behavior property
+// returns a *bool when successful
+func (m *SessionCreateRequest) GetBrowserBehavior()(*bool) {
+    return m.browser_behavior
+}
+// GetCdp gets the cdp property value. Wait for a CDP/WS endpoint before returning. Chromium always does; for firefox/webkit the create returns as soon as the browser context is ready.
+// returns a *bool when successful
+func (m *SessionCreateRequest) GetCdp()(*bool) {
+    return m.cdp
+}
+// GetDevice gets the device property value. Device class for the population identity draw. 'random' (default) = the unchanged population draw for the requested engine. 'random_desktop' (windows/macos/linux), 'random_mobile' (ios/android), 'random_windows', 'random_android', 'random_ios' restrict WHICH real-population devices may be drawn; the weights inside the class stay the real OS/browser/device shares. When engine is omitted (or 'auto') the engine is routed from the drawn device: iOS -> webkit (always), android -> chrome, desktop -> chrome/firefox/webkit per the real browser share. An explicit engine the class cannot render on (e.g. random_ios + chrome) is rejected with 422 device_engine_mismatch, never re-routed. With random_ios / random_mobile, leave engine unset or set it to 'auto' so the engine follows the drawn device. With identity_config/profile the operating system must lie inside the class (422 device_identity_mismatch). 'static' pins ONE fixed device: pass device_seed (the same seed always yields the same device and a byte-stable fingerprint), or a profile, or an identity_config carrying reuse_identity_seed (422 device_static_requires_seed otherwise).
 // returns a *SessionCreateRequest_device when successful
 func (m *SessionCreateRequest) GetDevice()(*SessionCreateRequest_device) {
     return m.device
@@ -317,6 +426,36 @@ func (m *SessionCreateRequest) GetEngine()(*SessionCreateRequest_engine) {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
 func (m *SessionCreateRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["bandwidth_class"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateSessionCreateRequest_SessionCreateRequest_bandwidth_classFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetBandwidthClass(val.(SessionCreateRequest_SessionCreateRequest_bandwidth_classable))
+        }
+        return nil
+    }
+    res["browser_behavior"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetBrowserBehavior(val)
+        }
+        return nil
+    }
+    res["cdp"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCdp(val)
+        }
+        return nil
+    }
     res["device"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetEnumValue(ParseSessionCreateRequest_device)
         if err != nil {
@@ -389,7 +528,7 @@ func (m *SessionCreateRequest) GetFieldDeserializers()(map[string]func(i878a80d2
     }
     return res
 }
-// GetIdentityConfig gets the identity_config property value. Explicit identity claim (IdentityRequest shape: operating system, browser, device_model, viewport, locale, timezone, reuse_identity_seed). viewport is optional: a desktop claim (windows/macos/linux) without viewport defaults to "any" (a prevalence-weighted real windowed size for that claim, the same draw as the population default). A mobile claim (ios/android) takes its viewport from device_model; without device_model a prevalence-weighted catalog device is drawn. Omit identity_config entirely to draw a population identity for the requested engine. reuse_identity_seed (returning visitor): send back the `reuse_identity_seed` value a previous create from YOUR org returned to get the same device again; it is scoped to your organization server-side (another org sending the same value gets an unrelated device). identity_id is NOT a replay handle; a non-integer value is ignored (fresh device).
+// GetIdentityConfig gets the identity_config property value. Explicit identity claim (IdentityRequest shape: operating system, browser, device_model, viewport, locale, timezone, reuse_identity_seed). viewport is optional: a desktop claim (windows/macos/linux) without viewport defaults to "any" (a prevalence-weighted real windowed size for that claim, the same draw as the population default). A mobile claim (ios/android) takes its viewport from device_model; without device_model a prevalence-weighted catalog device is drawn. Omit identity_config entirely to draw a population identity for the requested engine. reuse_identity_seed (returning browser identity): send back the `reuse_identity_seed` value a previous create from YOUR org returned to get the same device again; it is scoped to your organization server-side (another org sending the same value gets an unrelated device). identity_id is NOT a replay handle; a non-integer value is ignored (fresh device).
 // returns a UntypedNodeable when successful
 func (m *SessionCreateRequest) GetIdentityConfig()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
     return m.identity_config
@@ -411,6 +550,24 @@ func (m *SessionCreateRequest) GetProxy()(i878a80d2330e89d26896388a3f487eef27b0a
 }
 // Serialize serializes information the current object
 func (m *SessionCreateRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    {
+        err := writer.WriteObjectValue("bandwidth_class", m.GetBandwidthClass())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteBoolValue("browser_behavior", m.GetBrowserBehavior())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteBoolValue("cdp", m.GetCdp())
+        if err != nil {
+            return err
+        }
+    }
     if m.GetDevice() != nil {
         cast := (*m.GetDevice()).String()
         err := writer.WriteStringValue("device", &cast)
@@ -467,7 +624,19 @@ func (m *SessionCreateRequest) Serialize(writer i878a80d2330e89d26896388a3f487ee
 func (m *SessionCreateRequest) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetDevice sets the device property value. Device class for the population identity draw. 'random' (default) = the unchanged population draw for the requested engine. 'random_desktop' (windows/macos/linux), 'random_mobile' (ios/android), 'random_windows', 'random_android', 'random_ios' restrict WHICH real-population devices may be drawn; the weights inside the class stay the real OS/browser/device shares. When engine is omitted (or 'auto') the engine is routed from the drawn device: iOS -> webkit (always), android -> chrome, desktop -> chrome/firefox/webkit per the real browser share. An explicit engine the class cannot render on (e.g. random_ios + chrome) is rejected with 422 device_engine_mismatch, never re-routed. With identity_config/profile the operating system must lie inside the class (422 device_identity_mismatch). 'static' pins ONE fixed device: pass device_seed (the same seed always yields the same device and a byte-stable fingerprint), or a profile, or an identity_config carrying reuse_identity_seed (422 device_static_requires_seed otherwise).
+// SetBandwidthClass sets the bandwidth_class property value. The bandwidth_class property
+func (m *SessionCreateRequest) SetBandwidthClass(value SessionCreateRequest_SessionCreateRequest_bandwidth_classable)() {
+    m.bandwidth_class = value
+}
+// SetBrowserBehavior sets the browser_behavior property value. The browser_behavior property
+func (m *SessionCreateRequest) SetBrowserBehavior(value *bool)() {
+    m.browser_behavior = value
+}
+// SetCdp sets the cdp property value. Wait for a CDP/WS endpoint before returning. Chromium always does; for firefox/webkit the create returns as soon as the browser context is ready.
+func (m *SessionCreateRequest) SetCdp(value *bool)() {
+    m.cdp = value
+}
+// SetDevice sets the device property value. Device class for the population identity draw. 'random' (default) = the unchanged population draw for the requested engine. 'random_desktop' (windows/macos/linux), 'random_mobile' (ios/android), 'random_windows', 'random_android', 'random_ios' restrict WHICH real-population devices may be drawn; the weights inside the class stay the real OS/browser/device shares. When engine is omitted (or 'auto') the engine is routed from the drawn device: iOS -> webkit (always), android -> chrome, desktop -> chrome/firefox/webkit per the real browser share. An explicit engine the class cannot render on (e.g. random_ios + chrome) is rejected with 422 device_engine_mismatch, never re-routed. With random_ios / random_mobile, leave engine unset or set it to 'auto' so the engine follows the drawn device. With identity_config/profile the operating system must lie inside the class (422 device_identity_mismatch). 'static' pins ONE fixed device: pass device_seed (the same seed always yields the same device and a byte-stable fingerprint), or a profile, or an identity_config carrying reuse_identity_seed (422 device_static_requires_seed otherwise).
 func (m *SessionCreateRequest) SetDevice(value *SessionCreateRequest_device)() {
     m.device = value
 }
@@ -479,7 +648,7 @@ func (m *SessionCreateRequest) SetDeviceSeed(value SessionCreateRequest_SessionC
 func (m *SessionCreateRequest) SetEngine(value *SessionCreateRequest_engine)() {
     m.engine = value
 }
-// SetIdentityConfig sets the identity_config property value. Explicit identity claim (IdentityRequest shape: operating system, browser, device_model, viewport, locale, timezone, reuse_identity_seed). viewport is optional: a desktop claim (windows/macos/linux) without viewport defaults to "any" (a prevalence-weighted real windowed size for that claim, the same draw as the population default). A mobile claim (ios/android) takes its viewport from device_model; without device_model a prevalence-weighted catalog device is drawn. Omit identity_config entirely to draw a population identity for the requested engine. reuse_identity_seed (returning visitor): send back the `reuse_identity_seed` value a previous create from YOUR org returned to get the same device again; it is scoped to your organization server-side (another org sending the same value gets an unrelated device). identity_id is NOT a replay handle; a non-integer value is ignored (fresh device).
+// SetIdentityConfig sets the identity_config property value. Explicit identity claim (IdentityRequest shape: operating system, browser, device_model, viewport, locale, timezone, reuse_identity_seed). viewport is optional: a desktop claim (windows/macos/linux) without viewport defaults to "any" (a prevalence-weighted real windowed size for that claim, the same draw as the population default). A mobile claim (ios/android) takes its viewport from device_model; without device_model a prevalence-weighted catalog device is drawn. Omit identity_config entirely to draw a population identity for the requested engine. reuse_identity_seed (returning browser identity): send back the `reuse_identity_seed` value a previous create from YOUR org returned to get the same device again; it is scoped to your organization server-side (another org sending the same value gets an unrelated device). identity_id is NOT a replay handle; a non-integer value is ignored (fresh device).
 func (m *SessionCreateRequest) SetIdentityConfig(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)() {
     m.identity_config = value
 }
@@ -498,6 +667,9 @@ func (m *SessionCreateRequest) SetProxy(value i878a80d2330e89d26896388a3f487eef2
 type SessionCreateRequestable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetBandwidthClass()(SessionCreateRequest_SessionCreateRequest_bandwidth_classable)
+    GetBrowserBehavior()(*bool)
+    GetCdp()(*bool)
     GetDevice()(*SessionCreateRequest_device)
     GetDeviceSeed()(SessionCreateRequest_SessionCreateRequest_device_seedable)
     GetEngine()(*SessionCreateRequest_engine)
@@ -505,6 +677,9 @@ type SessionCreateRequestable interface {
     GetIdentityCountry()(SessionCreateRequest_SessionCreateRequest_identity_countryable)
     GetProfile()(SessionCreateRequest_SessionCreateRequest_profileable)
     GetProxy()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+    SetBandwidthClass(value SessionCreateRequest_SessionCreateRequest_bandwidth_classable)()
+    SetBrowserBehavior(value *bool)()
+    SetCdp(value *bool)()
     SetDevice(value *SessionCreateRequest_device)()
     SetDeviceSeed(value SessionCreateRequest_SessionCreateRequest_device_seedable)()
     SetEngine(value *SessionCreateRequest_engine)()

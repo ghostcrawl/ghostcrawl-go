@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -35,9 +34,10 @@ func NewScreenshotBlobsWithRefItemRequestBuilder(rawUrl string, requestAdapter i
     return NewScreenshotBlobsWithRefItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Get fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 ``{ref, png_base64, page_url_host, created_at}`` on success. 404 ``{code: "not_found", message: "."}`` for missing ref OR enumeration of blobs belonging to other organisations.
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use GetAsWithRefGetResponse instead.
+// returns a ScreenshotBlobsItemWithRefResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *ScreenshotBlobsWithRefItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *ScreenshotBlobsWithRefItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration)(ScreenshotBlobsItemWithRefResponseable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,14 +45,34 @@ func (m *ScreenshotBlobsWithRefItemRequestBuilder) Get(ctx context.Context, requ
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateScreenshotBlobsItemWithRefResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(ScreenshotBlobsItemWithRefResponseable), nil
+}
+// GetAsWithRefGetResponse fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 ``{ref, png_base64, page_url_host, created_at}`` on success. 404 ``{code: "not_found", message: "."}`` for missing ref OR enumeration of blobs belonging to other organisations.
+// returns a ScreenshotBlobsItemWithRefGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *ScreenshotBlobsWithRefItemRequestBuilder) GetAsWithRefGetResponse(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration)(ScreenshotBlobsItemWithRefGetResponseable, error) {
+    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateScreenshotBlobsItemWithRefGetResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(ScreenshotBlobsItemWithRefGetResponseable), nil
 }
 // ToGetRequestInformation fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 ``{ref, png_base64, page_url_host, created_at}`` on success. 404 ``{code: "not_found", message: "."}`` for missing ref OR enumeration of blobs belonging to other organisations.
 // returns a *RequestInformation when successful

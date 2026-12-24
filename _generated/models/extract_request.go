@@ -7,27 +7,29 @@ import (
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
-// ExtractRequest pOST /v1/extract request body, schema-driven extraction (deterministic) + bring-your-own-model extraction. Two extraction modes: - Deterministic (default, model_provider absent): native structured-data extraction, reads the schema.org JSON-LD / microdata / Open Graph a page already embeds and fills the schema (no model, no third party); returns whole priced product grids. Requires 'schema'. Returns {"url","data","token_estimate"}. - Bring-your-own-model (model_provider present): GhostCrawl fetches and prepares clean Markdown; your connected model performs the semantic extraction (you are not billed for model inference here, only the request quota). Returns {"urls","data","token_estimate"}. Security notes: - The 'schema' field is validated before any fetch (fail-fast input guard). - URLs are validated against private, loopback, and metadata targets before any fetch. - Error responses never echo the schema body, fetched content, or model credentials. - model_provider.api_key is request-scoped only: never persisted, logged, or returned in any response body or error message.
+// ExtractRequest pOST /v1/extract request body, schema-driven extraction (deterministic) + connected-model extraction. Two extraction modes: - Deterministic (default, model_provider absent): native structured-data extraction, reads the schema.org JSON-LD / microdata / Open Graph a page already embeds and fills the schema (no model, no third party); returns whole priced product grids. Requires 'schema'. Returns {"url","data","token_estimate"}. - Connected model (model_provider present): GhostCrawl fetches and prepares clean Markdown; your connected model performs the semantic extraction (you are not billed for model inference here, only the request quota). Returns {"urls","data","token_estimate"}. Security notes: - The 'schema' field is validated before any fetch (fail-fast input guard). - URLs are validated against private, loopback, and metadata targets before any fetch. - Error responses never echo the schema body, fetched content, or model credentials. - model_provider.api_key is request-scoped only: never persisted, logged, or returned in any response body or error message.
 type ExtractRequest struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
-    // BYO behavior: trusted-input actions replayed on the loaded page instead of the built-in browser session. Sanitized + bounded server-side (max 256 actions). Available on every tier.
+    // Custom page actions replayed on the loaded page instead of the built-in browser session. Sanitized + bounded server-side (max 256 actions). Available on every plan.
     behavior_actions ExtractRequest_ExtractRequest_behavior_actionsable
     // Engine override: auto (default) | chrome | firefox | webkit.
     engine *ExtractRequest_engine
-    // Override geo-coherence: use `identity_country`'s geo (timezone + geolocation) REGARDLESS of the exit IP's country. Requires a pinned `identity_country` (and the geo_select tier). Off by default, the default is IP-coherent geo (the browser identity follows the exit). Forcing may create an IP<->timezone mismatch that some sites cross-check; opt-in at your own risk.
+    // Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
     geo_force *bool
     // Optional two-letter country code to pin (geo-filters the exit and derives timezone; tier-gated). Omitted = timezone follows the exit.
     identity_country ExtractRequest_ExtractRequest_identity_countryable
-    // Inline identity specification (Creates an ephemeral identity). Same shape as /v1/scrape: {operating system, browser, viewport|device_model}. Absent → default identity.
+    // Inline identity specification (Creates an ephemeral identity). Same shape as the /v1/scrape identity object (os class, browser, viewport or device model, see /v1/scrape for exact fields). Absent → default identity.
     identity_spec i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
     // Optional browser language tag (e.g. 'en-US','es-ES'). Sets the identity's locale and language headers coherently, independent of the exit country. Available on every tier.
     language ExtractRequest_ExtractRequest_languageable
-    // BYO model credentials dict: {type, api_key, model, base_url?}. When present → BYO-LLM extraction path (GhostCrawl bills the request, not the inference tokens, inference runs on the user's connected model). When absent → deterministic native structured-data extraction (default): schema.org JSON-LD / microdata / Open Graph parsed into the schema, no model.
+    // Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+    max_credits ExtractRequest_ExtractRequest_max_creditsable
+    // Connected-model credentials: {type, api_key, model, base_url?}. When present → your model runs the semantic extraction (GhostCrawl bills the request, not inference tokens). When absent → deterministic native structured-data extraction (default): schema.org JSON-LD / microdata / Open Graph parsed into the schema, no model.
     model_provider i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
     // Free-form extraction instruction. Requires a connected model: pass it WITH model_provider to run semantic extraction on your own AI/LLM. Sent WITHOUT model_provider it returns 422 model_provider_required (connect your AI/LLM). Allowed without a schema (schema-less prose extraction). GhostCrawl prepares the content; your model does the extraction.
     prompt ExtractRequest_ExtractRequest_promptable
-    // JSON Schema describing the desired extraction output. Required for deterministic extraction (model_provider absent). Optional for BYO-LLM extraction (model_provider present), when provided, the LLM is instructed to respond in JSON-mode conforming to this schema.
+    // JSON Schema describing the desired extraction output. Required for deterministic extraction (model_provider absent). Optional when using a connected model (model_provider present), when provided, the model is instructed to respond in JSON-mode conforming to this schema.
     schema i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
     // URL to fetch and extract from (single-URL mode). Required when 'urls' is not provided.
     url ExtractRequest_ExtractRequest_urlable
@@ -276,6 +278,83 @@ func (m *ExtractRequest_ExtractRequest_language) SetExtractRequestLanguageMember
 // SetString sets the string property value. Composed type representation for type string
 func (m *ExtractRequest_ExtractRequest_language) SetString(value *string)() {
     m.string = value
+}
+// ExtractRequest_ExtractRequest_max_credits composed type wrapper for classes ExtractRequest_max_creditsMember1able, float64
+type ExtractRequest_ExtractRequest_max_credits struct {
+    // Composed type representation for type float64
+    double *float64
+    // Composed type representation for type ExtractRequest_max_creditsMember1able
+    extractRequest_max_creditsMember1 ExtractRequest_max_creditsMember1able
+}
+// NewExtractRequest_ExtractRequest_max_credits instantiates a new ExtractRequest_ExtractRequest_max_credits and sets the default values.
+func NewExtractRequest_ExtractRequest_max_credits()(*ExtractRequest_ExtractRequest_max_credits) {
+    m := &ExtractRequest_ExtractRequest_max_credits{
+    }
+    return m
+}
+// CreateExtractRequest_ExtractRequest_max_creditsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateExtractRequest_ExtractRequest_max_creditsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+    result := NewExtractRequest_ExtractRequest_max_credits()
+    if parseNode != nil {
+        if val, err := parseNode.GetFloat64Value(); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            result.SetDouble(val)
+        } else if val, err := parseNode.GetObjectValue(CreateExtractRequest_max_creditsMember1FromDiscriminatorValue); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            if cast, ok := val.(ExtractRequest_max_creditsMember1able); ok {
+                result.SetExtractRequestMaxCreditsMember1(cast)
+            }
+        }
+    }
+    return result, nil
+}
+// GetDouble gets the double property value. Composed type representation for type float64
+// returns a *float64 when successful
+func (m *ExtractRequest_ExtractRequest_max_credits) GetDouble()(*float64) {
+    return m.double
+}
+// GetExtractRequestMaxCreditsMember1 gets the ExtractRequest_max_creditsMember1 property value. Composed type representation for type ExtractRequest_max_creditsMember1able
+// returns a ExtractRequest_max_creditsMember1able when successful
+func (m *ExtractRequest_ExtractRequest_max_credits) GetExtractRequestMaxCreditsMember1()(ExtractRequest_max_creditsMember1able) {
+    return m.extractRequest_max_creditsMember1
+}
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ExtractRequest_ExtractRequest_max_credits) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
+    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+}
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *ExtractRequest_ExtractRequest_max_credits) GetIsComposedType()(bool) {
+    return true
+}
+// Serialize serializes information the current object
+func (m *ExtractRequest_ExtractRequest_max_credits) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    if m.GetDouble() != nil {
+        err := writer.WriteFloat64Value("", m.GetDouble())
+        if err != nil {
+            return err
+        }
+    } else if m.GetExtractRequestMaxCreditsMember1() != nil {
+        err := writer.WriteObjectValue("", m.GetExtractRequestMaxCreditsMember1())
+        if err != nil {
+            return err
+        }
+    }
+    return nil
+}
+// SetDouble sets the double property value. Composed type representation for type float64
+func (m *ExtractRequest_ExtractRequest_max_credits) SetDouble(value *float64)() {
+    m.double = value
+}
+// SetExtractRequestMaxCreditsMember1 sets the ExtractRequest_max_creditsMember1 property value. Composed type representation for type ExtractRequest_max_creditsMember1able
+func (m *ExtractRequest_ExtractRequest_max_credits) SetExtractRequestMaxCreditsMember1(value ExtractRequest_max_creditsMember1able)() {
+    m.extractRequest_max_creditsMember1 = value
 }
 // ExtractRequest_ExtractRequest_prompt composed type wrapper for classes ExtractRequest_promptMember1able, string
 type ExtractRequest_ExtractRequest_prompt struct {
@@ -535,6 +614,13 @@ type ExtractRequest_ExtractRequest_languageable interface {
     SetExtractRequestLanguageMember1(value ExtractRequest_languageMember1able)()
     SetString(value *string)()
 }
+type ExtractRequest_ExtractRequest_max_creditsable interface {
+    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetDouble()(*float64)
+    GetExtractRequestMaxCreditsMember1()(ExtractRequest_max_creditsMember1able)
+    SetDouble(value *float64)()
+    SetExtractRequestMaxCreditsMember1(value ExtractRequest_max_creditsMember1able)()
+}
 type ExtractRequest_ExtractRequest_promptable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetExtractRequestPromptMember1()(ExtractRequest_promptMember1able)
@@ -577,7 +663,7 @@ func CreateExtractRequestFromDiscriminatorValue(parseNode i878a80d2330e89d268963
 func (m *ExtractRequest) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
-// GetBehaviorActions gets the behavior_actions property value. BYO behavior: trusted-input actions replayed on the loaded page instead of the built-in browser session. Sanitized + bounded server-side (max 256 actions). Available on every tier.
+// GetBehaviorActions gets the behavior_actions property value. Custom page actions replayed on the loaded page instead of the built-in browser session. Sanitized + bounded server-side (max 256 actions). Available on every plan.
 // returns a ExtractRequest_ExtractRequest_behavior_actionsable when successful
 func (m *ExtractRequest) GetBehaviorActions()(ExtractRequest_ExtractRequest_behavior_actionsable) {
     return m.behavior_actions
@@ -651,6 +737,16 @@ func (m *ExtractRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         }
         return nil
     }
+    res["max_credits"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateExtractRequest_ExtractRequest_max_creditsFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetMaxCredits(val.(ExtractRequest_ExtractRequest_max_creditsable))
+        }
+        return nil
+    }
     res["model_provider"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
         if err != nil {
@@ -703,7 +799,7 @@ func (m *ExtractRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89
     }
     return res
 }
-// GetGeoForce gets the geo_force property value. Override geo-coherence: use `identity_country`'s geo (timezone + geolocation) REGARDLESS of the exit IP's country. Requires a pinned `identity_country` (and the geo_select tier). Off by default, the default is IP-coherent geo (the browser identity follows the exit). Forcing may create an IP<->timezone mismatch that some sites cross-check; opt-in at your own risk.
+// GetGeoForce gets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
 // returns a *bool when successful
 func (m *ExtractRequest) GetGeoForce()(*bool) {
     return m.geo_force
@@ -713,7 +809,7 @@ func (m *ExtractRequest) GetGeoForce()(*bool) {
 func (m *ExtractRequest) GetIdentityCountry()(ExtractRequest_ExtractRequest_identity_countryable) {
     return m.identity_country
 }
-// GetIdentitySpec gets the identity_spec property value. Inline identity specification (Creates an ephemeral identity). Same shape as /v1/scrape: {operating system, browser, viewport|device_model}. Absent → default identity.
+// GetIdentitySpec gets the identity_spec property value. Inline identity specification (Creates an ephemeral identity). Same shape as the /v1/scrape identity object (os class, browser, viewport or device model, see /v1/scrape for exact fields). Absent → default identity.
 // returns a UntypedNodeable when successful
 func (m *ExtractRequest) GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
     return m.identity_spec
@@ -723,7 +819,12 @@ func (m *ExtractRequest) GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0
 func (m *ExtractRequest) GetLanguage()(ExtractRequest_ExtractRequest_languageable) {
     return m.language
 }
-// GetModelProvider gets the model_provider property value. BYO model credentials dict: {type, api_key, model, base_url?}. When present → BYO-LLM extraction path (GhostCrawl bills the request, not the inference tokens, inference runs on the user's connected model). When absent → deterministic native structured-data extraction (default): schema.org JSON-LD / microdata / Open Graph parsed into the schema, no model.
+// GetMaxCredits gets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+// returns a ExtractRequest_ExtractRequest_max_creditsable when successful
+func (m *ExtractRequest) GetMaxCredits()(ExtractRequest_ExtractRequest_max_creditsable) {
+    return m.max_credits
+}
+// GetModelProvider gets the model_provider property value. Connected-model credentials: {type, api_key, model, base_url?}. When present → your model runs the semantic extraction (GhostCrawl bills the request, not inference tokens). When absent → deterministic native structured-data extraction (default): schema.org JSON-LD / microdata / Open Graph parsed into the schema, no model.
 // returns a UntypedNodeable when successful
 func (m *ExtractRequest) GetModelProvider()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
     return m.model_provider
@@ -733,7 +834,7 @@ func (m *ExtractRequest) GetModelProvider()(i878a80d2330e89d26896388a3f487eef27b
 func (m *ExtractRequest) GetPrompt()(ExtractRequest_ExtractRequest_promptable) {
     return m.prompt
 }
-// GetSchema gets the schema property value. JSON Schema describing the desired extraction output. Required for deterministic extraction (model_provider absent). Optional for BYO-LLM extraction (model_provider present), when provided, the LLM is instructed to respond in JSON-mode conforming to this schema.
+// GetSchema gets the schema property value. JSON Schema describing the desired extraction output. Required for deterministic extraction (model_provider absent). Optional when using a connected model (model_provider present), when provided, the model is instructed to respond in JSON-mode conforming to this schema.
 // returns a UntypedNodeable when successful
 func (m *ExtractRequest) GetSchema()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
     return m.schema
@@ -788,6 +889,12 @@ func (m *ExtractRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
         }
     }
     {
+        err := writer.WriteObjectValue("max_credits", m.GetMaxCredits())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteObjectValue("model_provider", m.GetModelProvider())
         if err != nil {
             return err
@@ -829,7 +936,7 @@ func (m *ExtractRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 func (m *ExtractRequest) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
-// SetBehaviorActions sets the behavior_actions property value. BYO behavior: trusted-input actions replayed on the loaded page instead of the built-in browser session. Sanitized + bounded server-side (max 256 actions). Available on every tier.
+// SetBehaviorActions sets the behavior_actions property value. Custom page actions replayed on the loaded page instead of the built-in browser session. Sanitized + bounded server-side (max 256 actions). Available on every plan.
 func (m *ExtractRequest) SetBehaviorActions(value ExtractRequest_ExtractRequest_behavior_actionsable)() {
     m.behavior_actions = value
 }
@@ -837,7 +944,7 @@ func (m *ExtractRequest) SetBehaviorActions(value ExtractRequest_ExtractRequest_
 func (m *ExtractRequest) SetEngine(value *ExtractRequest_engine)() {
     m.engine = value
 }
-// SetGeoForce sets the geo_force property value. Override geo-coherence: use `identity_country`'s geo (timezone + geolocation) REGARDLESS of the exit IP's country. Requires a pinned `identity_country` (and the geo_select tier). Off by default, the default is IP-coherent geo (the browser identity follows the exit). Forcing may create an IP<->timezone mismatch that some sites cross-check; opt-in at your own risk.
+// SetGeoForce sets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
 func (m *ExtractRequest) SetGeoForce(value *bool)() {
     m.geo_force = value
 }
@@ -845,7 +952,7 @@ func (m *ExtractRequest) SetGeoForce(value *bool)() {
 func (m *ExtractRequest) SetIdentityCountry(value ExtractRequest_ExtractRequest_identity_countryable)() {
     m.identity_country = value
 }
-// SetIdentitySpec sets the identity_spec property value. Inline identity specification (Creates an ephemeral identity). Same shape as /v1/scrape: {operating system, browser, viewport|device_model}. Absent → default identity.
+// SetIdentitySpec sets the identity_spec property value. Inline identity specification (Creates an ephemeral identity). Same shape as the /v1/scrape identity object (os class, browser, viewport or device model, see /v1/scrape for exact fields). Absent → default identity.
 func (m *ExtractRequest) SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)() {
     m.identity_spec = value
 }
@@ -853,7 +960,11 @@ func (m *ExtractRequest) SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef
 func (m *ExtractRequest) SetLanguage(value ExtractRequest_ExtractRequest_languageable)() {
     m.language = value
 }
-// SetModelProvider sets the model_provider property value. BYO model credentials dict: {type, api_key, model, base_url?}. When present → BYO-LLM extraction path (GhostCrawl bills the request, not the inference tokens, inference runs on the user's connected model). When absent → deterministic native structured-data extraction (default): schema.org JSON-LD / microdata / Open Graph parsed into the schema, no model.
+// SetMaxCredits sets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+func (m *ExtractRequest) SetMaxCredits(value ExtractRequest_ExtractRequest_max_creditsable)() {
+    m.max_credits = value
+}
+// SetModelProvider sets the model_provider property value. Connected-model credentials: {type, api_key, model, base_url?}. When present → your model runs the semantic extraction (GhostCrawl bills the request, not inference tokens). When absent → deterministic native structured-data extraction (default): schema.org JSON-LD / microdata / Open Graph parsed into the schema, no model.
 func (m *ExtractRequest) SetModelProvider(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)() {
     m.model_provider = value
 }
@@ -861,7 +972,7 @@ func (m *ExtractRequest) SetModelProvider(value i878a80d2330e89d26896388a3f487ee
 func (m *ExtractRequest) SetPrompt(value ExtractRequest_ExtractRequest_promptable)() {
     m.prompt = value
 }
-// SetSchema sets the schema property value. JSON Schema describing the desired extraction output. Required for deterministic extraction (model_provider absent). Optional for BYO-LLM extraction (model_provider present), when provided, the LLM is instructed to respond in JSON-mode conforming to this schema.
+// SetSchema sets the schema property value. JSON Schema describing the desired extraction output. Required for deterministic extraction (model_provider absent). Optional when using a connected model (model_provider present), when provided, the model is instructed to respond in JSON-mode conforming to this schema.
 func (m *ExtractRequest) SetSchema(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)() {
     m.schema = value
 }
@@ -882,6 +993,7 @@ type ExtractRequestable interface {
     GetIdentityCountry()(ExtractRequest_ExtractRequest_identity_countryable)
     GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
     GetLanguage()(ExtractRequest_ExtractRequest_languageable)
+    GetMaxCredits()(ExtractRequest_ExtractRequest_max_creditsable)
     GetModelProvider()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
     GetPrompt()(ExtractRequest_ExtractRequest_promptable)
     GetSchema()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
@@ -893,6 +1005,7 @@ type ExtractRequestable interface {
     SetIdentityCountry(value ExtractRequest_ExtractRequest_identity_countryable)()
     SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
     SetLanguage(value ExtractRequest_ExtractRequest_languageable)()
+    SetMaxCredits(value ExtractRequest_ExtractRequest_max_creditsable)()
     SetModelProvider(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
     SetPrompt(value ExtractRequest_ExtractRequest_promptable)()
     SetSchema(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()

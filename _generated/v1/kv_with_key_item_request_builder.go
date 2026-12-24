@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -49,9 +48,10 @@ func NewKvWithKeyItemRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee
     return NewKvWithKeyItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Delete remove a KV entry. Returns {deleted: true}. 404 on miss).
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use DeleteAsWithKeyDeleteResponse instead.
+// returns a KvItemWithKeyResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *KvWithKeyItemRequestBuilder) Delete(ctx context.Context, requestConfiguration *KvWithKeyItemRequestBuilderDeleteRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *KvWithKeyItemRequestBuilder) Delete(ctx context.Context, requestConfiguration *KvWithKeyItemRequestBuilderDeleteRequestConfiguration)(KvItemWithKeyResponseable, error) {
     requestInfo, err := m.ToDeleteRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -59,19 +59,40 @@ func (m *KvWithKeyItemRequestBuilder) Delete(ctx context.Context, requestConfigu
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateKvItemWithKeyResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(KvItemWithKeyResponseable), nil
+}
+// DeleteAsWithKeyDeleteResponse remove a KV entry. Returns {deleted: true}. 404 on miss).
+// returns a KvItemWithKeyDeleteResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *KvWithKeyItemRequestBuilder) DeleteAsWithKeyDeleteResponse(ctx context.Context, requestConfiguration *KvWithKeyItemRequestBuilderDeleteRequestConfiguration)(KvItemWithKeyDeleteResponseable, error) {
+    requestInfo, err := m.ToDeleteRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateKvItemWithKeyDeleteResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(KvItemWithKeyDeleteResponseable), nil
 }
 // Get read a KV entry. Returns {key, value, value_type}. For blobs, returns bytes with application/octet-stream content-type. 404 on miss).
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use GetAsWithKeyGetResponse instead.
+// returns a KvItemWithKeyResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *KvWithKeyItemRequestBuilder) Get(ctx context.Context, requestConfiguration *KvWithKeyItemRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *KvWithKeyItemRequestBuilder) Get(ctx context.Context, requestConfiguration *KvWithKeyItemRequestBuilderGetRequestConfiguration)(KvItemWithKeyResponseable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -79,19 +100,40 @@ func (m *KvWithKeyItemRequestBuilder) Get(ctx context.Context, requestConfigurat
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateKvItemWithKeyResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(KvItemWithKeyResponseable), nil
+}
+// GetAsWithKeyGetResponse read a KV entry. Returns {key, value, value_type}. For blobs, returns bytes with application/octet-stream content-type. 404 on miss).
+// returns a KvItemWithKeyGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *KvWithKeyItemRequestBuilder) GetAsWithKeyGetResponse(ctx context.Context, requestConfiguration *KvWithKeyItemRequestBuilderGetRequestConfiguration)(KvItemWithKeyGetResponseable, error) {
+    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateKvItemWithKeyGetResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(KvItemWithKeyGetResponseable), nil
 }
 // Put write or overwrite a KV entry. Body: {"value": <any>, "type": "json"|"text"|"blob", "ttl_at"?: <iso8601>} Returns {key, value_type, size}. 413 on oversize.
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PutAsWithKeyPutResponse instead.
+// returns a KvItemWithKeyResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *KvWithKeyItemRequestBuilder) Put(ctx context.Context, body KvItemWithKeyPutRequestBodyable, requestConfiguration *KvWithKeyItemRequestBuilderPutRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *KvWithKeyItemRequestBuilder) Put(ctx context.Context, body KvItemWithKeyPutRequestBodyable, requestConfiguration *KvWithKeyItemRequestBuilderPutRequestConfiguration)(KvItemWithKeyResponseable, error) {
     requestInfo, err := m.ToPutRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -99,14 +141,34 @@ func (m *KvWithKeyItemRequestBuilder) Put(ctx context.Context, body KvItemWithKe
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateKvItemWithKeyResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(KvItemWithKeyResponseable), nil
+}
+// PutAsWithKeyPutResponse write or overwrite a KV entry. Body: {"value": <any>, "type": "json"|"text"|"blob", "ttl_at"?: <iso8601>} Returns {key, value_type, size}. 413 on oversize.
+// returns a KvItemWithKeyPutResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *KvWithKeyItemRequestBuilder) PutAsWithKeyPutResponse(ctx context.Context, body KvItemWithKeyPutRequestBodyable, requestConfiguration *KvWithKeyItemRequestBuilderPutRequestConfiguration)(KvItemWithKeyPutResponseable, error) {
+    requestInfo, err := m.ToPutRequestInformation(ctx, body, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateKvItemWithKeyPutResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(KvItemWithKeyPutResponseable), nil
 }
 // ToDeleteRequestInformation remove a KV entry. Returns {deleted: true}. 404 on miss).
 // returns a *RequestInformation when successful

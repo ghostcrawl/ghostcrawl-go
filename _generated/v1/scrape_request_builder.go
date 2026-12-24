@@ -45,10 +45,11 @@ func NewScrapeRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371c
 // returns a ProblemDetails error when the service returns a 402 status code
 // returns a ProblemDetails error when the service returns a 422 status code
 // returns a ProblemDetails error when the service returns a 429 status code
+// returns a ScrapeResult4XXError error when the service returns a 4XX status code
 // returns a ProblemDetails error when the service returns a 500 status code
 // returns a ProblemDetails error when the service returns a 503 status code
 // returns a ProblemDetails error when the service returns a 504 status code
-// returns a ProblemDetails error when the service returns a 4XX or 5XX status code
+// returns a ScrapeResult5XXError error when the service returns a 5XX status code
 func (m *ScrapeRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ScrapeRequestable, requestConfiguration *ScrapeRequestBuilderPostRequestConfiguration)(ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ScrapeResultable, error) {
     requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
@@ -60,10 +61,11 @@ func (m *ScrapeRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa
         "402": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
         "429": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+        "4XX": CreateScrapeResult4XXErrorFromDiscriminatorValue,
         "500": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
         "503": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
         "504": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "XXX": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+        "5XX": CreateScrapeResult5XXErrorFromDiscriminatorValue,
     }
     res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateScrapeResultFromDiscriminatorValue, errorMapping)
     if err != nil {

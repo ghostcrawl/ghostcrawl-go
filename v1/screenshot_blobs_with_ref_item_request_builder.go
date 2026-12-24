@@ -4,69 +4,96 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // ScreenshotBlobsWithRefItemRequestBuilder builds and executes requests for operations under \v1\screenshot-blobs\{ref}
 type ScreenshotBlobsWithRefItemRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
+
 // NewScreenshotBlobsWithRefItemRequestBuilderInternal instantiates a new ScreenshotBlobsWithRefItemRequestBuilder and sets the default values.
-func NewScreenshotBlobsWithRefItemRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*ScreenshotBlobsWithRefItemRequestBuilder) {
-    m := &ScreenshotBlobsWithRefItemRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/screenshot-blobs/{ref}", pathParameters),
-    }
-    return m
+func NewScreenshotBlobsWithRefItemRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ScreenshotBlobsWithRefItemRequestBuilder {
+	m := &ScreenshotBlobsWithRefItemRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/screenshot-blobs/{ref}", pathParameters),
+	}
+	return m
 }
+
 // NewScreenshotBlobsWithRefItemRequestBuilder instantiates a new ScreenshotBlobsWithRefItemRequestBuilder and sets the default values.
-func NewScreenshotBlobsWithRefItemRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*ScreenshotBlobsWithRefItemRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewScreenshotBlobsWithRefItemRequestBuilderInternal(urlParams, requestAdapter)
+func NewScreenshotBlobsWithRefItemRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ScreenshotBlobsWithRefItemRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewScreenshotBlobsWithRefItemRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 ``{ref, png_base64, page_url_host, created_at}`` on success. 404 ``{code: "not_found", message: "."}`` for missing ref OR enumeration of blobs belonging to other organisations.
-// returns a UntypedNodeable when successful
+
+// Get fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 “{ref, png_base64, page_url_host, created_at}“ on success. 404 “{code: "not_found", message: "."}“ for missing ref OR enumeration of blobs belonging to other organisations.
+// Deprecated: This method is obsolete. Use GetAsWithRefGetResponse instead.
+// returns a ScreenshotBlobsItemWithRefResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *ScreenshotBlobsWithRefItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
-    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+func (m *ScreenshotBlobsWithRefItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration) (ScreenshotBlobsItemWithRefResponseable, error) {
+	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateScreenshotBlobsItemWithRefResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(ScreenshotBlobsItemWithRefResponseable), nil
 }
-// ToGetRequestInformation fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 ``{ref, png_base64, page_url_host, created_at}`` on success. 404 ``{code: "not_found", message: "."}`` for missing ref OR enumeration of blobs belonging to other organisations.
+
+// GetAsWithRefGetResponse fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 “{ref, png_base64, page_url_host, created_at}“ on success. 404 “{code: "not_found", message: "."}“ for missing ref OR enumeration of blobs belonging to other organisations.
+// returns a ScreenshotBlobsItemWithRefGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *ScreenshotBlobsWithRefItemRequestBuilder) GetAsWithRefGetResponse(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration) (ScreenshotBlobsItemWithRefGetResponseable, error) {
+	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateScreenshotBlobsItemWithRefGetResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(ScreenshotBlobsItemWithRefGetResponseable), nil
+}
+
+// ToGetRequestInformation fetch a screenshot blob by UUID ref, owner-scoped. Returns: 200 “{ref, png_base64, page_url_host, created_at}“ on success. 404 “{code: "not_found", message: "."}“ for missing ref OR enumeration of blobs belonging to other organisations.
 // returns a *RequestInformation when successful
-func (m *ScreenshotBlobsWithRefItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    return requestInfo, nil
+func (m *ScreenshotBlobsWithRefItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ScreenshotBlobsWithRefItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *ScreenshotBlobsWithRefItemRequestBuilder when successful
-func (m *ScreenshotBlobsWithRefItemRequestBuilder) WithUrl(rawUrl string)(*ScreenshotBlobsWithRefItemRequestBuilder) {
-    return NewScreenshotBlobsWithRefItemRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *ScreenshotBlobsWithRefItemRequestBuilder) WithUrl(rawUrl string) *ScreenshotBlobsWithRefItemRequestBuilder {
+	return NewScreenshotBlobsWithRefItemRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }

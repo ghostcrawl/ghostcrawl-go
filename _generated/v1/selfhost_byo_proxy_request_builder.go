@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -35,9 +34,10 @@ func NewSelfhostByoProxyRequestBuilder(rawUrl string, requestAdapter i2ae4187f7d
     return NewSelfhostByoProxyRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Put **Self-host deployments only.** Validate + persist a BYO proxy JSON document, then reload the provider. Contract: ``{"proxies": [ {url, operating system,.},. ]}``. Each entry MUST carry a ``url`` and ``operating system``. Malformed → 422 invalid_proxy_json (no write). Success → write to the proxies.json target + reload via LocalProxyProvider → {reloaded, count}.
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PutAsProxyPutResponse instead.
+// returns a SelfhostByoProxyResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *SelfhostByoProxyRequestBuilder) Put(ctx context.Context, body SelfhostByoProxyPutRequestBodyable, requestConfiguration *SelfhostByoProxyRequestBuilderPutRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *SelfhostByoProxyRequestBuilder) Put(ctx context.Context, body SelfhostByoProxyPutRequestBodyable, requestConfiguration *SelfhostByoProxyRequestBuilderPutRequestConfiguration)(SelfhostByoProxyResponseable, error) {
     requestInfo, err := m.ToPutRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,14 +45,34 @@ func (m *SelfhostByoProxyRequestBuilder) Put(ctx context.Context, body SelfhostB
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateSelfhostByoProxyResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(SelfhostByoProxyResponseable), nil
+}
+// PutAsProxyPutResponse **Self-host deployments only.** Validate + persist a BYO proxy JSON document, then reload the provider. Contract: ``{"proxies": [ {url, operating system,.},. ]}``. Each entry MUST carry a ``url`` and ``operating system``. Malformed → 422 invalid_proxy_json (no write). Success → write to the proxies.json target + reload via LocalProxyProvider → {reloaded, count}.
+// returns a SelfhostByoProxyPutResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *SelfhostByoProxyRequestBuilder) PutAsProxyPutResponse(ctx context.Context, body SelfhostByoProxyPutRequestBodyable, requestConfiguration *SelfhostByoProxyRequestBuilderPutRequestConfiguration)(SelfhostByoProxyPutResponseable, error) {
+    requestInfo, err := m.ToPutRequestInformation(ctx, body, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateSelfhostByoProxyPutResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(SelfhostByoProxyPutResponseable), nil
 }
 // ToPutRequestInformation **Self-host deployments only.** Validate + persist a BYO proxy JSON document, then reload the provider. Contract: ``{"proxies": [ {url, operating system,.},. ]}``. Each entry MUST carry a ``url`` and ``operating system``. Malformed → 422 invalid_proxy_json (no write). Success → write to the proxies.json target + reload via LocalProxyProvider → {reloaded, count}.
 // returns a *RequestInformation when successful

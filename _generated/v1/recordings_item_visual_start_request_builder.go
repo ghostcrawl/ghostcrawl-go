@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -34,10 +33,11 @@ func NewRecordingsItemVisualStartRequestBuilder(rawUrl string, requestAdapter i2
     urlParams["request-raw-url"] = rawUrl
     return NewRecordingsItemVisualStartRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post start a visual recording for a live session. Creates a session_recordings row. Returns 201 with the recording row id. Security gates (in order): 1. 2. 3. ownership gate: session ownership verified
-// returns a UntypedNodeable when successful
+// Post start a visual recording of a live browser session. Purpose: begin recording the visible frames of a running session so you can review or export it later. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `session_id` (required, path) identifies the live session. Request: POST /v1/recordings/{session_id}/visual/start with no body. Success: 201 with {"recording_id": "rec_123", "session_id": "sess_123", "status": "recording"}. Errors: 401 for missing credentials, 403 when your plan does not include visual recording or the required permission is missing, and 404 when the session is not found. Billing: recording time counts toward your plan's quota. Limits: one active recording per session; call the stop endpoint to finalize it. Access is checked in three steps: authentication, an entitlement check, and Ownership verification that the session belongs to your account. Data and privacy: this operation creates a recording of your own session; captured frames are retained only for the lifetime of the recording and can be deleted at any time. See the Privacy Policy and Cookie Notice for details.
+// Deprecated: This method is obsolete. Use PostAsStartPostResponse instead.
+// returns a RecordingsItemVisualStartResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *RecordingsItemVisualStartRequestBuilder) Post(ctx context.Context, requestConfiguration *RecordingsItemVisualStartRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *RecordingsItemVisualStartRequestBuilder) Post(ctx context.Context, requestConfiguration *RecordingsItemVisualStartRequestBuilderPostRequestConfiguration)(RecordingsItemVisualStartResponseable, error) {
     requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,16 +45,36 @@ func (m *RecordingsItemVisualStartRequestBuilder) Post(ctx context.Context, requ
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualStartResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(RecordingsItemVisualStartResponseable), nil
 }
-// ToPostRequestInformation start a visual recording for a live session. Creates a session_recordings row. Returns 201 with the recording row id. Security gates (in order): 1. 2. 3. ownership gate: session ownership verified
+// PostAsStartPostResponse start a visual recording of a live browser session. Purpose: begin recording the visible frames of a running session so you can review or export it later. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `session_id` (required, path) identifies the live session. Request: POST /v1/recordings/{session_id}/visual/start with no body. Success: 201 with {"recording_id": "rec_123", "session_id": "sess_123", "status": "recording"}. Errors: 401 for missing credentials, 403 when your plan does not include visual recording or the required permission is missing, and 404 when the session is not found. Billing: recording time counts toward your plan's quota. Limits: one active recording per session; call the stop endpoint to finalize it. Access is checked in three steps: authentication, an entitlement check, and Ownership verification that the session belongs to your account. Data and privacy: this operation creates a recording of your own session; captured frames are retained only for the lifetime of the recording and can be deleted at any time. See the Privacy Policy and Cookie Notice for details.
+// returns a RecordingsItemVisualStartPostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *RecordingsItemVisualStartRequestBuilder) PostAsStartPostResponse(ctx context.Context, requestConfiguration *RecordingsItemVisualStartRequestBuilderPostRequestConfiguration)(RecordingsItemVisualStartPostResponseable, error) {
+    requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualStartPostResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(RecordingsItemVisualStartPostResponseable), nil
+}
+// ToPostRequestInformation start a visual recording of a live browser session. Purpose: begin recording the visible frames of a running session so you can review or export it later. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `session_id` (required, path) identifies the live session. Request: POST /v1/recordings/{session_id}/visual/start with no body. Success: 201 with {"recording_id": "rec_123", "session_id": "sess_123", "status": "recording"}. Errors: 401 for missing credentials, 403 when your plan does not include visual recording or the required permission is missing, and 404 when the session is not found. Billing: recording time counts toward your plan's quota. Limits: one active recording per session; call the stop endpoint to finalize it. Access is checked in three steps: authentication, an entitlement check, and Ownership verification that the session belongs to your account. Data and privacy: this operation creates a recording of your own session; captured frames are retained only for the lifetime of the recording and can be deleted at any time. See the Privacy Policy and Cookie Notice for details.
 // returns a *RequestInformation when successful
 func (m *RecordingsItemVisualStartRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *RecordingsItemVisualStartRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

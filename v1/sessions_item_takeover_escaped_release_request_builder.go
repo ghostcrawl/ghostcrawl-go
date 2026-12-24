@@ -4,69 +4,96 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // SessionsItemTakeover_releaseRequestBuilder builds and executes requests for operations under \v1\sessions\{profile_-id}\takeover_release
 type SessionsItemTakeover_releaseRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // SessionsItemTakeover_releaseRequestBuilderPostRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type SessionsItemTakeover_releaseRequestBuilderPostRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
+
 // NewSessionsItemTakeover_releaseRequestBuilderInternal instantiates a new SessionsItemTakeover_releaseRequestBuilder and sets the default values.
-func NewSessionsItemTakeover_releaseRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*SessionsItemTakeover_releaseRequestBuilder) {
-    m := &SessionsItemTakeover_releaseRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/sessions/{profile_%2Did}/takeover_release", pathParameters),
-    }
-    return m
+func NewSessionsItemTakeover_releaseRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SessionsItemTakeover_releaseRequestBuilder {
+	m := &SessionsItemTakeover_releaseRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/sessions/{profile_%2Did}/takeover_release", pathParameters),
+	}
+	return m
 }
+
 // NewSessionsItemTakeover_releaseRequestBuilder instantiates a new SessionsItemTakeover_releaseRequestBuilder and sets the default values.
-func NewSessionsItemTakeover_releaseRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*SessionsItemTakeover_releaseRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewSessionsItemTakeover_releaseRequestBuilderInternal(urlParams, requestAdapter)
+func NewSessionsItemTakeover_releaseRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SessionsItemTakeover_releaseRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewSessionsItemTakeover_releaseRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post release takeover control of the session. Requires a paid plan. Returns 200 ``{"released": true}`` on success.
-// returns a UntypedNodeable when successful
+
+// Post release takeover control of the session. Requires a paid plan. Returns 200 “{"released": true}“ on success.
+// Deprecated: This method is obsolete. Use PostAsTakeover_releasePostResponse instead.
+// returns a SessionsItemTakeover_releaseResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *SessionsItemTakeover_releaseRequestBuilder) Post(ctx context.Context, requestConfiguration *SessionsItemTakeover_releaseRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
-    requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+func (m *SessionsItemTakeover_releaseRequestBuilder) Post(ctx context.Context, requestConfiguration *SessionsItemTakeover_releaseRequestBuilderPostRequestConfiguration) (SessionsItemTakeover_releaseResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateSessionsItemTakeover_releaseResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(SessionsItemTakeover_releaseResponseable), nil
 }
-// ToPostRequestInformation release takeover control of the session. Requires a paid plan. Returns 200 ``{"released": true}`` on success.
+
+// PostAsTakeover_releasePostResponse release takeover control of the session. Requires a paid plan. Returns 200 “{"released": true}“ on success.
+// returns a SessionsItemTakeover_releasePostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *SessionsItemTakeover_releaseRequestBuilder) PostAsTakeover_releasePostResponse(ctx context.Context, requestConfiguration *SessionsItemTakeover_releaseRequestBuilderPostRequestConfiguration) (SessionsItemTakeover_releasePostResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateSessionsItemTakeover_releasePostResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(SessionsItemTakeover_releasePostResponseable), nil
+}
+
+// ToPostRequestInformation release takeover control of the session. Requires a paid plan. Returns 200 “{"released": true}“ on success.
 // returns a *RequestInformation when successful
-func (m *SessionsItemTakeover_releaseRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *SessionsItemTakeover_releaseRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    return requestInfo, nil
+func (m *SessionsItemTakeover_releaseRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *SessionsItemTakeover_releaseRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *SessionsItemTakeover_releaseRequestBuilder when successful
-func (m *SessionsItemTakeover_releaseRequestBuilder) WithUrl(rawUrl string)(*SessionsItemTakeover_releaseRequestBuilder) {
-    return NewSessionsItemTakeover_releaseRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *SessionsItemTakeover_releaseRequestBuilder) WithUrl(rawUrl string) *SessionsItemTakeover_releaseRequestBuilder {
+	return NewSessionsItemTakeover_releaseRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }

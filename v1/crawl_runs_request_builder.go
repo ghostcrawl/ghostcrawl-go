@@ -4,88 +4,282 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 // CrawlRunsRequestBuilder builds and executes requests for operations under \v1\crawl-runs
 type CrawlRunsRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// CrawlRunsRequestBuilderGetQueryParameters cursor pagination. {items, next_cursor, total_count}. change in; created_at_from > created_at_to → 400 (not 422). Error envelope for 403 unchanged (at error layer).
+
+// CrawlRunsPostRequestBody composed type wrapper for classes ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. CancelActionable, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ListActionable, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ResumeActionable, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StartActionable, ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StatusActionable
+type CrawlRunsPostRequestBody struct {
+	// Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. CancelActionable
+	cancelAction ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CancelActionable
+	// Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ListActionable
+	listAction ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ListActionable
+	// Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ResumeActionable
+	resumeAction ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ResumeActionable
+	// Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StartActionable
+	startAction ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StartActionable
+	// Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StatusActionable
+	statusAction ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StatusActionable
+}
+
+// NewCrawlRunsPostRequestBody instantiates a new CrawlRunsPostRequestBody and sets the default values.
+func NewCrawlRunsPostRequestBody() *CrawlRunsPostRequestBody {
+	m := &CrawlRunsPostRequestBody{}
+	return m
+}
+
+// CreateCrawlRunsPostRequestBodyFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateCrawlRunsPostRequestBodyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewCrawlRunsPostRequestBody()
+	if parseNode != nil {
+		mappingValueNode, err := parseNode.GetChildNode("action")
+		if err != nil {
+			return nil, err
+		}
+		if mappingValueNode != nil {
+			mappingValue, err := mappingValueNode.GetStringValue()
+			if err != nil {
+				return nil, err
+			}
+			if mappingValue != nil {
+			}
+		}
+	}
+	return result, nil
+}
+
+// GetCancelAction gets the CancelAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. CancelActionable
+// returns a CancelActionable when successful
+func (m *CrawlRunsPostRequestBody) GetCancelAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CancelActionable {
+	return m.cancelAction
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *CrawlRunsPostRequestBody) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	if m.GetCancelAction() != nil {
+		return m.GetCancelAction().GetFieldDeserializers()
+	} else if m.GetListAction() != nil {
+		return m.GetListAction().GetFieldDeserializers()
+	} else if m.GetResumeAction() != nil {
+		return m.GetResumeAction().GetFieldDeserializers()
+	} else if m.GetStartAction() != nil {
+		return m.GetStartAction().GetFieldDeserializers()
+	} else if m.GetStatusAction() != nil {
+		return m.GetStatusAction().GetFieldDeserializers()
+	}
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *CrawlRunsPostRequestBody) GetIsComposedType() bool {
+	return true
+}
+
+// GetListAction gets the ListAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ListActionable
+// returns a ListActionable when successful
+func (m *CrawlRunsPostRequestBody) GetListAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ListActionable {
+	return m.listAction
+}
+
+// GetResumeAction gets the ResumeAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ResumeActionable
+// returns a ResumeActionable when successful
+func (m *CrawlRunsPostRequestBody) GetResumeAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ResumeActionable {
+	return m.resumeAction
+}
+
+// GetStartAction gets the StartAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StartActionable
+// returns a StartActionable when successful
+func (m *CrawlRunsPostRequestBody) GetStartAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StartActionable {
+	return m.startAction
+}
+
+// GetStatusAction gets the StatusAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StatusActionable
+// returns a StatusActionable when successful
+func (m *CrawlRunsPostRequestBody) GetStatusAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StatusActionable {
+	return m.statusAction
+}
+
+// Serialize serializes information the current object
+func (m *CrawlRunsPostRequestBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetCancelAction() != nil {
+		err := writer.WriteObjectValue("", m.GetCancelAction())
+		if err != nil {
+			return err
+		}
+	} else if m.GetListAction() != nil {
+		err := writer.WriteObjectValue("", m.GetListAction())
+		if err != nil {
+			return err
+		}
+	} else if m.GetResumeAction() != nil {
+		err := writer.WriteObjectValue("", m.GetResumeAction())
+		if err != nil {
+			return err
+		}
+	} else if m.GetStartAction() != nil {
+		err := writer.WriteObjectValue("", m.GetStartAction())
+		if err != nil {
+			return err
+		}
+	} else if m.GetStatusAction() != nil {
+		err := writer.WriteObjectValue("", m.GetStatusAction())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetCancelAction sets the CancelAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. CancelActionable
+func (m *CrawlRunsPostRequestBody) SetCancelAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CancelActionable) {
+	m.cancelAction = value
+}
+
+// SetListAction sets the ListAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ListActionable
+func (m *CrawlRunsPostRequestBody) SetListAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ListActionable) {
+	m.listAction = value
+}
+
+// SetResumeAction sets the ResumeAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. ResumeActionable
+func (m *CrawlRunsPostRequestBody) SetResumeAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ResumeActionable) {
+	m.resumeAction = value
+}
+
+// SetStartAction sets the StartAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StartActionable
+func (m *CrawlRunsPostRequestBody) SetStartAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StartActionable) {
+	m.startAction = value
+}
+
+// SetStatusAction sets the StatusAction property value. Composed type representation for type ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739. StatusActionable
+func (m *CrawlRunsPostRequestBody) SetStatusAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StatusActionable) {
+	m.statusAction = value
+}
+
+// CrawlRunsRequestBuilderGetQueryParameters list crawl runs with cursor pagination. Purpose: retrieve the crawl runs in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it on the first request and pass the returned `next_cursor` to fetch the next page; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/crawl-runs?limit=20. Success: 200 with a cursor-paginated page {"items": [.], "next_cursor": "<opaque>", "total_count": 42}, where each item is a crawl-run object with id, status, seed_url, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to` (an inverted date range). Billing: listing is free and counts as a read request toward your quota. Limits: page size is capped and cursors are opaque, do not construct them. Data and privacy: this read-only operation returns crawl-run metadata from your own account; GhostCrawl retains run metadata for the life of your account. See the Privacy Policy and Cookie Notice.
 type CrawlRunsRequestBuilderGetQueryParameters struct {
-    Created_at_from *string "uriparametername:\"created_at_from\""
-    Created_at_to *string "uriparametername:\"created_at_to\""
-    Cursor *string "uriparametername:\"cursor\""
-    Limit *int32 "uriparametername:\"limit\""
-    Tags *string "uriparametername:\"tags\""
+	Created_at_from *string "uriparametername:\"created_at_from\""
+	Created_at_to   *string "uriparametername:\"created_at_to\""
+	Cursor          *string "uriparametername:\"cursor\""
+	Limit           *int32  "uriparametername:\"limit\""
+	Tags            *string "uriparametername:\"tags\""
 }
+
 // CrawlRunsRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type CrawlRunsRequestBuilderGetRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
-    // Request query parameters
-    QueryParameters *CrawlRunsRequestBuilderGetQueryParameters
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request query parameters
+	QueryParameters *CrawlRunsRequestBuilderGetQueryParameters
 }
+
 // CrawlRunsRequestBuilderPostRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type CrawlRunsRequestBuilderPostRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
+type CrawlRunsPostRequestBodyable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetCancelAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CancelActionable
+	GetListAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ListActionable
+	GetResumeAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ResumeActionable
+	GetStartAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StartActionable
+	GetStatusAction() ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StatusActionable
+	SetCancelAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CancelActionable)
+	SetListAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ListActionable)
+	SetResumeAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.ResumeActionable)
+	SetStartAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StartActionable)
+	SetStatusAction(value ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.StatusActionable)
+}
+
 // ByRun_id gets an item from the github.com/GhostCrawl/ghostcrawl-go/v2.v1.crawlRuns.item collection
 // returns a *CrawlRunsWithRun_ItemRequestBuilder when successful
-func (m *CrawlRunsRequestBuilder) ByRun_id(run_id string)(*CrawlRunsWithRun_ItemRequestBuilder) {
-    urlTplParams := make(map[string]string)
-    for idx, item := range m.BaseRequestBuilder.PathParameters {
-        urlTplParams[idx] = item
-    }
-    if run_id != "" {
-        urlTplParams["run_id"] = run_id
-    }
-    return NewCrawlRunsWithRun_ItemRequestBuilderInternal(urlTplParams, m.BaseRequestBuilder.RequestAdapter)
+func (m *CrawlRunsRequestBuilder) ByRun_id(run_id string) *CrawlRunsWithRun_ItemRequestBuilder {
+	urlTplParams := make(map[string]string)
+	for idx, item := range m.BaseRequestBuilder.PathParameters {
+		urlTplParams[idx] = item
+	}
+	if run_id != "" {
+		urlTplParams["run_id"] = run_id
+	}
+	return NewCrawlRunsWithRun_ItemRequestBuilderInternal(urlTplParams, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // NewCrawlRunsRequestBuilderInternal instantiates a new CrawlRunsRequestBuilder and sets the default values.
-func NewCrawlRunsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*CrawlRunsRequestBuilder) {
-    m := &CrawlRunsRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/crawl-runs{?created_at_from*,created_at_to*,cursor*,limit*,tags*}", pathParameters),
-    }
-    return m
+func NewCrawlRunsRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *CrawlRunsRequestBuilder {
+	m := &CrawlRunsRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/crawl-runs{?created_at_from*,created_at_to*,cursor*,limit*,tags*}", pathParameters),
+	}
+	return m
 }
+
 // NewCrawlRunsRequestBuilder instantiates a new CrawlRunsRequestBuilder and sets the default values.
-func NewCrawlRunsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*CrawlRunsRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewCrawlRunsRequestBuilderInternal(urlParams, requestAdapter)
+func NewCrawlRunsRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *CrawlRunsRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewCrawlRunsRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get cursor pagination. {items, next_cursor, total_count}. change in; created_at_from > created_at_to → 400 (not 422). Error envelope for 403 unchanged (at error layer).
-// returns a UntypedNodeable when successful
+
+// Get list crawl runs with cursor pagination. Purpose: retrieve the crawl runs in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it on the first request and pass the returned `next_cursor` to fetch the next page; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/crawl-runs?limit=20. Success: 200 with a cursor-paginated page {"items": [.], "next_cursor": "<opaque>", "total_count": 42}, where each item is a crawl-run object with id, status, seed_url, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to` (an inverted date range). Billing: listing is free and counts as a read request toward your quota. Limits: page size is capped and cursors are opaque, do not construct them. Data and privacy: this read-only operation returns crawl-run metadata from your own account; GhostCrawl retains run metadata for the life of your account. See the Privacy Policy and Cookie Notice.
+// Deprecated: This method is obsolete. Use GetAsCrawlRunsGetResponse instead.
+// returns a CrawlRunsResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *CrawlRunsRequestBuilder) Get(ctx context.Context, requestConfiguration *CrawlRunsRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
-    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+func (m *CrawlRunsRequestBuilder) Get(ctx context.Context, requestConfiguration *CrawlRunsRequestBuilderGetRequestConfiguration) (CrawlRunsResponseable, error) {
+	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCrawlRunsResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(CrawlRunsResponseable), nil
 }
+
+// GetAsCrawlRunsGetResponse list crawl runs with cursor pagination. Purpose: retrieve the crawl runs in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it on the first request and pass the returned `next_cursor` to fetch the next page; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/crawl-runs?limit=20. Success: 200 with a cursor-paginated page {"items": [.], "next_cursor": "<opaque>", "total_count": 42}, where each item is a crawl-run object with id, status, seed_url, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to` (an inverted date range). Billing: listing is free and counts as a read request toward your quota. Limits: page size is capped and cursors are opaque, do not construct them. Data and privacy: this read-only operation returns crawl-run metadata from your own account; GhostCrawl retains run metadata for the life of your account. See the Privacy Policy and Cookie Notice.
+// returns a CrawlRunsGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *CrawlRunsRequestBuilder) GetAsCrawlRunsGetResponse(ctx context.Context, requestConfiguration *CrawlRunsRequestBuilderGetRequestConfiguration) (CrawlRunsGetResponseable, error) {
+	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCrawlRunsGetResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(CrawlRunsGetResponseable), nil
+}
+
 // Post start a crawl run
-// returns a UntypedNodeable when successful
-// returns a ProblemDetails error when the service returns a 400 status code
+// Deprecated: This method is obsolete. Use PostAsCrawlRunsPostResponse instead.
+// returns a CrawlRunsResponseable when successful
+// returns a CrawlRuns400Error error when the service returns a 400 status code
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 402 status code
 // returns a ProblemDetails error when the service returns a 404 status code
@@ -93,61 +287,99 @@ func (m *CrawlRunsRequestBuilder) Get(ctx context.Context, requestConfiguration 
 // returns a ProblemDetails error when the service returns a 429 status code
 // returns a ProblemDetails error when the service returns a 500 status code
 // returns a ProblemDetails error when the service returns a 503 status code
-func (m *CrawlRunsRequestBuilder) Post(ctx context.Context, body CrawlRunsPostRequestBodyable, requestConfiguration *CrawlRunsRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
-    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "400": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "401": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "402": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "404": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "429": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "500": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-        "503": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+func (m *CrawlRunsRequestBuilder) Post(ctx context.Context, body CrawlRunsPostRequestBodyable, requestConfiguration *CrawlRunsRequestBuilderPostRequestConfiguration) (CrawlRunsResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"400": CreateCrawlRuns400ErrorFromDiscriminatorValue,
+		"401": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"402": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"404": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"429": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"500": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"503": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCrawlRunsResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(CrawlRunsResponseable), nil
 }
-// ToGetRequestInformation cursor pagination. {items, next_cursor, total_count}. change in; created_at_from > created_at_to → 400 (not 422). Error envelope for 403 unchanged (at error layer).
+
+// PostAsCrawlRunsPostResponse start a crawl run
+// returns a CrawlRunsPostResponseable when successful
+// returns a CrawlRuns400Error error when the service returns a 400 status code
+// returns a ProblemDetails error when the service returns a 401 status code
+// returns a ProblemDetails error when the service returns a 402 status code
+// returns a ProblemDetails error when the service returns a 404 status code
+// returns a ProblemDetails error when the service returns a 422 status code
+// returns a ProblemDetails error when the service returns a 429 status code
+// returns a ProblemDetails error when the service returns a 500 status code
+// returns a ProblemDetails error when the service returns a 503 status code
+func (m *CrawlRunsRequestBuilder) PostAsCrawlRunsPostResponse(ctx context.Context, body CrawlRunsPostRequestBodyable, requestConfiguration *CrawlRunsRequestBuilderPostRequestConfiguration) (CrawlRunsPostResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"400": CreateCrawlRuns400ErrorFromDiscriminatorValue,
+		"401": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"402": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"404": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"429": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"500": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+		"503": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCrawlRunsPostResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(CrawlRunsPostResponseable), nil
+}
+
+// ToGetRequestInformation list crawl runs with cursor pagination. Purpose: retrieve the crawl runs in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page, omit it on the first request and pass the returned `next_cursor` to fetch the next page; `created_at_from` and `created_at_to` (optional) filter by creation time. Request: GET /v1/crawl-runs?limit=20. Success: 200 with a cursor-paginated page {"items": [.], "next_cursor": "<opaque>", "total_count": 42}, where each item is a crawl-run object with id, status, seed_url, and timestamps. Errors: 401 for missing credentials, 403 if your key lacks read permission, and 400 when `created_at_from` is later than `created_at_to` (an inverted date range). Billing: listing is free and counts as a read request toward your quota. Limits: page size is capped and cursors are opaque, do not construct them. Data and privacy: this read-only operation returns crawl-run metadata from your own account; GhostCrawl retains run metadata for the life of your account. See the Privacy Policy and Cookie Notice.
 // returns a *RequestInformation when successful
-func (m *CrawlRunsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *CrawlRunsRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        if requestConfiguration.QueryParameters != nil {
-            requestInfo.AddQueryParameters(*(requestConfiguration.QueryParameters))
-        }
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    return requestInfo, nil
+func (m *CrawlRunsRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *CrawlRunsRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		if requestConfiguration.QueryParameters != nil {
+			requestInfo.AddQueryParameters(*(requestConfiguration.QueryParameters))
+		}
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	return requestInfo, nil
 }
+
 // ToPostRequestInformation start a crawl run
 // returns a *RequestInformation when successful
-func (m *CrawlRunsRequestBuilder) ToPostRequestInformation(ctx context.Context, body CrawlRunsPostRequestBodyable, requestConfiguration *CrawlRunsRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
-    if err != nil {
-        return nil, err
-    }
-    return requestInfo, nil
+func (m *CrawlRunsRequestBuilder) ToPostRequestInformation(ctx context.Context, body CrawlRunsPostRequestBodyable, requestConfiguration *CrawlRunsRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
+	if err != nil {
+		return nil, err
+	}
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *CrawlRunsRequestBuilder when successful
-func (m *CrawlRunsRequestBuilder) WithUrl(rawUrl string)(*CrawlRunsRequestBuilder) {
-    return NewCrawlRunsRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *CrawlRunsRequestBuilder) WithUrl(rawUrl string) *CrawlRunsRequestBuilder {
+	return NewCrawlRunsRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }

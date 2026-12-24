@@ -4,73 +4,100 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // DatasetsItemRowsAppendRequestBuilder builds and executes requests for operations under \v1\datasets\{name}\rows\append
 type DatasetsItemRowsAppendRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
+
 // NewDatasetsItemRowsAppendRequestBuilderInternal instantiates a new DatasetsItemRowsAppendRequestBuilder and sets the default values.
-func NewDatasetsItemRowsAppendRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*DatasetsItemRowsAppendRequestBuilder) {
-    m := &DatasetsItemRowsAppendRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/datasets/{name}/rows/append", pathParameters),
-    }
-    return m
+func NewDatasetsItemRowsAppendRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *DatasetsItemRowsAppendRequestBuilder {
+	m := &DatasetsItemRowsAppendRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/datasets/{name}/rows/append", pathParameters),
+	}
+	return m
 }
+
 // NewDatasetsItemRowsAppendRequestBuilder instantiates a new DatasetsItemRowsAppendRequestBuilder and sets the default values.
-func NewDatasetsItemRowsAppendRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*DatasetsItemRowsAppendRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewDatasetsItemRowsAppendRequestBuilderInternal(urlParams, requestAdapter)
+func NewDatasetsItemRowsAppendRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *DatasetsItemRowsAppendRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewDatasetsItemRowsAppendRequestBuilderInternal(urlParams, requestAdapter)
 }
+
 // Post append rows to an existing dataset. Returns {appended: N} on success. Rejects when rows is not a list of objects (422) or exceeds the per-request cap (413).
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PostAsAppendPostResponse instead.
+// returns a DatasetsItemRowsAppendResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *DatasetsItemRowsAppendRequestBuilder) Post(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
-    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+func (m *DatasetsItemRowsAppendRequestBuilder) Post(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration) (DatasetsItemRowsAppendResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateDatasetsItemRowsAppendResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(DatasetsItemRowsAppendResponseable), nil
 }
+
+// PostAsAppendPostResponse append rows to an existing dataset. Returns {appended: N} on success. Rejects when rows is not a list of objects (422) or exceeds the per-request cap (413).
+// returns a DatasetsItemRowsAppendPostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *DatasetsItemRowsAppendRequestBuilder) PostAsAppendPostResponse(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration) (DatasetsItemRowsAppendPostResponseable, error) {
+	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateDatasetsItemRowsAppendPostResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(DatasetsItemRowsAppendPostResponseable), nil
+}
+
 // ToPostRequestInformation append rows to an existing dataset. Returns {appended: N} on success. Rejects when rows is not a list of objects (422) or exceeds the per-request cap (413).
 // returns a *RequestInformation when successful
-func (m *DatasetsItemRowsAppendRequestBuilder) ToPostRequestInformation(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
-    if err != nil {
-        return nil, err
-    }
-    return requestInfo, nil
+func (m *DatasetsItemRowsAppendRequestBuilder) ToPostRequestInformation(ctx context.Context, body DatasetsItemRowsAppendPostRequestBodyable, requestConfiguration *DatasetsItemRowsAppendRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
+	if err != nil {
+		return nil, err
+	}
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *DatasetsItemRowsAppendRequestBuilder when successful
-func (m *DatasetsItemRowsAppendRequestBuilder) WithUrl(rawUrl string)(*DatasetsItemRowsAppendRequestBuilder) {
-    return NewDatasetsItemRowsAppendRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *DatasetsItemRowsAppendRequestBuilder) WithUrl(rawUrl string) *DatasetsItemRowsAppendRequestBuilder {
+	return NewDatasetsItemRowsAppendRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }

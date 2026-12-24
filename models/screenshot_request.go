@@ -4,851 +4,1089 @@
 package models
 
 import (
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 // ScreenshotRequest pOST /v1/screenshot request body, capture a URL to a PNG screenshot.
 type ScreenshotRequest struct {
-    // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additionalData map[string]any
-    // Engine override (screenshot works on every engine).
-    engine *ScreenshotRequest_engine
-    // Capture the FULL document height instead of just the viewport.
-    full_page *bool
-    // Re-use a persisted identity.
-    identity ScreenshotRequest_ScreenshotRequest_identityable
-    // Two-letter country code to pin the exit country.
-    identity_country ScreenshotRequest_ScreenshotRequest_identity_countryable
-    // Inline identity specification.
-    identity_spec i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
-    // Browser language tag override (e.g. 'en-US').
-    language ScreenshotRequest_ScreenshotRequest_languageable
-    // Named persistent profile.
-    profile ScreenshotRequest_ScreenshotRequest_profileable
-    // Override proxy URL for this request.
-    proxy ScreenshotRequest_ScreenshotRequest_proxyable
-    // Clip to the first DOM element matching this CSS selector (element screenshot).
-    screenshot_selector ScreenshotRequest_ScreenshotRequest_screenshot_selectorable
-    // URL to capture.
-    url *string
+	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+	additionalData map[string]any
+	// Engine override (screenshot works on every engine).
+	engine *ScreenshotRequest_engine
+	// Capture the FULL document height instead of just the viewport.
+	full_page *bool
+	// Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
+	geo_force *bool
+	// Re-use a persisted identity.
+	identity ScreenshotRequest_ScreenshotRequest_identityable
+	// Two-letter country code to pin the exit country.
+	identity_country ScreenshotRequest_ScreenshotRequest_identity_countryable
+	// Inline identity specification.
+	identity_spec i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	// Browser language tag override (e.g. 'en-US').
+	language ScreenshotRequest_ScreenshotRequest_languageable
+	// Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+	max_credits ScreenshotRequest_ScreenshotRequest_max_creditsable
+	// Named persistent profile.
+	profile ScreenshotRequest_ScreenshotRequest_profileable
+	// Override proxy URL for this request.
+	proxy ScreenshotRequest_ScreenshotRequest_proxyable
+	// Clip to the first DOM element matching this CSS selector (element screenshot).
+	screenshot_selector ScreenshotRequest_ScreenshotRequest_screenshot_selectorable
+	// URL to capture.
+	url *string
 }
+
 // ScreenshotRequest_ScreenshotRequest_identity composed type wrapper for classes ScreenshotRequest_identityMember1able, string
 type ScreenshotRequest_ScreenshotRequest_identity struct {
-    // Composed type representation for type ScreenshotRequest_identityMember1able
-    screenshotRequest_identityMember1 ScreenshotRequest_identityMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ScreenshotRequest_identityMember1able
+	screenshotRequest_identityMember1 ScreenshotRequest_identityMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewScreenshotRequest_ScreenshotRequest_identity instantiates a new ScreenshotRequest_ScreenshotRequest_identity and sets the default values.
-func NewScreenshotRequest_ScreenshotRequest_identity()(*ScreenshotRequest_ScreenshotRequest_identity) {
-    m := &ScreenshotRequest_ScreenshotRequest_identity{
-    }
-    return m
+func NewScreenshotRequest_ScreenshotRequest_identity() *ScreenshotRequest_ScreenshotRequest_identity {
+	m := &ScreenshotRequest_ScreenshotRequest_identity{}
+	return m
 }
+
 // CreateScreenshotRequest_ScreenshotRequest_identityFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateScreenshotRequest_ScreenshotRequest_identityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewScreenshotRequest_ScreenshotRequest_identity()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_identityMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ScreenshotRequest_identityMember1able); ok {
-                result.SetScreenshotRequestIdentityMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateScreenshotRequest_ScreenshotRequest_identityFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewScreenshotRequest_ScreenshotRequest_identity()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_identityMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ScreenshotRequest_identityMember1able); ok {
+				result.SetScreenshotRequestIdentityMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest_ScreenshotRequest_identity) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity) GetIsComposedType()(bool) {
-    return true
+func (m *ScreenshotRequest_ScreenshotRequest_identity) GetIsComposedType() bool {
+	return true
 }
+
 // GetScreenshotRequestIdentityMember1 gets the ScreenshotRequest_identityMember1 property value. Composed type representation for type ScreenshotRequest_identityMember1able
 // returns a ScreenshotRequest_identityMember1able when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity) GetScreenshotRequestIdentityMember1()(ScreenshotRequest_identityMember1able) {
-    return m.screenshotRequest_identityMember1
+func (m *ScreenshotRequest_ScreenshotRequest_identity) GetScreenshotRequestIdentityMember1() ScreenshotRequest_identityMember1able {
+	return m.screenshotRequest_identityMember1
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity) GetString()(*string) {
-    return m.string
+func (m *ScreenshotRequest_ScreenshotRequest_identity) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ScreenshotRequest_ScreenshotRequest_identity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetScreenshotRequestIdentityMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetScreenshotRequestIdentityMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ScreenshotRequest_ScreenshotRequest_identity) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetScreenshotRequestIdentityMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetScreenshotRequestIdentityMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetScreenshotRequestIdentityMember1 sets the ScreenshotRequest_identityMember1 property value. Composed type representation for type ScreenshotRequest_identityMember1able
-func (m *ScreenshotRequest_ScreenshotRequest_identity) SetScreenshotRequestIdentityMember1(value ScreenshotRequest_identityMember1able)() {
-    m.screenshotRequest_identityMember1 = value
+func (m *ScreenshotRequest_ScreenshotRequest_identity) SetScreenshotRequestIdentityMember1(value ScreenshotRequest_identityMember1able) {
+	m.screenshotRequest_identityMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ScreenshotRequest_ScreenshotRequest_identity) SetString(value *string)() {
-    m.string = value
+func (m *ScreenshotRequest_ScreenshotRequest_identity) SetString(value *string) {
+	m.string = value
 }
+
 // ScreenshotRequest_ScreenshotRequest_identity_country composed type wrapper for classes ScreenshotRequest_identity_countryMember1able, string
 type ScreenshotRequest_ScreenshotRequest_identity_country struct {
-    // Composed type representation for type ScreenshotRequest_identity_countryMember1able
-    screenshotRequest_identity_countryMember1 ScreenshotRequest_identity_countryMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ScreenshotRequest_identity_countryMember1able
+	screenshotRequest_identity_countryMember1 ScreenshotRequest_identity_countryMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewScreenshotRequest_ScreenshotRequest_identity_country instantiates a new ScreenshotRequest_ScreenshotRequest_identity_country and sets the default values.
-func NewScreenshotRequest_ScreenshotRequest_identity_country()(*ScreenshotRequest_ScreenshotRequest_identity_country) {
-    m := &ScreenshotRequest_ScreenshotRequest_identity_country{
-    }
-    return m
+func NewScreenshotRequest_ScreenshotRequest_identity_country() *ScreenshotRequest_ScreenshotRequest_identity_country {
+	m := &ScreenshotRequest_ScreenshotRequest_identity_country{}
+	return m
 }
+
 // CreateScreenshotRequest_ScreenshotRequest_identity_countryFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateScreenshotRequest_ScreenshotRequest_identity_countryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewScreenshotRequest_ScreenshotRequest_identity_country()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_identity_countryMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ScreenshotRequest_identity_countryMember1able); ok {
-                result.SetScreenshotRequestIdentityCountryMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateScreenshotRequest_ScreenshotRequest_identity_countryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewScreenshotRequest_ScreenshotRequest_identity_country()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_identity_countryMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ScreenshotRequest_identity_countryMember1able); ok {
+				result.SetScreenshotRequestIdentityCountryMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetIsComposedType()(bool) {
-    return true
+func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetIsComposedType() bool {
+	return true
 }
+
 // GetScreenshotRequestIdentityCountryMember1 gets the ScreenshotRequest_identity_countryMember1 property value. Composed type representation for type ScreenshotRequest_identity_countryMember1able
 // returns a ScreenshotRequest_identity_countryMember1able when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetScreenshotRequestIdentityCountryMember1()(ScreenshotRequest_identity_countryMember1able) {
-    return m.screenshotRequest_identity_countryMember1
+func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetScreenshotRequestIdentityCountryMember1() ScreenshotRequest_identity_countryMember1able {
+	return m.screenshotRequest_identity_countryMember1
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetString()(*string) {
-    return m.string
+func (m *ScreenshotRequest_ScreenshotRequest_identity_country) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ScreenshotRequest_ScreenshotRequest_identity_country) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetScreenshotRequestIdentityCountryMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetScreenshotRequestIdentityCountryMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ScreenshotRequest_ScreenshotRequest_identity_country) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetScreenshotRequestIdentityCountryMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetScreenshotRequestIdentityCountryMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetScreenshotRequestIdentityCountryMember1 sets the ScreenshotRequest_identity_countryMember1 property value. Composed type representation for type ScreenshotRequest_identity_countryMember1able
-func (m *ScreenshotRequest_ScreenshotRequest_identity_country) SetScreenshotRequestIdentityCountryMember1(value ScreenshotRequest_identity_countryMember1able)() {
-    m.screenshotRequest_identity_countryMember1 = value
+func (m *ScreenshotRequest_ScreenshotRequest_identity_country) SetScreenshotRequestIdentityCountryMember1(value ScreenshotRequest_identity_countryMember1able) {
+	m.screenshotRequest_identity_countryMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ScreenshotRequest_ScreenshotRequest_identity_country) SetString(value *string)() {
-    m.string = value
+func (m *ScreenshotRequest_ScreenshotRequest_identity_country) SetString(value *string) {
+	m.string = value
 }
+
 // ScreenshotRequest_ScreenshotRequest_language composed type wrapper for classes ScreenshotRequest_languageMember1able, string
 type ScreenshotRequest_ScreenshotRequest_language struct {
-    // Composed type representation for type ScreenshotRequest_languageMember1able
-    screenshotRequest_languageMember1 ScreenshotRequest_languageMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ScreenshotRequest_languageMember1able
+	screenshotRequest_languageMember1 ScreenshotRequest_languageMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewScreenshotRequest_ScreenshotRequest_language instantiates a new ScreenshotRequest_ScreenshotRequest_language and sets the default values.
-func NewScreenshotRequest_ScreenshotRequest_language()(*ScreenshotRequest_ScreenshotRequest_language) {
-    m := &ScreenshotRequest_ScreenshotRequest_language{
-    }
-    return m
+func NewScreenshotRequest_ScreenshotRequest_language() *ScreenshotRequest_ScreenshotRequest_language {
+	m := &ScreenshotRequest_ScreenshotRequest_language{}
+	return m
 }
+
 // CreateScreenshotRequest_ScreenshotRequest_languageFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateScreenshotRequest_ScreenshotRequest_languageFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewScreenshotRequest_ScreenshotRequest_language()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_languageMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ScreenshotRequest_languageMember1able); ok {
-                result.SetScreenshotRequestLanguageMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateScreenshotRequest_ScreenshotRequest_languageFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewScreenshotRequest_ScreenshotRequest_language()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_languageMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ScreenshotRequest_languageMember1able); ok {
+				result.SetScreenshotRequestLanguageMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ScreenshotRequest_ScreenshotRequest_language) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest_ScreenshotRequest_language) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ScreenshotRequest_ScreenshotRequest_language) GetIsComposedType()(bool) {
-    return true
+func (m *ScreenshotRequest_ScreenshotRequest_language) GetIsComposedType() bool {
+	return true
 }
+
 // GetScreenshotRequestLanguageMember1 gets the ScreenshotRequest_languageMember1 property value. Composed type representation for type ScreenshotRequest_languageMember1able
 // returns a ScreenshotRequest_languageMember1able when successful
-func (m *ScreenshotRequest_ScreenshotRequest_language) GetScreenshotRequestLanguageMember1()(ScreenshotRequest_languageMember1able) {
-    return m.screenshotRequest_languageMember1
+func (m *ScreenshotRequest_ScreenshotRequest_language) GetScreenshotRequestLanguageMember1() ScreenshotRequest_languageMember1able {
+	return m.screenshotRequest_languageMember1
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ScreenshotRequest_ScreenshotRequest_language) GetString()(*string) {
-    return m.string
+func (m *ScreenshotRequest_ScreenshotRequest_language) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ScreenshotRequest_ScreenshotRequest_language) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetScreenshotRequestLanguageMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetScreenshotRequestLanguageMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ScreenshotRequest_ScreenshotRequest_language) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetScreenshotRequestLanguageMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetScreenshotRequestLanguageMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetScreenshotRequestLanguageMember1 sets the ScreenshotRequest_languageMember1 property value. Composed type representation for type ScreenshotRequest_languageMember1able
-func (m *ScreenshotRequest_ScreenshotRequest_language) SetScreenshotRequestLanguageMember1(value ScreenshotRequest_languageMember1able)() {
-    m.screenshotRequest_languageMember1 = value
+func (m *ScreenshotRequest_ScreenshotRequest_language) SetScreenshotRequestLanguageMember1(value ScreenshotRequest_languageMember1able) {
+	m.screenshotRequest_languageMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ScreenshotRequest_ScreenshotRequest_language) SetString(value *string)() {
-    m.string = value
+func (m *ScreenshotRequest_ScreenshotRequest_language) SetString(value *string) {
+	m.string = value
 }
+
+// ScreenshotRequest_ScreenshotRequest_max_credits composed type wrapper for classes float64, ScreenshotRequest_max_creditsMember1able
+type ScreenshotRequest_ScreenshotRequest_max_credits struct {
+	// Composed type representation for type float64
+	double *float64
+	// Composed type representation for type ScreenshotRequest_max_creditsMember1able
+	screenshotRequest_max_creditsMember1 ScreenshotRequest_max_creditsMember1able
+}
+
+// NewScreenshotRequest_ScreenshotRequest_max_credits instantiates a new ScreenshotRequest_ScreenshotRequest_max_credits and sets the default values.
+func NewScreenshotRequest_ScreenshotRequest_max_credits() *ScreenshotRequest_ScreenshotRequest_max_credits {
+	m := &ScreenshotRequest_ScreenshotRequest_max_credits{}
+	return m
+}
+
+// CreateScreenshotRequest_ScreenshotRequest_max_creditsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateScreenshotRequest_ScreenshotRequest_max_creditsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewScreenshotRequest_ScreenshotRequest_max_credits()
+	if parseNode != nil {
+		if val, err := parseNode.GetFloat64Value(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetDouble(val)
+		} else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_max_creditsMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ScreenshotRequest_max_creditsMember1able); ok {
+				result.SetScreenshotRequestMaxCreditsMember1(cast)
+			}
+		}
+	}
+	return result, nil
+}
+
+// GetDouble gets the double property value. Composed type representation for type float64
+// returns a *float64 when successful
+func (m *ScreenshotRequest_ScreenshotRequest_max_credits) GetDouble() *float64 {
+	return m.double
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest_ScreenshotRequest_max_credits) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *ScreenshotRequest_ScreenshotRequest_max_credits) GetIsComposedType() bool {
+	return true
+}
+
+// GetScreenshotRequestMaxCreditsMember1 gets the ScreenshotRequest_max_creditsMember1 property value. Composed type representation for type ScreenshotRequest_max_creditsMember1able
+// returns a ScreenshotRequest_max_creditsMember1able when successful
+func (m *ScreenshotRequest_ScreenshotRequest_max_credits) GetScreenshotRequestMaxCreditsMember1() ScreenshotRequest_max_creditsMember1able {
+	return m.screenshotRequest_max_creditsMember1
+}
+
+// Serialize serializes information the current object
+func (m *ScreenshotRequest_ScreenshotRequest_max_credits) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetDouble() != nil {
+		err := writer.WriteFloat64Value("", m.GetDouble())
+		if err != nil {
+			return err
+		}
+	} else if m.GetScreenshotRequestMaxCreditsMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetScreenshotRequestMaxCreditsMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetDouble sets the double property value. Composed type representation for type float64
+func (m *ScreenshotRequest_ScreenshotRequest_max_credits) SetDouble(value *float64) {
+	m.double = value
+}
+
+// SetScreenshotRequestMaxCreditsMember1 sets the ScreenshotRequest_max_creditsMember1 property value. Composed type representation for type ScreenshotRequest_max_creditsMember1able
+func (m *ScreenshotRequest_ScreenshotRequest_max_credits) SetScreenshotRequestMaxCreditsMember1(value ScreenshotRequest_max_creditsMember1able) {
+	m.screenshotRequest_max_creditsMember1 = value
+}
+
 // ScreenshotRequest_ScreenshotRequest_profile composed type wrapper for classes ScreenshotRequest_profileMember1able, string
 type ScreenshotRequest_ScreenshotRequest_profile struct {
-    // Composed type representation for type ScreenshotRequest_profileMember1able
-    screenshotRequest_profileMember1 ScreenshotRequest_profileMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ScreenshotRequest_profileMember1able
+	screenshotRequest_profileMember1 ScreenshotRequest_profileMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewScreenshotRequest_ScreenshotRequest_profile instantiates a new ScreenshotRequest_ScreenshotRequest_profile and sets the default values.
-func NewScreenshotRequest_ScreenshotRequest_profile()(*ScreenshotRequest_ScreenshotRequest_profile) {
-    m := &ScreenshotRequest_ScreenshotRequest_profile{
-    }
-    return m
+func NewScreenshotRequest_ScreenshotRequest_profile() *ScreenshotRequest_ScreenshotRequest_profile {
+	m := &ScreenshotRequest_ScreenshotRequest_profile{}
+	return m
 }
+
 // CreateScreenshotRequest_ScreenshotRequest_profileFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateScreenshotRequest_ScreenshotRequest_profileFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewScreenshotRequest_ScreenshotRequest_profile()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_profileMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ScreenshotRequest_profileMember1able); ok {
-                result.SetScreenshotRequestProfileMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateScreenshotRequest_ScreenshotRequest_profileFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewScreenshotRequest_ScreenshotRequest_profile()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_profileMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ScreenshotRequest_profileMember1able); ok {
+				result.SetScreenshotRequestProfileMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ScreenshotRequest_ScreenshotRequest_profile) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest_ScreenshotRequest_profile) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ScreenshotRequest_ScreenshotRequest_profile) GetIsComposedType()(bool) {
-    return true
+func (m *ScreenshotRequest_ScreenshotRequest_profile) GetIsComposedType() bool {
+	return true
 }
+
 // GetScreenshotRequestProfileMember1 gets the ScreenshotRequest_profileMember1 property value. Composed type representation for type ScreenshotRequest_profileMember1able
 // returns a ScreenshotRequest_profileMember1able when successful
-func (m *ScreenshotRequest_ScreenshotRequest_profile) GetScreenshotRequestProfileMember1()(ScreenshotRequest_profileMember1able) {
-    return m.screenshotRequest_profileMember1
+func (m *ScreenshotRequest_ScreenshotRequest_profile) GetScreenshotRequestProfileMember1() ScreenshotRequest_profileMember1able {
+	return m.screenshotRequest_profileMember1
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ScreenshotRequest_ScreenshotRequest_profile) GetString()(*string) {
-    return m.string
+func (m *ScreenshotRequest_ScreenshotRequest_profile) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ScreenshotRequest_ScreenshotRequest_profile) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetScreenshotRequestProfileMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetScreenshotRequestProfileMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ScreenshotRequest_ScreenshotRequest_profile) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetScreenshotRequestProfileMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetScreenshotRequestProfileMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetScreenshotRequestProfileMember1 sets the ScreenshotRequest_profileMember1 property value. Composed type representation for type ScreenshotRequest_profileMember1able
-func (m *ScreenshotRequest_ScreenshotRequest_profile) SetScreenshotRequestProfileMember1(value ScreenshotRequest_profileMember1able)() {
-    m.screenshotRequest_profileMember1 = value
+func (m *ScreenshotRequest_ScreenshotRequest_profile) SetScreenshotRequestProfileMember1(value ScreenshotRequest_profileMember1able) {
+	m.screenshotRequest_profileMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ScreenshotRequest_ScreenshotRequest_profile) SetString(value *string)() {
-    m.string = value
+func (m *ScreenshotRequest_ScreenshotRequest_profile) SetString(value *string) {
+	m.string = value
 }
+
 // ScreenshotRequest_ScreenshotRequest_proxy composed type wrapper for classes ScreenshotRequest_proxyMember1able, string
 type ScreenshotRequest_ScreenshotRequest_proxy struct {
-    // Composed type representation for type ScreenshotRequest_proxyMember1able
-    screenshotRequest_proxyMember1 ScreenshotRequest_proxyMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ScreenshotRequest_proxyMember1able
+	screenshotRequest_proxyMember1 ScreenshotRequest_proxyMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewScreenshotRequest_ScreenshotRequest_proxy instantiates a new ScreenshotRequest_ScreenshotRequest_proxy and sets the default values.
-func NewScreenshotRequest_ScreenshotRequest_proxy()(*ScreenshotRequest_ScreenshotRequest_proxy) {
-    m := &ScreenshotRequest_ScreenshotRequest_proxy{
-    }
-    return m
+func NewScreenshotRequest_ScreenshotRequest_proxy() *ScreenshotRequest_ScreenshotRequest_proxy {
+	m := &ScreenshotRequest_ScreenshotRequest_proxy{}
+	return m
 }
+
 // CreateScreenshotRequest_ScreenshotRequest_proxyFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateScreenshotRequest_ScreenshotRequest_proxyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewScreenshotRequest_ScreenshotRequest_proxy()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_proxyMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ScreenshotRequest_proxyMember1able); ok {
-                result.SetScreenshotRequestProxyMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateScreenshotRequest_ScreenshotRequest_proxyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewScreenshotRequest_ScreenshotRequest_proxy()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_proxyMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ScreenshotRequest_proxyMember1able); ok {
+				result.SetScreenshotRequestProxyMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetIsComposedType()(bool) {
-    return true
+func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetIsComposedType() bool {
+	return true
 }
+
 // GetScreenshotRequestProxyMember1 gets the ScreenshotRequest_proxyMember1 property value. Composed type representation for type ScreenshotRequest_proxyMember1able
 // returns a ScreenshotRequest_proxyMember1able when successful
-func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetScreenshotRequestProxyMember1()(ScreenshotRequest_proxyMember1able) {
-    return m.screenshotRequest_proxyMember1
+func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetScreenshotRequestProxyMember1() ScreenshotRequest_proxyMember1able {
+	return m.screenshotRequest_proxyMember1
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetString()(*string) {
-    return m.string
+func (m *ScreenshotRequest_ScreenshotRequest_proxy) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ScreenshotRequest_ScreenshotRequest_proxy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetScreenshotRequestProxyMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetScreenshotRequestProxyMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ScreenshotRequest_ScreenshotRequest_proxy) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetScreenshotRequestProxyMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetScreenshotRequestProxyMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetScreenshotRequestProxyMember1 sets the ScreenshotRequest_proxyMember1 property value. Composed type representation for type ScreenshotRequest_proxyMember1able
-func (m *ScreenshotRequest_ScreenshotRequest_proxy) SetScreenshotRequestProxyMember1(value ScreenshotRequest_proxyMember1able)() {
-    m.screenshotRequest_proxyMember1 = value
+func (m *ScreenshotRequest_ScreenshotRequest_proxy) SetScreenshotRequestProxyMember1(value ScreenshotRequest_proxyMember1able) {
+	m.screenshotRequest_proxyMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ScreenshotRequest_ScreenshotRequest_proxy) SetString(value *string)() {
-    m.string = value
+func (m *ScreenshotRequest_ScreenshotRequest_proxy) SetString(value *string) {
+	m.string = value
 }
+
 // ScreenshotRequest_ScreenshotRequest_screenshot_selector composed type wrapper for classes ScreenshotRequest_screenshot_selectorMember1able, string
 type ScreenshotRequest_ScreenshotRequest_screenshot_selector struct {
-    // Composed type representation for type ScreenshotRequest_screenshot_selectorMember1able
-    screenshotRequest_screenshot_selectorMember1 ScreenshotRequest_screenshot_selectorMember1able
-    // Composed type representation for type string
-    string *string
+	// Composed type representation for type ScreenshotRequest_screenshot_selectorMember1able
+	screenshotRequest_screenshot_selectorMember1 ScreenshotRequest_screenshot_selectorMember1able
+	// Composed type representation for type string
+	string *string
 }
+
 // NewScreenshotRequest_ScreenshotRequest_screenshot_selector instantiates a new ScreenshotRequest_ScreenshotRequest_screenshot_selector and sets the default values.
-func NewScreenshotRequest_ScreenshotRequest_screenshot_selector()(*ScreenshotRequest_ScreenshotRequest_screenshot_selector) {
-    m := &ScreenshotRequest_ScreenshotRequest_screenshot_selector{
-    }
-    return m
+func NewScreenshotRequest_ScreenshotRequest_screenshot_selector() *ScreenshotRequest_ScreenshotRequest_screenshot_selector {
+	m := &ScreenshotRequest_ScreenshotRequest_screenshot_selector{}
+	return m
 }
+
 // CreateScreenshotRequest_ScreenshotRequest_screenshot_selectorFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateScreenshotRequest_ScreenshotRequest_screenshot_selectorFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    result := NewScreenshotRequest_ScreenshotRequest_screenshot_selector()
-    if parseNode != nil {
-        if val, err := parseNode.GetStringValue(); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            result.SetString(val)
-        } else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_screenshot_selectorMember1FromDiscriminatorValue); val != nil {
-            if err != nil {
-                return nil, err
-            }
-            if cast, ok := val.(ScreenshotRequest_screenshot_selectorMember1able); ok {
-                result.SetScreenshotRequestScreenshotSelectorMember1(cast)
-            }
-        }
-    }
-    return result, nil
+func CreateScreenshotRequest_ScreenshotRequest_screenshot_selectorFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewScreenshotRequest_ScreenshotRequest_screenshot_selector()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateScreenshotRequest_screenshot_selectorMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(ScreenshotRequest_screenshot_selectorMember1able); ok {
+				result.SetScreenshotRequestScreenshotSelectorMember1(cast)
+			}
+		}
+	}
+	return result, nil
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
 }
+
 // GetIsComposedType determines if the current object is a wrapper around a composed type
 // returns a bool when successful
-func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetIsComposedType()(bool) {
-    return true
+func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetIsComposedType() bool {
+	return true
 }
+
 // GetScreenshotRequestScreenshotSelectorMember1 gets the ScreenshotRequest_screenshot_selectorMember1 property value. Composed type representation for type ScreenshotRequest_screenshot_selectorMember1able
 // returns a ScreenshotRequest_screenshot_selectorMember1able when successful
-func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetScreenshotRequestScreenshotSelectorMember1()(ScreenshotRequest_screenshot_selectorMember1able) {
-    return m.screenshotRequest_screenshot_selectorMember1
+func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetScreenshotRequestScreenshotSelectorMember1() ScreenshotRequest_screenshot_selectorMember1able {
+	return m.screenshotRequest_screenshot_selectorMember1
 }
+
 // GetString gets the string property value. Composed type representation for type string
 // returns a *string when successful
-func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetString()(*string) {
-    return m.string
+func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) GetString() *string {
+	return m.string
 }
+
 // Serialize serializes information the current object
-func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetString() != nil {
-        err := writer.WriteStringValue("", m.GetString())
-        if err != nil {
-            return err
-        }
-    } else if m.GetScreenshotRequestScreenshotSelectorMember1() != nil {
-        err := writer.WriteObjectValue("", m.GetScreenshotRequestScreenshotSelectorMember1())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetScreenshotRequestScreenshotSelectorMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetScreenshotRequestScreenshotSelectorMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetScreenshotRequestScreenshotSelectorMember1 sets the ScreenshotRequest_screenshot_selectorMember1 property value. Composed type representation for type ScreenshotRequest_screenshot_selectorMember1able
-func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) SetScreenshotRequestScreenshotSelectorMember1(value ScreenshotRequest_screenshot_selectorMember1able)() {
-    m.screenshotRequest_screenshot_selectorMember1 = value
+func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) SetScreenshotRequestScreenshotSelectorMember1(value ScreenshotRequest_screenshot_selectorMember1able) {
+	m.screenshotRequest_screenshot_selectorMember1 = value
 }
+
 // SetString sets the string property value. Composed type representation for type string
-func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) SetString(value *string)() {
-    m.string = value
+func (m *ScreenshotRequest_ScreenshotRequest_screenshot_selector) SetString(value *string) {
+	m.string = value
 }
+
 type ScreenshotRequest_ScreenshotRequest_identity_countryable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetScreenshotRequestIdentityCountryMember1()(ScreenshotRequest_identity_countryMember1able)
-    GetString()(*string)
-    SetScreenshotRequestIdentityCountryMember1(value ScreenshotRequest_identity_countryMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetScreenshotRequestIdentityCountryMember1() ScreenshotRequest_identity_countryMember1able
+	GetString() *string
+	SetScreenshotRequestIdentityCountryMember1(value ScreenshotRequest_identity_countryMember1able)
+	SetString(value *string)
 }
 type ScreenshotRequest_ScreenshotRequest_identityable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetScreenshotRequestIdentityMember1()(ScreenshotRequest_identityMember1able)
-    GetString()(*string)
-    SetScreenshotRequestIdentityMember1(value ScreenshotRequest_identityMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetScreenshotRequestIdentityMember1() ScreenshotRequest_identityMember1able
+	GetString() *string
+	SetScreenshotRequestIdentityMember1(value ScreenshotRequest_identityMember1able)
+	SetString(value *string)
 }
 type ScreenshotRequest_ScreenshotRequest_languageable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetScreenshotRequestLanguageMember1()(ScreenshotRequest_languageMember1able)
-    GetString()(*string)
-    SetScreenshotRequestLanguageMember1(value ScreenshotRequest_languageMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetScreenshotRequestLanguageMember1() ScreenshotRequest_languageMember1able
+	GetString() *string
+	SetScreenshotRequestLanguageMember1(value ScreenshotRequest_languageMember1able)
+	SetString(value *string)
+}
+type ScreenshotRequest_ScreenshotRequest_max_creditsable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetDouble() *float64
+	GetScreenshotRequestMaxCreditsMember1() ScreenshotRequest_max_creditsMember1able
+	SetDouble(value *float64)
+	SetScreenshotRequestMaxCreditsMember1(value ScreenshotRequest_max_creditsMember1able)
 }
 type ScreenshotRequest_ScreenshotRequest_profileable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetScreenshotRequestProfileMember1()(ScreenshotRequest_profileMember1able)
-    GetString()(*string)
-    SetScreenshotRequestProfileMember1(value ScreenshotRequest_profileMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetScreenshotRequestProfileMember1() ScreenshotRequest_profileMember1able
+	GetString() *string
+	SetScreenshotRequestProfileMember1(value ScreenshotRequest_profileMember1able)
+	SetString(value *string)
 }
 type ScreenshotRequest_ScreenshotRequest_proxyable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetScreenshotRequestProxyMember1()(ScreenshotRequest_proxyMember1able)
-    GetString()(*string)
-    SetScreenshotRequestProxyMember1(value ScreenshotRequest_proxyMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetScreenshotRequestProxyMember1() ScreenshotRequest_proxyMember1able
+	GetString() *string
+	SetScreenshotRequestProxyMember1(value ScreenshotRequest_proxyMember1able)
+	SetString(value *string)
 }
 type ScreenshotRequest_ScreenshotRequest_screenshot_selectorable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetScreenshotRequestScreenshotSelectorMember1()(ScreenshotRequest_screenshot_selectorMember1able)
-    GetString()(*string)
-    SetScreenshotRequestScreenshotSelectorMember1(value ScreenshotRequest_screenshot_selectorMember1able)()
-    SetString(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetScreenshotRequestScreenshotSelectorMember1() ScreenshotRequest_screenshot_selectorMember1able
+	GetString() *string
+	SetScreenshotRequestScreenshotSelectorMember1(value ScreenshotRequest_screenshot_selectorMember1able)
+	SetString(value *string)
 }
+
 // NewScreenshotRequest instantiates a new ScreenshotRequest and sets the default values.
-func NewScreenshotRequest()(*ScreenshotRequest) {
-    m := &ScreenshotRequest{
-    }
-    m.SetAdditionalData(make(map[string]any))
-    engineValue := AUTO_SCREENSHOTREQUEST_ENGINE
-    m.SetEngine(&engineValue)
-    full_pageValue := false
-    m.SetFullPage(&full_pageValue)
-    return m
+func NewScreenshotRequest() *ScreenshotRequest {
+	m := &ScreenshotRequest{}
+	m.SetAdditionalData(make(map[string]any))
+	engineValue := AUTO_SCREENSHOTREQUEST_ENGINE
+	m.SetEngine(&engineValue)
+	full_pageValue := false
+	m.SetFullPage(&full_pageValue)
+	geo_forceValue := false
+	m.SetGeoForce(&geo_forceValue)
+	return m
 }
+
 // CreateScreenshotRequestFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateScreenshotRequestFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewScreenshotRequest(), nil
+func CreateScreenshotRequestFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewScreenshotRequest(), nil
 }
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *ScreenshotRequest) GetAdditionalData()(map[string]any) {
-    return m.additionalData
+func (m *ScreenshotRequest) GetAdditionalData() map[string]any {
+	return m.additionalData
 }
+
 // GetEngine gets the engine property value. Engine override (screenshot works on every engine).
 // returns a *ScreenshotRequest_engine when successful
-func (m *ScreenshotRequest) GetEngine()(*ScreenshotRequest_engine) {
-    return m.engine
+func (m *ScreenshotRequest) GetEngine() *ScreenshotRequest_engine {
+	return m.engine
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ScreenshotRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["engine"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetEnumValue(ParseScreenshotRequest_engine)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetEngine(val.(*ScreenshotRequest_engine))
-        }
-        return nil
-    }
-    res["full_page"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetBoolValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetFullPage(val)
-        }
-        return nil
-    }
-    res["identity"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_identityFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetIdentity(val.(ScreenshotRequest_ScreenshotRequest_identityable))
-        }
-        return nil
-    }
-    res["identity_country"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_identity_countryFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetIdentityCountry(val.(ScreenshotRequest_ScreenshotRequest_identity_countryable))
-        }
-        return nil
-    }
-    res["identity_spec"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetIdentitySpec(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
-        }
-        return nil
-    }
-    res["language"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_languageFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetLanguage(val.(ScreenshotRequest_ScreenshotRequest_languageable))
-        }
-        return nil
-    }
-    res["profile"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_profileFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetProfile(val.(ScreenshotRequest_ScreenshotRequest_profileable))
-        }
-        return nil
-    }
-    res["proxy"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_proxyFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetProxy(val.(ScreenshotRequest_ScreenshotRequest_proxyable))
-        }
-        return nil
-    }
-    res["screenshot_selector"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_screenshot_selectorFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetScreenshotSelector(val.(ScreenshotRequest_ScreenshotRequest_screenshot_selectorable))
-        }
-        return nil
-    }
-    res["url"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetUrl(val)
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScreenshotRequest) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["engine"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseScreenshotRequest_engine)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEngine(val.(*ScreenshotRequest_engine))
+		}
+		return nil
+	}
+	res["full_page"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFullPage(val)
+		}
+		return nil
+	}
+	res["geo_force"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetGeoForce(val)
+		}
+		return nil
+	}
+	res["identity"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_identityFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentity(val.(ScreenshotRequest_ScreenshotRequest_identityable))
+		}
+		return nil
+	}
+	res["identity_country"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_identity_countryFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentityCountry(val.(ScreenshotRequest_ScreenshotRequest_identity_countryable))
+		}
+		return nil
+	}
+	res["identity_spec"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetIdentitySpec(val.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable))
+		}
+		return nil
+	}
+	res["language"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_languageFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLanguage(val.(ScreenshotRequest_ScreenshotRequest_languageable))
+		}
+		return nil
+	}
+	res["max_credits"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_max_creditsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMaxCredits(val.(ScreenshotRequest_ScreenshotRequest_max_creditsable))
+		}
+		return nil
+	}
+	res["profile"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_profileFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetProfile(val.(ScreenshotRequest_ScreenshotRequest_profileable))
+		}
+		return nil
+	}
+	res["proxy"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_proxyFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetProxy(val.(ScreenshotRequest_ScreenshotRequest_proxyable))
+		}
+		return nil
+	}
+	res["screenshot_selector"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateScreenshotRequest_ScreenshotRequest_screenshot_selectorFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetScreenshotSelector(val.(ScreenshotRequest_ScreenshotRequest_screenshot_selectorable))
+		}
+		return nil
+	}
+	res["url"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUrl(val)
+		}
+		return nil
+	}
+	return res
 }
+
 // GetFullPage gets the full_page property value. Capture the FULL document height instead of just the viewport.
 // returns a *bool when successful
-func (m *ScreenshotRequest) GetFullPage()(*bool) {
-    return m.full_page
+func (m *ScreenshotRequest) GetFullPage() *bool {
+	return m.full_page
 }
+
+// GetGeoForce gets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
+// returns a *bool when successful
+func (m *ScreenshotRequest) GetGeoForce() *bool {
+	return m.geo_force
+}
+
 // GetIdentity gets the identity property value. Re-use a persisted identity.
 // returns a ScreenshotRequest_ScreenshotRequest_identityable when successful
-func (m *ScreenshotRequest) GetIdentity()(ScreenshotRequest_ScreenshotRequest_identityable) {
-    return m.identity
+func (m *ScreenshotRequest) GetIdentity() ScreenshotRequest_ScreenshotRequest_identityable {
+	return m.identity
 }
+
 // GetIdentityCountry gets the identity_country property value. Two-letter country code to pin the exit country.
 // returns a ScreenshotRequest_ScreenshotRequest_identity_countryable when successful
-func (m *ScreenshotRequest) GetIdentityCountry()(ScreenshotRequest_ScreenshotRequest_identity_countryable) {
-    return m.identity_country
+func (m *ScreenshotRequest) GetIdentityCountry() ScreenshotRequest_ScreenshotRequest_identity_countryable {
+	return m.identity_country
 }
+
 // GetIdentitySpec gets the identity_spec property value. Inline identity specification.
 // returns a UntypedNodeable when successful
-func (m *ScreenshotRequest) GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
-    return m.identity_spec
+func (m *ScreenshotRequest) GetIdentitySpec() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable {
+	return m.identity_spec
 }
+
 // GetLanguage gets the language property value. Browser language tag override (e.g. 'en-US').
 // returns a ScreenshotRequest_ScreenshotRequest_languageable when successful
-func (m *ScreenshotRequest) GetLanguage()(ScreenshotRequest_ScreenshotRequest_languageable) {
-    return m.language
+func (m *ScreenshotRequest) GetLanguage() ScreenshotRequest_ScreenshotRequest_languageable {
+	return m.language
 }
+
+// GetMaxCredits gets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+// returns a ScreenshotRequest_ScreenshotRequest_max_creditsable when successful
+func (m *ScreenshotRequest) GetMaxCredits() ScreenshotRequest_ScreenshotRequest_max_creditsable {
+	return m.max_credits
+}
+
 // GetProfile gets the profile property value. Named persistent profile.
 // returns a ScreenshotRequest_ScreenshotRequest_profileable when successful
-func (m *ScreenshotRequest) GetProfile()(ScreenshotRequest_ScreenshotRequest_profileable) {
-    return m.profile
+func (m *ScreenshotRequest) GetProfile() ScreenshotRequest_ScreenshotRequest_profileable {
+	return m.profile
 }
+
 // GetProxy gets the proxy property value. Override proxy URL for this request.
 // returns a ScreenshotRequest_ScreenshotRequest_proxyable when successful
-func (m *ScreenshotRequest) GetProxy()(ScreenshotRequest_ScreenshotRequest_proxyable) {
-    return m.proxy
+func (m *ScreenshotRequest) GetProxy() ScreenshotRequest_ScreenshotRequest_proxyable {
+	return m.proxy
 }
+
 // GetScreenshotSelector gets the screenshot_selector property value. Clip to the first DOM element matching this CSS selector (element screenshot).
 // returns a ScreenshotRequest_ScreenshotRequest_screenshot_selectorable when successful
-func (m *ScreenshotRequest) GetScreenshotSelector()(ScreenshotRequest_ScreenshotRequest_screenshot_selectorable) {
-    return m.screenshot_selector
+func (m *ScreenshotRequest) GetScreenshotSelector() ScreenshotRequest_ScreenshotRequest_screenshot_selectorable {
+	return m.screenshot_selector
 }
+
 // GetUrl gets the url property value. URL to capture.
 // returns a *string when successful
-func (m *ScreenshotRequest) GetUrl()(*string) {
-    return m.url
+func (m *ScreenshotRequest) GetUrl() *string {
+	return m.url
 }
+
 // Serialize serializes information the current object
-func (m *ScreenshotRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    if m.GetEngine() != nil {
-        cast := (*m.GetEngine()).String()
-        err := writer.WriteStringValue("engine", &cast)
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteBoolValue("full_page", m.GetFullPage())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("identity", m.GetIdentity())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("identity_country", m.GetIdentityCountry())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("identity_spec", m.GetIdentitySpec())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("language", m.GetLanguage())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("profile", m.GetProfile())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("proxy", m.GetProxy())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteObjectValue("screenshot_selector", m.GetScreenshotSelector())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("url", m.GetUrl())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteAdditionalData(m.GetAdditionalData())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ScreenshotRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetEngine() != nil {
+		cast := (*m.GetEngine()).String()
+		err := writer.WriteStringValue("engine", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("full_page", m.GetFullPage())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteBoolValue("geo_force", m.GetGeoForce())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("identity", m.GetIdentity())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("identity_country", m.GetIdentityCountry())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("identity_spec", m.GetIdentitySpec())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("language", m.GetLanguage())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("max_credits", m.GetMaxCredits())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("profile", m.GetProfile())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("proxy", m.GetProxy())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("screenshot_selector", m.GetScreenshotSelector())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("url", m.GetUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *ScreenshotRequest) SetAdditionalData(value map[string]any)() {
-    m.additionalData = value
+func (m *ScreenshotRequest) SetAdditionalData(value map[string]any) {
+	m.additionalData = value
 }
+
 // SetEngine sets the engine property value. Engine override (screenshot works on every engine).
-func (m *ScreenshotRequest) SetEngine(value *ScreenshotRequest_engine)() {
-    m.engine = value
+func (m *ScreenshotRequest) SetEngine(value *ScreenshotRequest_engine) {
+	m.engine = value
 }
+
 // SetFullPage sets the full_page property value. Capture the FULL document height instead of just the viewport.
-func (m *ScreenshotRequest) SetFullPage(value *bool)() {
-    m.full_page = value
+func (m *ScreenshotRequest) SetFullPage(value *bool) {
+	m.full_page = value
 }
+
+// SetGeoForce sets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
+func (m *ScreenshotRequest) SetGeoForce(value *bool) {
+	m.geo_force = value
+}
+
 // SetIdentity sets the identity property value. Re-use a persisted identity.
-func (m *ScreenshotRequest) SetIdentity(value ScreenshotRequest_ScreenshotRequest_identityable)() {
-    m.identity = value
+func (m *ScreenshotRequest) SetIdentity(value ScreenshotRequest_ScreenshotRequest_identityable) {
+	m.identity = value
 }
+
 // SetIdentityCountry sets the identity_country property value. Two-letter country code to pin the exit country.
-func (m *ScreenshotRequest) SetIdentityCountry(value ScreenshotRequest_ScreenshotRequest_identity_countryable)() {
-    m.identity_country = value
+func (m *ScreenshotRequest) SetIdentityCountry(value ScreenshotRequest_ScreenshotRequest_identity_countryable) {
+	m.identity_country = value
 }
+
 // SetIdentitySpec sets the identity_spec property value. Inline identity specification.
-func (m *ScreenshotRequest) SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)() {
-    m.identity_spec = value
+func (m *ScreenshotRequest) SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable) {
+	m.identity_spec = value
 }
+
 // SetLanguage sets the language property value. Browser language tag override (e.g. 'en-US').
-func (m *ScreenshotRequest) SetLanguage(value ScreenshotRequest_ScreenshotRequest_languageable)() {
-    m.language = value
+func (m *ScreenshotRequest) SetLanguage(value ScreenshotRequest_ScreenshotRequest_languageable) {
+	m.language = value
 }
+
+// SetMaxCredits sets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+func (m *ScreenshotRequest) SetMaxCredits(value ScreenshotRequest_ScreenshotRequest_max_creditsable) {
+	m.max_credits = value
+}
+
 // SetProfile sets the profile property value. Named persistent profile.
-func (m *ScreenshotRequest) SetProfile(value ScreenshotRequest_ScreenshotRequest_profileable)() {
-    m.profile = value
+func (m *ScreenshotRequest) SetProfile(value ScreenshotRequest_ScreenshotRequest_profileable) {
+	m.profile = value
 }
+
 // SetProxy sets the proxy property value. Override proxy URL for this request.
-func (m *ScreenshotRequest) SetProxy(value ScreenshotRequest_ScreenshotRequest_proxyable)() {
-    m.proxy = value
+func (m *ScreenshotRequest) SetProxy(value ScreenshotRequest_ScreenshotRequest_proxyable) {
+	m.proxy = value
 }
+
 // SetScreenshotSelector sets the screenshot_selector property value. Clip to the first DOM element matching this CSS selector (element screenshot).
-func (m *ScreenshotRequest) SetScreenshotSelector(value ScreenshotRequest_ScreenshotRequest_screenshot_selectorable)() {
-    m.screenshot_selector = value
+func (m *ScreenshotRequest) SetScreenshotSelector(value ScreenshotRequest_ScreenshotRequest_screenshot_selectorable) {
+	m.screenshot_selector = value
 }
+
 // SetUrl sets the url property value. URL to capture.
-func (m *ScreenshotRequest) SetUrl(value *string)() {
-    m.url = value
+func (m *ScreenshotRequest) SetUrl(value *string) {
+	m.url = value
 }
+
 type ScreenshotRequestable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetEngine()(*ScreenshotRequest_engine)
-    GetFullPage()(*bool)
-    GetIdentity()(ScreenshotRequest_ScreenshotRequest_identityable)
-    GetIdentityCountry()(ScreenshotRequest_ScreenshotRequest_identity_countryable)
-    GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
-    GetLanguage()(ScreenshotRequest_ScreenshotRequest_languageable)
-    GetProfile()(ScreenshotRequest_ScreenshotRequest_profileable)
-    GetProxy()(ScreenshotRequest_ScreenshotRequest_proxyable)
-    GetScreenshotSelector()(ScreenshotRequest_ScreenshotRequest_screenshot_selectorable)
-    GetUrl()(*string)
-    SetEngine(value *ScreenshotRequest_engine)()
-    SetFullPage(value *bool)()
-    SetIdentity(value ScreenshotRequest_ScreenshotRequest_identityable)()
-    SetIdentityCountry(value ScreenshotRequest_ScreenshotRequest_identity_countryable)()
-    SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
-    SetLanguage(value ScreenshotRequest_ScreenshotRequest_languageable)()
-    SetProfile(value ScreenshotRequest_ScreenshotRequest_profileable)()
-    SetProxy(value ScreenshotRequest_ScreenshotRequest_proxyable)()
-    SetScreenshotSelector(value ScreenshotRequest_ScreenshotRequest_screenshot_selectorable)()
-    SetUrl(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetEngine() *ScreenshotRequest_engine
+	GetFullPage() *bool
+	GetGeoForce() *bool
+	GetIdentity() ScreenshotRequest_ScreenshotRequest_identityable
+	GetIdentityCountry() ScreenshotRequest_ScreenshotRequest_identity_countryable
+	GetIdentitySpec() i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
+	GetLanguage() ScreenshotRequest_ScreenshotRequest_languageable
+	GetMaxCredits() ScreenshotRequest_ScreenshotRequest_max_creditsable
+	GetProfile() ScreenshotRequest_ScreenshotRequest_profileable
+	GetProxy() ScreenshotRequest_ScreenshotRequest_proxyable
+	GetScreenshotSelector() ScreenshotRequest_ScreenshotRequest_screenshot_selectorable
+	GetUrl() *string
+	SetEngine(value *ScreenshotRequest_engine)
+	SetFullPage(value *bool)
+	SetGeoForce(value *bool)
+	SetIdentity(value ScreenshotRequest_ScreenshotRequest_identityable)
+	SetIdentityCountry(value ScreenshotRequest_ScreenshotRequest_identity_countryable)
+	SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
+	SetLanguage(value ScreenshotRequest_ScreenshotRequest_languageable)
+	SetMaxCredits(value ScreenshotRequest_ScreenshotRequest_max_creditsable)
+	SetProfile(value ScreenshotRequest_ScreenshotRequest_profileable)
+	SetProxy(value ScreenshotRequest_ScreenshotRequest_proxyable)
+	SetScreenshotSelector(value ScreenshotRequest_ScreenshotRequest_screenshot_selectorable)
+	SetUrl(value *string)
 }

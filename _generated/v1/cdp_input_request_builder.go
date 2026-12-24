@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -35,9 +34,10 @@ func NewCdpInputRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
     return NewCdpInputRequestBuilderInternal(urlParams, requestAdapter)
 }
 // Post drive a live interactive session. Dispatches a navigate/click/type step to the session: * navigate → {url} * click → {x, y, button} * type → {text} Returns 200 {"ok": true, "step_type":.} on success; 403 cdp_not_enabled / cdp_revoked; 404 session_not_found; 502 input_failed.
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use PostAsInputPostResponse instead.
+// returns a CdpInputResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *CdpInputRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CdpInputRequestable, requestConfiguration *CdpInputRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *CdpInputRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CdpInputRequestable, requestConfiguration *CdpInputRequestBuilderPostRequestConfiguration)(CdpInputResponseable, error) {
     requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,14 +45,34 @@ func (m *CdpInputRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9d
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCdpInputResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(CdpInputResponseable), nil
+}
+// PostAsInputPostResponse drive a live interactive session. Dispatches a navigate/click/type step to the session: * navigate → {url} * click → {x, y, button} * type → {text} Returns 200 {"ok": true, "step_type":.} on success; 403 cdp_not_enabled / cdp_revoked; 404 session_not_found; 502 input_failed.
+// returns a CdpInputPostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *CdpInputRequestBuilder) PostAsInputPostResponse(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CdpInputRequestable, requestConfiguration *CdpInputRequestBuilderPostRequestConfiguration)(CdpInputPostResponseable, error) {
+    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCdpInputPostResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(CdpInputPostResponseable), nil
 }
 // ToPostRequestInformation drive a live interactive session. Dispatches a navigate/click/type step to the session: * navigate → {url} * click → {x, y, button} * type → {text} Returns 200 {"ok": true, "step_type":.} on success; 403 cdp_not_enabled / cdp_revoked; 404 session_not_found; 502 input_failed.
 // returns a *RequestInformation when successful

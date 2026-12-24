@@ -26,6 +26,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"reflect"
 	"strings"
 	"time"
 
@@ -645,6 +646,40 @@ func parsableToMap(p absser.Parsable) map[string]interface{} {
 	return result
 }
 
+// resultToMap converts any generated-core result to map[string]interface{}.
+// Since the Wave7 V4a Kiota regen, several routes that used to return an
+// UntypedNode now return typed Parsable models (or a slice of them, e.g.
+// GET /v1/schedules); this is the single conversion seam so no typed model —
+// and no billing receipt field — is dropped. Slice results surface under
+// "items". mergeUndeclaredFields lifts overflow fields for typed models.
+func resultToMap(result interface{}) map[string]interface{} {
+	if result == nil {
+		return map[string]interface{}{}
+	}
+	if node, ok := result.(absser.UntypedNodeable); ok {
+		return untypedToMap(node)
+	}
+	if parsable, ok := result.(absser.Parsable); ok {
+		out := parsableToMap(parsable)
+		mergeUndeclaredFields(out, parsable)
+		return out
+	}
+	v := reflect.ValueOf(result)
+	if v.Kind() == reflect.Slice || v.Kind() == reflect.Array {
+		items := make([]interface{}, 0, v.Len())
+		for i := 0; i < v.Len(); i++ {
+			item := v.Index(i).Interface()
+			if parsable, ok := item.(absser.Parsable); ok {
+				items = append(items, resultToMap(parsable))
+			} else {
+				items = append(items, item)
+			}
+		}
+		return map[string]interface{}{"items": items}
+	}
+	return map[string]interface{}{}
+}
+
 // ---------------------------------------------------------------------------
 // Kiota core construction
 // ---------------------------------------------------------------------------
@@ -652,7 +687,7 @@ func parsableToMap(p absser.Parsable) map[string]interface{} {
 // newKiotaCore creates the generated root client. Since client.go and ghostcrawl_client.go
 // are both in package ghostcrawl (the module root), NewGhostCrawlClient (the generated
 // constructor) is referenced without a package qualifier — same package, no import cycle.
-func newKiotaCore(token, baseURL string) (*GhostCrawlClient, error) {
+func newKiotaCore(token, baseURL string, timeout time.Duration) (*GhostCrawlClient, error) {
 	authProvider := absauth.NewBaseBearerTokenAuthenticationProvider(
 		newStaticTokenProvider(token),
 	)
@@ -669,7 +704,13 @@ func newKiotaCore(token, baseURL string) (*GhostCrawlClient, error) {
 	if err != nil {
 		return nil, fmt.Errorf("ghostcrawl: failed to build middleware: %w", err)
 	}
+	// Idempotency-Key middleware FIRST (outside the retry handler) so one
+	// key per logical POST is reused across transport retries.
+	middlewares = append([]khttp.Middleware{idempotencyMiddleware{}}, middlewares...)
 	httpClient := khttp.GetDefaultClient(middlewares...)
+	if timeout > 0 {
+		httpClient.Timeout = timeout
+	}
 	adapter, err := khttp.NewNetHttpRequestAdapterWithParseNodeFactoryAndSerializationWriterFactoryAndHttpClient(
 		authProvider, nil, nil, httpClient,
 	)
@@ -693,7 +734,10 @@ type ScrapeRequest struct {
 	Engine            string
 	JavascriptEnabled *bool
 	ExtractSchema     map[string]interface{}
-	Extra             map[string]interface{}
+	// MaxCredits is the caller credit ceiling for this request (number > 0).
+	// The response billing receipt carries credits_charged.
+	MaxCredits *float64
+	Extra      map[string]interface{}
 }
 
 // SearchRequest holds parameters for Search().
@@ -723,7 +767,12 @@ type SearchRequest struct {
 type ExtractRequest struct {
 	URL    string
 	Schema map[string]interface{}
-	Extra  map[string]interface{}
+	// TruthEnvelope is the truth/1 opt-in: "compact" or "full" adds the
+	// per-field provenance envelope under "truth"; empty is legacy.
+	TruthEnvelope string
+	// MaxCredits is the caller credit ceiling for this request (number > 0).
+	MaxCredits *float64
+	Extra      map[string]interface{}
 }
 
 // CrawlRequest holds parameters for Crawl().
@@ -752,7 +801,9 @@ type PdfRequest struct {
 	// Engine is the browser engine. PDF is capability-pinned; "firefox" / "webkit" are
 	// accepted and served real PDF bytes via the PDF-capable engine. Default "auto" (resolves to Chrome).
 	Engine string
-	Extra  map[string]interface{}
+	// MaxCredits is the caller credit ceiling for this request (number > 0).
+	MaxCredits *float64
+	Extra      map[string]interface{}
 }
 
 // ScreenshotRequest holds parameters for Screenshot().
@@ -764,7 +815,9 @@ type ScreenshotRequest struct {
 	FullPage bool
 	// ScreenshotSelector, when set, captures only the element matching this CSS selector.
 	ScreenshotSelector string
-	Extra              map[string]interface{}
+	// MaxCredits is the caller credit ceiling for this request (number > 0).
+	MaxCredits *float64
+	Extra      map[string]interface{}
 }
 
 // ContentRequest holds parameters for Content().
@@ -772,7 +825,9 @@ type ContentRequest struct {
 	URL string
 	// Engine is the browser engine ("auto" (default), "chrome", "firefox", "webkit").
 	Engine string
-	Extra  map[string]interface{}
+	// MaxCredits is the caller credit ceiling for this request (number > 0).
+	MaxCredits *float64
+	Extra      map[string]interface{}
 }
 
 // ---------------------------------------------------------------------------
@@ -839,12 +894,14 @@ func (c *CrawlRunsClient) Start(ctx context.Context, req StartCrawlRunRequest) (
 	for k, v := range req.Extra {
 		data[k] = v
 	}
-	body.SetAdditionalData(data)
+	start := genmodels.NewStartAction()
+	start.SetAdditionalData(data)
+	body.SetStartAction(start)
 	result, err := c.v1.CrawlRuns().Post(ctx, body, nil)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	out := untypedToMap(result)
+	out := resultToMap(result)
 	if se := scanResultError(out); se != nil {
 		return out, se
 	}
@@ -858,7 +915,7 @@ func (c *CrawlRunsClient) List(ctx context.Context) (map[string]interface{}, err
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Get gets a single crawl run by ID.
@@ -868,7 +925,7 @@ func (c *CrawlRunsClient) Get(ctx context.Context, runID string) (map[string]int
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Cancel cancels a running crawl run.
@@ -878,7 +935,7 @@ func (c *CrawlRunsClient) Cancel(ctx context.Context, runID string) (map[string]
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Resume resumes a paused or interrupted crawl run.
@@ -1021,7 +1078,7 @@ func (c *CrawlRunsClient) getWaiting(ctx context.Context, runID string, timeoutS
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // SessionsClient manages browser sessions — /v1/sessions.
@@ -1046,7 +1103,7 @@ func (c *SessionsClient) List(ctx context.Context) (map[string]interface{}, erro
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Create creates a new browser session.
@@ -1082,7 +1139,7 @@ func (c *SessionsClient) Create(ctx context.Context, req CreateSessionRequest) (
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Extend extends a session's TTL.
@@ -1095,7 +1152,7 @@ func (c *SessionsClient) Extend(ctx context.Context, sessionID string, durationS
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Release releases a session back to the pool.
@@ -1105,7 +1162,7 @@ func (c *SessionsClient) Release(ctx context.Context, sessionID string) (map[str
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Pin pins a session so the pool keeps it warm (excludes it from idle reaping)
@@ -1167,7 +1224,7 @@ func (c *ProfilesClient) List(ctx context.Context) (map[string]interface{}, erro
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Get gets a profile by name.
@@ -1177,7 +1234,7 @@ func (c *ProfilesClient) Get(ctx context.Context, name string) (map[string]inter
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Create creates a new profile.
@@ -1193,19 +1250,19 @@ func (c *ProfilesClient) Create(ctx context.Context, name string, config map[str
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Update updates a profile.
 // Delegates to PUT /v1/profiles/{name} via the generated builder.
 func (c *ProfilesClient) Update(ctx context.Context, name string, config map[string]interface{}) (map[string]interface{}, error) {
-	body := genmodels.NewProfileUpdateRequest()
+	body := genmodels.NewGhostcrawl__api__routes__profiles__ProfileUpdateRequest()
 	body.SetAdditionalData(toAnyMap(config))
 	result, err := c.v1.Profiles().ByName(name).Put(ctx, body, nil)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Delete deletes a profile.
@@ -1215,7 +1272,7 @@ func (c *ProfilesClient) Delete(ctx context.Context, name string) (map[string]in
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // WebhooksClient manages webhooks — /v1/webhooks.
@@ -1346,7 +1403,7 @@ func (c *SchedulesClient) List(ctx context.Context) (map[string]interface{}, err
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Get gets a schedule by ID.
@@ -1356,7 +1413,7 @@ func (c *SchedulesClient) Get(ctx context.Context, scheduleID string) (map[strin
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Create creates a new schedule.
@@ -1423,7 +1480,7 @@ func (c *SchedulesClient) Create(ctx context.Context, req CreateScheduleRequest)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Delete deletes a schedule.
@@ -1433,7 +1490,7 @@ func (c *SchedulesClient) Delete(ctx context.Context, scheduleID string) (map[st
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // DatasetsClient manages datasets — /v1/datasets.
@@ -1446,7 +1503,7 @@ func (c *DatasetsClient) List(ctx context.Context) (map[string]interface{}, erro
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Get gets a dataset by name.
@@ -1456,7 +1513,7 @@ func (c *DatasetsClient) Get(ctx context.Context, name string) (map[string]inter
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Create creates a new dataset.
@@ -1468,7 +1525,7 @@ func (c *DatasetsClient) Create(ctx context.Context, name string) (map[string]in
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Delete deletes a dataset.
@@ -1478,7 +1535,7 @@ func (c *DatasetsClient) Delete(ctx context.Context, name string) (map[string]in
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Rows gets rows from a dataset.
@@ -1488,7 +1545,7 @@ func (c *DatasetsClient) Rows(ctx context.Context, name string) (map[string]inte
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Append appends rows to a dataset.
@@ -1500,7 +1557,7 @@ func (c *DatasetsClient) Append(ctx context.Context, name string, rows []interfa
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // RecordingsClient manages session recordings — /v1/recordings.
@@ -1513,7 +1570,7 @@ func (c *RecordingsClient) List(ctx context.Context) (map[string]interface{}, er
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Get gets a recording by ID.
@@ -1523,7 +1580,7 @@ func (c *RecordingsClient) Get(ctx context.Context, recordingID string) (map[str
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Delete deletes a recording.
@@ -1562,29 +1619,29 @@ type VisualRecordingClient struct {
 
 // Start starts a visual recording for the live session — POST .../visual/start.
 func (c *VisualRecordingClient) Start(ctx context.Context) (map[string]interface{}, error) {
-	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Start().Post(ctx, genmodels.NewAuthContext(), nil)
+	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Start().Post(ctx, nil)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Stop stops and finalises the visual recording — POST .../visual/stop.
 func (c *VisualRecordingClient) Stop(ctx context.Context) (map[string]interface{}, error) {
-	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Stop().Post(ctx, genmodels.NewAuthContext(), nil)
+	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Stop().Post(ctx, nil)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Manifest returns the recording manifest pointer — GET .../visual.
 func (c *VisualRecordingClient) Manifest(ctx context.Context) (map[string]interface{}, error) {
-	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Get(ctx, genmodels.NewAuthContext(), nil)
+	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Get(ctx, nil)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Frames lists a page of frame references — GET .../visual/frames. Returns
@@ -1598,11 +1655,11 @@ func (c *VisualRecordingClient) Frames(ctx context.Context, cursor, limit int32)
 	config := &genv1.RecordingsItemVisualFramesRequestBuilderGetRequestConfiguration{
 		QueryParameters: qp,
 	}
-	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Frames().Get(ctx, genmodels.NewAuthContext(), config)
+	result, err := c.v1.Recordings().ByRecording_Id(c.sessionID).Visual().Frames().Get(ctx, config)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Watch starts a live visual recording and streams each new frame reference to
@@ -1672,7 +1729,7 @@ func (c *KVClient) Get(ctx context.Context, key string) (map[string]interface{},
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Set sets a key-value pair.
@@ -1684,7 +1741,7 @@ func (c *KVClient) Set(ctx context.Context, key string, value interface{}) (map[
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // Delete deletes a key.
@@ -1694,7 +1751,7 @@ func (c *KVClient) Delete(ctx context.Context, key string) (map[string]interface
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	return untypedToMap(result), nil
+	return resultToMap(result), nil
 }
 
 // ---------------------------------------------------------------------------
@@ -1837,6 +1894,13 @@ func (c *PageClient) Eval(ctx context.Context, body map[string]interface{}) (map
 	return c.req.do(ctx, abstractions.POST, "/v1/page/eval", body)
 }
 
+// Network returns network events for a live session — POST /v1/page/network.
+// Session must have been created with record_network=true; otherwise the
+// API returns a typed 409, never a fabricated empty list.
+func (c *PageClient) Network(ctx context.Context, body map[string]interface{}) (map[string]interface{}, error) {
+	return c.req.do(ctx, abstractions.POST, "/v1/page/network", body)
+}
+
 // Har returns the captured HAR for the session — POST /v1/page/har.
 func (c *PageClient) Har(ctx context.Context, body map[string]interface{}) (map[string]interface{}, error) {
 	return c.req.do(ctx, abstractions.POST, "/v1/page/har", body)
@@ -1972,6 +2036,7 @@ type Client struct {
 	req           *apiRequester
 	baseURL       string
 	token         string
+	timeout       time.Duration
 	crawlRuns     *CrawlRunsClient
 	sessions      *SessionsClient
 	profiles      *ProfilesClient
@@ -1994,6 +2059,25 @@ type Client struct {
 // If token is empty, the client reads GHOSTCRAWL_API_KEY from the environment.
 // If baseURL is empty, reads GHOSTCRAWL_BASE_URL, falling back to https://api.ghostcrawl.io.
 func New(token string, baseURL ...string) (*Client, error) {
+	var opts []ClientOption
+	if len(baseURL) > 0 && baseURL[0] != "" {
+		opts = append(opts, WithBaseURL(baseURL[0]))
+	}
+	return NewWithOptions(token, opts...)
+}
+
+// NewWithOptions creates a new GhostCrawl API client with functional options
+// (WithBaseURL, WithTimeout). If token is empty, reads GHOSTCRAWL_API_KEY;
+// if no base URL option is given, reads GHOSTCRAWL_BASE_URL, falling back to
+// https://api.ghostcrawl.io. WithTimeout must be > 0 when supplied.
+func NewWithOptions(token string, opts ...ClientOption) (*Client, error) {
+	var cfg clientConfig
+	for _, opt := range opts {
+		opt(&cfg)
+	}
+	if cfg.timeoutSet && cfg.timeout <= 0 {
+		return nil, fmt.Errorf("ghostcrawl: timeout must be a positive duration")
+	}
 	resolvedToken := token
 	if resolvedToken == "" {
 		resolvedToken = os.Getenv("GHOSTCRAWL_API_KEY")
@@ -2003,14 +2087,14 @@ func New(token string, baseURL ...string) (*Client, error) {
 	}
 
 	resolvedBase := defaultBaseURL
-	if len(baseURL) > 0 && baseURL[0] != "" {
-		resolvedBase = baseURL[0]
+	if cfg.baseURL != "" {
+		resolvedBase = cfg.baseURL
 	} else if envBase := os.Getenv("GHOSTCRAWL_BASE_URL"); envBase != "" {
 		resolvedBase = envBase
 	}
 	resolvedBase = strings.TrimRight(resolvedBase, "/")
 
-	core, err := newKiotaCore(resolvedToken, resolvedBase)
+	core, err := newKiotaCore(resolvedToken, resolvedBase, cfg.timeout)
 	if err != nil {
 		return nil, err
 	}
@@ -2025,6 +2109,7 @@ func New(token string, baseURL ...string) (*Client, error) {
 		req:           req,
 		baseURL:       resolvedBase,
 		token:         resolvedToken,
+		timeout:       cfg.timeout,
 		crawlRuns:     &CrawlRunsClient{v1: v1, baseURL: resolvedBase, req: req},
 		sessions:      &SessionsClient{v1: v1, req: req},
 		profiles:      &ProfilesClient{v1: v1},
@@ -2124,6 +2209,9 @@ func (c *Client) Scrape(ctx context.Context, req ScrapeRequest) (*ScrapeResult, 
 	for k, v := range req.Extra {
 		data[k] = v
 	}
+	if err := validateMaxCredits(data, req.MaxCredits); err != nil {
+		return nil, err
+	}
 	body.SetAdditionalData(data)
 	result, err := c.v1.Scrape().Post(ctx, body, nil)
 	if err != nil {
@@ -2184,7 +2272,7 @@ func (c *Client) Search(ctx context.Context, req SearchRequest) (*SearchResult, 
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	out := untypedToMap(result)
+	out := resultToMap(result)
 	// on a cold rotation the POST returns a non-terminal job with a poll_url;
 	// when the caller asked to wait, the SDK owns the bounded client-side poll to a
 	// terminal result. The warm path (terminal / no poll_url) returns immediately.
@@ -2233,6 +2321,18 @@ func (c *Client) Extract(ctx context.Context, req ExtractRequest) (map[string]in
 	}
 	for k, v := range req.Extra {
 		data[k] = v
+	}
+	if req.TruthEnvelope != "" {
+		if req.TruthEnvelope != "compact" && req.TruthEnvelope != "full" {
+			return nil, fmt.Errorf("ghostcrawl: TruthEnvelope must be \"compact\", \"full\" or empty")
+		}
+		if existing, ok := data["truth_envelope"]; ok && existing != req.TruthEnvelope {
+			return nil, fmt.Errorf("ghostcrawl: TruthEnvelope conflicts with Extra truth_envelope")
+		}
+		data["truth_envelope"] = req.TruthEnvelope
+	}
+	if err := validateMaxCredits(data, req.MaxCredits); err != nil {
+		return nil, err
 	}
 	body.SetAdditionalData(data)
 	result, err := c.v1.Extract().Post(ctx, body, nil)
@@ -2287,7 +2387,7 @@ func (c *Client) Crawl(ctx context.Context, req CrawlRequest) (*CrawlRun, error)
 	if err != nil {
 		return nil, wrapAPIError(err)
 	}
-	out := untypedToMap(result)
+	out := resultToMap(result)
 	if se := scanResultError(out); se != nil {
 		return newCrawlRun(out), se
 	}
@@ -2349,6 +2449,9 @@ func (c *Client) Pdf(ctx context.Context, req PdfRequest) ([]byte, error) {
 	for k, v := range req.Extra {
 		data[k] = v
 	}
+	if err := validateMaxCredits(data, req.MaxCredits); err != nil {
+		return nil, err
+	}
 
 	ri := abstractions.NewRequestInformation()
 	ri.Method = abstractions.POST
@@ -2405,6 +2508,9 @@ func (c *Client) Screenshot(ctx context.Context, req ScreenshotRequest) ([]byte,
 	for k, v := range req.Extra {
 		data[k] = v
 	}
+	if err := validateMaxCredits(data, req.MaxCredits); err != nil {
+		return nil, err
+	}
 
 	ri := abstractions.NewRequestInformation()
 	ri.Method = abstractions.POST
@@ -2449,6 +2555,9 @@ func (c *Client) Content(ctx context.Context, req ContentRequest) (map[string]in
 	}
 	for k, v := range req.Extra {
 		data[k] = v
+	}
+	if err := validateMaxCredits(data, req.MaxCredits); err != nil {
+		return nil, err
 	}
 
 	ri := abstractions.NewRequestInformation()

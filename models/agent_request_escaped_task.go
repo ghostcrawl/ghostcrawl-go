@@ -4,209 +4,225 @@
 package models
 
 import (
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 // AgentRequest_task agent task payload; URL fields are policy-validated when present.
 type AgentRequest_task struct {
-    // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additionalData map[string]any
-    // The goal property
-    goal *string
-    // The start_url property
-    start_url *string
-    // Typed agent-step baseline contract (observe/act/extract).
-    steps []AgentRequest_task_stepsable
-    // The target_url property
-    target_url *string
-    // The url property
-    url *string
+	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+	additionalData map[string]any
+	// The goal property
+	goal *string
+	// The start_url property
+	start_url *string
+	// Typed agent-step baseline contract (observe/act/extract).
+	steps []AgentRequest_task_stepsable
+	// The target_url property
+	target_url *string
+	// The url property
+	url *string
 }
+
 // NewAgentRequest_task instantiates a new AgentRequest_task and sets the default values.
-func NewAgentRequest_task()(*AgentRequest_task) {
-    m := &AgentRequest_task{
-    }
-    m.SetAdditionalData(make(map[string]any))
-    return m
+func NewAgentRequest_task() *AgentRequest_task {
+	m := &AgentRequest_task{}
+	m.SetAdditionalData(make(map[string]any))
+	return m
 }
+
 // CreateAgentRequest_taskFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateAgentRequest_taskFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewAgentRequest_task(), nil
+func CreateAgentRequest_taskFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewAgentRequest_task(), nil
 }
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *AgentRequest_task) GetAdditionalData()(map[string]any) {
-    return m.additionalData
+func (m *AgentRequest_task) GetAdditionalData() map[string]any {
+	return m.additionalData
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *AgentRequest_task) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["goal"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetGoal(val)
-        }
-        return nil
-    }
-    res["start_url"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetStartUrl(val)
-        }
-        return nil
-    }
-    res["steps"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetCollectionOfObjectValues(CreateAgentRequest_task_stepsFromDiscriminatorValue)
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            res := make([]AgentRequest_task_stepsable, len(val))
-            for i, v := range val {
-                if v != nil {
-                    res[i] = v.(AgentRequest_task_stepsable)
-                }
-            }
-            m.SetSteps(res)
-        }
-        return nil
-    }
-    res["target_url"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetTargetUrl(val)
-        }
-        return nil
-    }
-    res["url"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetUrl(val)
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *AgentRequest_task) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["goal"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetGoal(val)
+		}
+		return nil
+	}
+	res["start_url"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetStartUrl(val)
+		}
+		return nil
+	}
+	res["steps"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateAgentRequest_task_stepsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]AgentRequest_task_stepsable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(AgentRequest_task_stepsable)
+				}
+			}
+			m.SetSteps(res)
+		}
+		return nil
+	}
+	res["target_url"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTargetUrl(val)
+		}
+		return nil
+	}
+	res["url"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUrl(val)
+		}
+		return nil
+	}
+	return res
 }
+
 // GetGoal gets the goal property value. The goal property
 // returns a *string when successful
-func (m *AgentRequest_task) GetGoal()(*string) {
-    return m.goal
+func (m *AgentRequest_task) GetGoal() *string {
+	return m.goal
 }
+
 // GetStartUrl gets the start_url property value. The start_url property
 // returns a *string when successful
-func (m *AgentRequest_task) GetStartUrl()(*string) {
-    return m.start_url
+func (m *AgentRequest_task) GetStartUrl() *string {
+	return m.start_url
 }
+
 // GetSteps gets the steps property value. Typed agent-step baseline contract (observe/act/extract).
 // returns a []AgentRequest_task_stepsable when successful
-func (m *AgentRequest_task) GetSteps()([]AgentRequest_task_stepsable) {
-    return m.steps
+func (m *AgentRequest_task) GetSteps() []AgentRequest_task_stepsable {
+	return m.steps
 }
+
 // GetTargetUrl gets the target_url property value. The target_url property
 // returns a *string when successful
-func (m *AgentRequest_task) GetTargetUrl()(*string) {
-    return m.target_url
+func (m *AgentRequest_task) GetTargetUrl() *string {
+	return m.target_url
 }
+
 // GetUrl gets the url property value. The url property
 // returns a *string when successful
-func (m *AgentRequest_task) GetUrl()(*string) {
-    return m.url
+func (m *AgentRequest_task) GetUrl() *string {
+	return m.url
 }
+
 // Serialize serializes information the current object
-func (m *AgentRequest_task) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    {
-        err := writer.WriteStringValue("goal", m.GetGoal())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("start_url", m.GetStartUrl())
-        if err != nil {
-            return err
-        }
-    }
-    if m.GetSteps() != nil {
-        cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetSteps()))
-        for i, v := range m.GetSteps() {
-            if v != nil {
-                cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
-            }
-        }
-        err := writer.WriteCollectionOfObjectValues("steps", cast)
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("target_url", m.GetTargetUrl())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("url", m.GetUrl())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteAdditionalData(m.GetAdditionalData())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *AgentRequest_task) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("goal", m.GetGoal())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("start_url", m.GetStartUrl())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetSteps() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetSteps()))
+		for i, v := range m.GetSteps() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err := writer.WriteCollectionOfObjectValues("steps", cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("target_url", m.GetTargetUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("url", m.GetUrl())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *AgentRequest_task) SetAdditionalData(value map[string]any)() {
-    m.additionalData = value
+func (m *AgentRequest_task) SetAdditionalData(value map[string]any) {
+	m.additionalData = value
 }
+
 // SetGoal sets the goal property value. The goal property
-func (m *AgentRequest_task) SetGoal(value *string)() {
-    m.goal = value
+func (m *AgentRequest_task) SetGoal(value *string) {
+	m.goal = value
 }
+
 // SetStartUrl sets the start_url property value. The start_url property
-func (m *AgentRequest_task) SetStartUrl(value *string)() {
-    m.start_url = value
+func (m *AgentRequest_task) SetStartUrl(value *string) {
+	m.start_url = value
 }
+
 // SetSteps sets the steps property value. Typed agent-step baseline contract (observe/act/extract).
-func (m *AgentRequest_task) SetSteps(value []AgentRequest_task_stepsable)() {
-    m.steps = value
+func (m *AgentRequest_task) SetSteps(value []AgentRequest_task_stepsable) {
+	m.steps = value
 }
+
 // SetTargetUrl sets the target_url property value. The target_url property
-func (m *AgentRequest_task) SetTargetUrl(value *string)() {
-    m.target_url = value
+func (m *AgentRequest_task) SetTargetUrl(value *string) {
+	m.target_url = value
 }
+
 // SetUrl sets the url property value. The url property
-func (m *AgentRequest_task) SetUrl(value *string)() {
-    m.url = value
+func (m *AgentRequest_task) SetUrl(value *string) {
+	m.url = value
 }
+
 type AgentRequest_taskable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetGoal()(*string)
-    GetStartUrl()(*string)
-    GetSteps()([]AgentRequest_task_stepsable)
-    GetTargetUrl()(*string)
-    GetUrl()(*string)
-    SetGoal(value *string)()
-    SetStartUrl(value *string)()
-    SetSteps(value []AgentRequest_task_stepsable)()
-    SetTargetUrl(value *string)()
-    SetUrl(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetGoal() *string
+	GetStartUrl() *string
+	GetSteps() []AgentRequest_task_stepsable
+	GetTargetUrl() *string
+	GetUrl() *string
+	SetGoal(value *string)
+	SetStartUrl(value *string)
+	SetSteps(value []AgentRequest_task_stepsable)
+	SetTargetUrl(value *string)
+	SetUrl(value *string)
 }

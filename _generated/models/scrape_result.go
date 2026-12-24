@@ -11,12 +11,16 @@ import (
 type ScrapeResult struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
+    // Credit receipt: credits_charged for this request.
+    billing BillingReceiptable
     // Output format when a non-default format was requested.
     format ScrapeResult_ScrapeResult_formatable
     // Generated identity id (single-identity path).
     identity_id ScrapeResult_ScrapeResult_identity_idable
     // Concatenated Markdown (format=markdown path).
     markdown ScrapeResult_ScrapeResult_markdownable
+    // Request id for billing correlation.
+    request_id ScrapeResult_ScrapeResult_request_idable
     // Per-URL results (html/default path).
     results []ScrapePageResultable
     // Aggregate run status (e.g. completed / partial / failed).
@@ -255,6 +259,83 @@ func (m *ScrapeResult_ScrapeResult_markdown) SetScrapeResultMarkdownMember1(valu
 }
 // SetString sets the string property value. Composed type representation for type string
 func (m *ScrapeResult_ScrapeResult_markdown) SetString(value *string)() {
+    m.string = value
+}
+// ScrapeResult_ScrapeResult_request_id composed type wrapper for classes ScrapeResult_request_idMember1able, string
+type ScrapeResult_ScrapeResult_request_id struct {
+    // Composed type representation for type ScrapeResult_request_idMember1able
+    scrapeResult_request_idMember1 ScrapeResult_request_idMember1able
+    // Composed type representation for type string
+    string *string
+}
+// NewScrapeResult_ScrapeResult_request_id instantiates a new ScrapeResult_ScrapeResult_request_id and sets the default values.
+func NewScrapeResult_ScrapeResult_request_id()(*ScrapeResult_ScrapeResult_request_id) {
+    m := &ScrapeResult_ScrapeResult_request_id{
+    }
+    return m
+}
+// CreateScrapeResult_ScrapeResult_request_idFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateScrapeResult_ScrapeResult_request_idFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+    result := NewScrapeResult_ScrapeResult_request_id()
+    if parseNode != nil {
+        if val, err := parseNode.GetStringValue(); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            result.SetString(val)
+        } else if val, err := parseNode.GetObjectValue(CreateScrapeResult_request_idMember1FromDiscriminatorValue); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            if cast, ok := val.(ScrapeResult_request_idMember1able); ok {
+                result.SetScrapeResultRequestIdMember1(cast)
+            }
+        }
+    }
+    return result, nil
+}
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ScrapeResult_ScrapeResult_request_id) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
+    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+}
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *ScrapeResult_ScrapeResult_request_id) GetIsComposedType()(bool) {
+    return true
+}
+// GetScrapeResultRequestIdMember1 gets the ScrapeResult_request_idMember1 property value. Composed type representation for type ScrapeResult_request_idMember1able
+// returns a ScrapeResult_request_idMember1able when successful
+func (m *ScrapeResult_ScrapeResult_request_id) GetScrapeResultRequestIdMember1()(ScrapeResult_request_idMember1able) {
+    return m.scrapeResult_request_idMember1
+}
+// GetString gets the string property value. Composed type representation for type string
+// returns a *string when successful
+func (m *ScrapeResult_ScrapeResult_request_id) GetString()(*string) {
+    return m.string
+}
+// Serialize serializes information the current object
+func (m *ScrapeResult_ScrapeResult_request_id) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    if m.GetString() != nil {
+        err := writer.WriteStringValue("", m.GetString())
+        if err != nil {
+            return err
+        }
+    } else if m.GetScrapeResultRequestIdMember1() != nil {
+        err := writer.WriteObjectValue("", m.GetScrapeResultRequestIdMember1())
+        if err != nil {
+            return err
+        }
+    }
+    return nil
+}
+// SetScrapeResultRequestIdMember1 sets the ScrapeResult_request_idMember1 property value. Composed type representation for type ScrapeResult_request_idMember1able
+func (m *ScrapeResult_ScrapeResult_request_id) SetScrapeResultRequestIdMember1(value ScrapeResult_request_idMember1able)() {
+    m.scrapeResult_request_idMember1 = value
+}
+// SetString sets the string property value. Composed type representation for type string
+func (m *ScrapeResult_ScrapeResult_request_id) SetString(value *string)() {
     m.string = value
 }
 // ScrapeResult_ScrapeResult_status composed type wrapper for classes ScrapeResult_statusMember1able, string
@@ -515,6 +596,13 @@ type ScrapeResult_ScrapeResult_markdownable interface {
     SetScrapeResultMarkdownMember1(value ScrapeResult_markdownMember1able)()
     SetString(value *string)()
 }
+type ScrapeResult_ScrapeResult_request_idable interface {
+    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetScrapeResultRequestIdMember1()(ScrapeResult_request_idMember1able)
+    GetString()(*string)
+    SetScrapeResultRequestIdMember1(value ScrapeResult_request_idMember1able)()
+    SetString(value *string)()
+}
 type ScrapeResult_ScrapeResult_statusable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetScrapeResultStatusMember1()(ScrapeResult_statusMember1able)
@@ -553,10 +641,25 @@ func CreateScrapeResultFromDiscriminatorValue(parseNode i878a80d2330e89d26896388
 func (m *ScrapeResult) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
+// GetBilling gets the billing property value. Credit receipt: credits_charged for this request.
+// returns a BillingReceiptable when successful
+func (m *ScrapeResult) GetBilling()(BillingReceiptable) {
+    return m.billing
+}
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
 func (m *ScrapeResult) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["billing"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateBillingReceiptFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetBilling(val.(BillingReceiptable))
+        }
+        return nil
+    }
     res["format"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetObjectValue(CreateScrapeResult_ScrapeResult_formatFromDiscriminatorValue)
         if err != nil {
@@ -584,6 +687,16 @@ func (m *ScrapeResult) GetFieldDeserializers()(map[string]func(i878a80d2330e89d2
         }
         if val != nil {
             m.SetMarkdown(val.(ScrapeResult_ScrapeResult_markdownable))
+        }
+        return nil
+    }
+    res["request_id"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateScrapeResult_ScrapeResult_request_idFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetRequestId(val.(ScrapeResult_ScrapeResult_request_idable))
         }
         return nil
     }
@@ -650,6 +763,11 @@ func (m *ScrapeResult) GetIdentityId()(ScrapeResult_ScrapeResult_identity_idable
 func (m *ScrapeResult) GetMarkdown()(ScrapeResult_ScrapeResult_markdownable) {
     return m.markdown
 }
+// GetRequestId gets the request_id property value. Request id for billing correlation.
+// returns a ScrapeResult_ScrapeResult_request_idable when successful
+func (m *ScrapeResult) GetRequestId()(ScrapeResult_ScrapeResult_request_idable) {
+    return m.request_id
+}
 // GetResults gets the results property value. Per-URL results (html/default path).
 // returns a []ScrapePageResultable when successful
 func (m *ScrapeResult) GetResults()([]ScrapePageResultable) {
@@ -673,6 +791,12 @@ func (m *ScrapeResult) GetWarnings()(ScrapeResult_ScrapeResult_warningsable) {
 // Serialize serializes information the current object
 func (m *ScrapeResult) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
+        err := writer.WriteObjectValue("billing", m.GetBilling())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteObjectValue("format", m.GetFormat())
         if err != nil {
             return err
@@ -686,6 +810,12 @@ func (m *ScrapeResult) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
     }
     {
         err := writer.WriteObjectValue("markdown", m.GetMarkdown())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteObjectValue("request_id", m.GetRequestId())
         if err != nil {
             return err
         }
@@ -732,6 +862,10 @@ func (m *ScrapeResult) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e
 func (m *ScrapeResult) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
+// SetBilling sets the billing property value. Credit receipt: credits_charged for this request.
+func (m *ScrapeResult) SetBilling(value BillingReceiptable)() {
+    m.billing = value
+}
 // SetFormat sets the format property value. Output format when a non-default format was requested.
 func (m *ScrapeResult) SetFormat(value ScrapeResult_ScrapeResult_formatable)() {
     m.format = value
@@ -743,6 +877,10 @@ func (m *ScrapeResult) SetIdentityId(value ScrapeResult_ScrapeResult_identity_id
 // SetMarkdown sets the markdown property value. Concatenated Markdown (format=markdown path).
 func (m *ScrapeResult) SetMarkdown(value ScrapeResult_ScrapeResult_markdownable)() {
     m.markdown = value
+}
+// SetRequestId sets the request_id property value. Request id for billing correlation.
+func (m *ScrapeResult) SetRequestId(value ScrapeResult_ScrapeResult_request_idable)() {
+    m.request_id = value
 }
 // SetResults sets the results property value. Per-URL results (html/default path).
 func (m *ScrapeResult) SetResults(value []ScrapePageResultable)() {
@@ -763,16 +901,20 @@ func (m *ScrapeResult) SetWarnings(value ScrapeResult_ScrapeResult_warningsable)
 type ScrapeResultable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetBilling()(BillingReceiptable)
     GetFormat()(ScrapeResult_ScrapeResult_formatable)
     GetIdentityId()(ScrapeResult_ScrapeResult_identity_idable)
     GetMarkdown()(ScrapeResult_ScrapeResult_markdownable)
+    GetRequestId()(ScrapeResult_ScrapeResult_request_idable)
     GetResults()([]ScrapePageResultable)
     GetStatus()(ScrapeResult_ScrapeResult_statusable)
     GetTokenEstimate()(ScrapeResult_ScrapeResult_token_estimateable)
     GetWarnings()(ScrapeResult_ScrapeResult_warningsable)
+    SetBilling(value BillingReceiptable)()
     SetFormat(value ScrapeResult_ScrapeResult_formatable)()
     SetIdentityId(value ScrapeResult_ScrapeResult_identity_idable)()
     SetMarkdown(value ScrapeResult_ScrapeResult_markdownable)()
+    SetRequestId(value ScrapeResult_ScrapeResult_request_idable)()
     SetResults(value []ScrapePageResultable)()
     SetStatus(value ScrapeResult_ScrapeResult_statusable)()
     SetTokenEstimate(value ScrapeResult_ScrapeResult_token_estimateable)()

@@ -33,6 +33,10 @@ type ScrapeResult struct {
 	URL        string        `json:"url,omitempty"`
 	Format     string        `json:"format,omitempty"`
 	Warnings   []interface{} `json:"warnings,omitempty"`
+	// Billing is the credits receipt (credits_charged, request_class,
+	// balance_remaining, request_id, max_credits when supplied), preserved
+	// verbatim including unknown fields. Nil when the response carried none.
+	Billing map[string]interface{} `json:"billing,omitempty"`
 	// Raw is the complete decoded response — the back-compat / undeclared-field door.
 	Raw map[string]interface{} `json:"-"`
 }
@@ -43,6 +47,16 @@ func (r *ScrapeResult) ToMap() map[string]interface{} { return r.Raw }
 // Lane returns the category this result belongs to. Useful for uniform
 // logging and dispatch across the SDKs, which share these category names.
 func (r *ScrapeResult) Lane() string { return "scrape" }
+
+// CreditsCharged returns the billing receipt's credits_charged, or 0 when
+// the response carried no receipt.
+func (r *ScrapeResult) CreditsCharged() float64 {
+	if r.Billing == nil {
+		return 0
+	}
+	f, _ := toFloat64(r.Billing["credits_charged"])
+	return f
+}
 
 // SearchResult is the result of Search — category "search" (status, results, query).
 type SearchResult struct {
@@ -123,6 +137,9 @@ func newScrapeResult(m map[string]interface{}) *ScrapeResult {
 	r.Format, _ = m["format"].(string)
 	if w, ok := m["warnings"].([]interface{}); ok {
 		r.Warnings = w
+	}
+	if b, ok := m["billing"].(map[string]interface{}); ok {
+		r.Billing = b
 	}
 	return r
 }

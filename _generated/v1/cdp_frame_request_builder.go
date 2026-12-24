@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -34,10 +33,11 @@ func NewCdpFrameRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
     urlParams["request-raw-url"] = rawUrl
     return NewCdpFrameRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Post capture a JPEG frame of a live browser session. Returns a single base64-encoded JPEG frame of a live interactive session. Gating: 1. Tenant authentication 2. Revocation check 3. 4. Session ownership (the session must belong to the authenticated organisation) Returns 200 {"format":"jpeg","data":"<base64>","engine","width","height"} on success; 403 cdp_not_enabled (tier) / cdp_revoked; 404 session_not_found; 502 frame_failed.
-// returns a UntypedNodeable when successful
+// Post capture a single JPEG frame from a live browser session. Purpose: grab a still image of a running, interactive session for a live-view preview. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `session_id` (required) identifies the live session; `quality` (optional, 1-100, default 60) sets JPEG quality. Request: POST /v1/cdp/frame with a JSON body such as {"session_id": "sess_123", "quality": 60}. Success: 200 with {"format": "jpeg", "data": "<base64-jpeg>", "engine": "chrome", "width": 1280, "height": 720}. Errors: 401 for missing credentials, 403 when live view is not enabled for your plan or access has been revoked, 404 when the session is not found, and 502 if the frame could not be captured. Billing: each capture counts toward your plan's request quota. Limits: one frame per call; poll at a reasonable interval. Access is enforced in four steps: authentication, a revocation check, an entitlement check, and Ownership verification that the session belongs to your account. Data and privacy: this operation reads a transient frame from your own session and returns it in the response; GhostCrawl does not retain the frame or the captured page content. See the Privacy Policy and Cookie Notice for retention details.
+// Deprecated: This method is obsolete. Use PostAsFramePostResponse instead.
+// returns a CdpFrameResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *CdpFrameRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CdpFrameRequestable, requestConfiguration *CdpFrameRequestBuilderPostRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *CdpFrameRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CdpFrameRequestable, requestConfiguration *CdpFrameRequestBuilderPostRequestConfiguration)(CdpFrameResponseable, error) {
     requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
     if err != nil {
         return nil, err
@@ -45,16 +45,36 @@ func (m *CdpFrameRequestBuilder) Post(ctx context.Context, body ib5cfef42d548d9d
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCdpFrameResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(CdpFrameResponseable), nil
 }
-// ToPostRequestInformation capture a JPEG frame of a live browser session. Returns a single base64-encoded JPEG frame of a live interactive session. Gating: 1. Tenant authentication 2. Revocation check 3. 4. Session ownership (the session must belong to the authenticated organisation) Returns 200 {"format":"jpeg","data":"<base64>","engine","width","height"} on success; 403 cdp_not_enabled (tier) / cdp_revoked; 404 session_not_found; 502 frame_failed.
+// PostAsFramePostResponse capture a single JPEG frame from a live browser session. Purpose: grab a still image of a running, interactive session for a live-view preview. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `session_id` (required) identifies the live session; `quality` (optional, 1-100, default 60) sets JPEG quality. Request: POST /v1/cdp/frame with a JSON body such as {"session_id": "sess_123", "quality": 60}. Success: 200 with {"format": "jpeg", "data": "<base64-jpeg>", "engine": "chrome", "width": 1280, "height": 720}. Errors: 401 for missing credentials, 403 when live view is not enabled for your plan or access has been revoked, 404 when the session is not found, and 502 if the frame could not be captured. Billing: each capture counts toward your plan's request quota. Limits: one frame per call; poll at a reasonable interval. Access is enforced in four steps: authentication, a revocation check, an entitlement check, and Ownership verification that the session belongs to your account. Data and privacy: this operation reads a transient frame from your own session and returns it in the response; GhostCrawl does not retain the frame or the captured page content. See the Privacy Policy and Cookie Notice for retention details.
+// returns a CdpFramePostResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *CdpFrameRequestBuilder) PostAsFramePostResponse(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CdpFrameRequestable, requestConfiguration *CdpFrameRequestBuilderPostRequestConfiguration)(CdpFramePostResponseable, error) {
+    requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateCdpFramePostResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(CdpFramePostResponseable), nil
+}
+// ToPostRequestInformation capture a single JPEG frame from a live browser session. Purpose: grab a still image of a running, interactive session for a live-view preview. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `session_id` (required) identifies the live session; `quality` (optional, 1-100, default 60) sets JPEG quality. Request: POST /v1/cdp/frame with a JSON body such as {"session_id": "sess_123", "quality": 60}. Success: 200 with {"format": "jpeg", "data": "<base64-jpeg>", "engine": "chrome", "width": 1280, "height": 720}. Errors: 401 for missing credentials, 403 when live view is not enabled for your plan or access has been revoked, 404 when the session is not found, and 502 if the frame could not be captured. Billing: each capture counts toward your plan's request quota. Limits: one frame per call; poll at a reasonable interval. Access is enforced in four steps: authentication, a revocation check, an entitlement check, and Ownership verification that the session belongs to your account. Data and privacy: this operation reads a transient frame from your own session and returns it in the response; GhostCrawl does not retain the frame or the captured page content. See the Privacy Policy and Cookie Notice for retention details.
 // returns a *RequestInformation when successful
 func (m *CdpFrameRequestBuilder) ToPostRequestInformation(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CdpFrameRequestable, requestConfiguration *CdpFrameRequestBuilderPostRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

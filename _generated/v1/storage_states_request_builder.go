@@ -14,7 +14,7 @@ import (
 type StorageStatesRequestBuilder struct {
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
-// StorageStatesRequestBuilderGetQueryParameters owner-scoped cursor pagination.
+// StorageStatesRequestBuilderGetQueryParameters list storage states with cursor pagination. Purpose: retrieve the saved browser storage states in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page. Request: GET /v1/storage-states?limit=20. Success: 200 with a cursor-paginated page whose items are storage-state metadata objects (id, name, cookie_count, origins_count, blob_bytes, created_at, updated_at). Errors: 401 for missing credentials, 403 if your key lacks read permission, and 404 when a requested storage state does not exist. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns metadata only, the encrypted cookie blob is never included. See the Privacy Policy and Cookie Notice.
 type StorageStatesRequestBuilderGetQueryParameters struct {
     Cursor *string "uriparametername:\"cursor\""
     Limit *int32 "uriparametername:\"limit\""
@@ -65,10 +65,11 @@ func NewStorageStatesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee
 func (m *StorageStatesRequestBuilder) Detach()(*StorageStatesDetachRequestBuilder) {
     return NewStorageStatesDetachRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
-// Get owner-scoped cursor pagination.
-// returns a UntypedNodeable when successful
+// Get list storage states with cursor pagination. Purpose: retrieve the saved browser storage states in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page. Request: GET /v1/storage-states?limit=20. Success: 200 with a cursor-paginated page whose items are storage-state metadata objects (id, name, cookie_count, origins_count, blob_bytes, created_at, updated_at). Errors: 401 for missing credentials, 403 if your key lacks read permission, and 404 when a requested storage state does not exist. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns metadata only, the encrypted cookie blob is never included. See the Privacy Policy and Cookie Notice.
+// Deprecated: This method is obsolete. Use GetAsStorageStatesGetResponse instead.
+// returns a StorageStatesResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *StorageStatesRequestBuilder) Get(ctx context.Context, requestConfiguration *StorageStatesRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *StorageStatesRequestBuilder) Get(ctx context.Context, requestConfiguration *StorageStatesRequestBuilderGetRequestConfiguration)(StorageStatesResponseable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -76,14 +77,34 @@ func (m *StorageStatesRequestBuilder) Get(ctx context.Context, requestConfigurat
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateStorageStatesResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(StorageStatesResponseable), nil
+}
+// GetAsStorageStatesGetResponse list storage states with cursor pagination. Purpose: retrieve the saved browser storage states in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page. Request: GET /v1/storage-states?limit=20. Success: 200 with a cursor-paginated page whose items are storage-state metadata objects (id, name, cookie_count, origins_count, blob_bytes, created_at, updated_at). Errors: 401 for missing credentials, 403 if your key lacks read permission, and 404 when a requested storage state does not exist. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns metadata only, the encrypted cookie blob is never included. See the Privacy Policy and Cookie Notice.
+// returns a StorageStatesGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *StorageStatesRequestBuilder) GetAsStorageStatesGetResponse(ctx context.Context, requestConfiguration *StorageStatesRequestBuilderGetRequestConfiguration)(StorageStatesGetResponseable, error) {
+    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateStorageStatesGetResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(StorageStatesGetResponseable), nil
 }
 // Post snapshot browser storage state from a live session. Captures the current cookies, localStorage, and session storage from the named active profile and saves it encrypted under the given name. Returns storage state metadata on success (credentials are never returned). Storage blobs over 5 MB return storage_state_too_large (400). Pass ``session_id`` to capture from a live cloud session; on a self-hosted deployment ``profile_id`` alone captures from the local active page.
 // returns a UntypedNodeable when successful
@@ -105,7 +126,7 @@ func (m *StorageStatesRequestBuilder) Post(ctx context.Context, body StorageStat
     }
     return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
 }
-// ToGetRequestInformation owner-scoped cursor pagination.
+// ToGetRequestInformation list storage states with cursor pagination. Purpose: retrieve the saved browser storage states in your account, newest first. Authentication: supply your API key as Authorization: Bearer or via the X-Api-Key header. Parameters: `limit` (optional, default 20) sets page size; `cursor` (optional) continues a previous page. Request: GET /v1/storage-states?limit=20. Success: 200 with a cursor-paginated page whose items are storage-state metadata objects (id, name, cookie_count, origins_count, blob_bytes, created_at, updated_at). Errors: 401 for missing credentials, 403 if your key lacks read permission, and 404 when a requested storage state does not exist. Billing: listing is free and counts as a read request. Limits: page size is capped; cursors are opaque. Data and privacy: this read-only operation returns metadata only, the encrypted cookie blob is never included. See the Privacy Policy and Cookie Notice.
 // returns a *RequestInformation when successful
 func (m *StorageStatesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *StorageStatesRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

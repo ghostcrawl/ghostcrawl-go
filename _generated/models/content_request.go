@@ -15,7 +15,7 @@ type ContentRequest struct {
     engine *ContentRequest_engine
     // Content format: rendered post-JS 'html' (default) or 'markdown'.
     format *ContentRequest_format
-    // Bypass geo-coherence: claim identity_country's geo (timezone + geolocation) REGARDLESS of the exit IP. Requires a pinned identity_country + geo_select tier. Default off (geo follows the exit; forcing may create an IP<->timezone mismatch).
+    // Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
     geo_force *bool
     // Re-use a persisted identity.
     identity ContentRequest_ContentRequest_identityable
@@ -25,6 +25,8 @@ type ContentRequest struct {
     identity_spec i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable
     // Browser language tag override (e.g. 'en-US').
     language ContentRequest_ContentRequest_languageable
+    // Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+    max_credits ContentRequest_ContentRequest_max_creditsable
     // Named persistent profile.
     profile ContentRequest_ContentRequest_profileable
     // Override proxy URL for this request.
@@ -263,6 +265,83 @@ func (m *ContentRequest_ContentRequest_language) SetContentRequestLanguageMember
 func (m *ContentRequest_ContentRequest_language) SetString(value *string)() {
     m.string = value
 }
+// ContentRequest_ContentRequest_max_credits composed type wrapper for classes ContentRequest_max_creditsMember1able, float64
+type ContentRequest_ContentRequest_max_credits struct {
+    // Composed type representation for type ContentRequest_max_creditsMember1able
+    contentRequest_max_creditsMember1 ContentRequest_max_creditsMember1able
+    // Composed type representation for type float64
+    double *float64
+}
+// NewContentRequest_ContentRequest_max_credits instantiates a new ContentRequest_ContentRequest_max_credits and sets the default values.
+func NewContentRequest_ContentRequest_max_credits()(*ContentRequest_ContentRequest_max_credits) {
+    m := &ContentRequest_ContentRequest_max_credits{
+    }
+    return m
+}
+// CreateContentRequest_ContentRequest_max_creditsFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateContentRequest_ContentRequest_max_creditsFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+    result := NewContentRequest_ContentRequest_max_credits()
+    if parseNode != nil {
+        if val, err := parseNode.GetFloat64Value(); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            result.SetDouble(val)
+        } else if val, err := parseNode.GetObjectValue(CreateContentRequest_max_creditsMember1FromDiscriminatorValue); val != nil {
+            if err != nil {
+                return nil, err
+            }
+            if cast, ok := val.(ContentRequest_max_creditsMember1able); ok {
+                result.SetContentRequestMaxCreditsMember1(cast)
+            }
+        }
+    }
+    return result, nil
+}
+// GetContentRequestMaxCreditsMember1 gets the ContentRequest_max_creditsMember1 property value. Composed type representation for type ContentRequest_max_creditsMember1able
+// returns a ContentRequest_max_creditsMember1able when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetContentRequestMaxCreditsMember1()(ContentRequest_max_creditsMember1able) {
+    return m.contentRequest_max_creditsMember1
+}
+// GetDouble gets the double property value. Composed type representation for type float64
+// returns a *float64 when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetDouble()(*float64) {
+    return m.double
+}
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
+    return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+}
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *ContentRequest_ContentRequest_max_credits) GetIsComposedType()(bool) {
+    return true
+}
+// Serialize serializes information the current object
+func (m *ContentRequest_ContentRequest_max_credits) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    if m.GetDouble() != nil {
+        err := writer.WriteFloat64Value("", m.GetDouble())
+        if err != nil {
+            return err
+        }
+    } else if m.GetContentRequestMaxCreditsMember1() != nil {
+        err := writer.WriteObjectValue("", m.GetContentRequestMaxCreditsMember1())
+        if err != nil {
+            return err
+        }
+    }
+    return nil
+}
+// SetContentRequestMaxCreditsMember1 sets the ContentRequest_max_creditsMember1 property value. Composed type representation for type ContentRequest_max_creditsMember1able
+func (m *ContentRequest_ContentRequest_max_credits) SetContentRequestMaxCreditsMember1(value ContentRequest_max_creditsMember1able)() {
+    m.contentRequest_max_creditsMember1 = value
+}
+// SetDouble sets the double property value. Composed type representation for type float64
+func (m *ContentRequest_ContentRequest_max_credits) SetDouble(value *float64)() {
+    m.double = value
+}
 // ContentRequest_ContentRequest_profile composed type wrapper for classes ContentRequest_profileMember1able, string
 type ContentRequest_ContentRequest_profile struct {
     // Composed type representation for type ContentRequest_profileMember1able
@@ -438,6 +517,13 @@ type ContentRequest_ContentRequest_languageable interface {
     SetContentRequestLanguageMember1(value ContentRequest_languageMember1able)()
     SetString(value *string)()
 }
+type ContentRequest_ContentRequest_max_creditsable interface {
+    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetContentRequestMaxCreditsMember1()(ContentRequest_max_creditsMember1able)
+    GetDouble()(*float64)
+    SetContentRequestMaxCreditsMember1(value ContentRequest_max_creditsMember1able)()
+    SetDouble(value *float64)()
+}
 type ContentRequest_ContentRequest_profileable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetContentRequestProfileMember1()(ContentRequest_profileMember1able)
@@ -554,6 +640,16 @@ func (m *ContentRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         }
         return nil
     }
+    res["max_credits"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_max_creditsFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetMaxCredits(val.(ContentRequest_ContentRequest_max_creditsable))
+        }
+        return nil
+    }
     res["profile"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetObjectValue(CreateContentRequest_ContentRequest_profileFromDiscriminatorValue)
         if err != nil {
@@ -591,7 +687,7 @@ func (m *ContentRequest) GetFieldDeserializers()(map[string]func(i878a80d2330e89
 func (m *ContentRequest) GetFormat()(*ContentRequest_format) {
     return m.format
 }
-// GetGeoForce gets the geo_force property value. Bypass geo-coherence: claim identity_country's geo (timezone + geolocation) REGARDLESS of the exit IP. Requires a pinned identity_country + geo_select tier. Default off (geo follows the exit; forcing may create an IP<->timezone mismatch).
+// GetGeoForce gets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
 // returns a *bool when successful
 func (m *ContentRequest) GetGeoForce()(*bool) {
     return m.geo_force
@@ -615,6 +711,11 @@ func (m *ContentRequest) GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0
 // returns a ContentRequest_ContentRequest_languageable when successful
 func (m *ContentRequest) GetLanguage()(ContentRequest_ContentRequest_languageable) {
     return m.language
+}
+// GetMaxCredits gets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+// returns a ContentRequest_ContentRequest_max_creditsable when successful
+func (m *ContentRequest) GetMaxCredits()(ContentRequest_ContentRequest_max_creditsable) {
+    return m.max_credits
 }
 // GetProfile gets the profile property value. Named persistent profile.
 // returns a ContentRequest_ContentRequest_profileable when successful
@@ -678,6 +779,12 @@ func (m *ContentRequest) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
         }
     }
     {
+        err := writer.WriteObjectValue("max_credits", m.GetMaxCredits())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteObjectValue("profile", m.GetProfile())
         if err != nil {
             return err
@@ -715,7 +822,7 @@ func (m *ContentRequest) SetEngine(value *ContentRequest_engine)() {
 func (m *ContentRequest) SetFormat(value *ContentRequest_format)() {
     m.format = value
 }
-// SetGeoForce sets the geo_force property value. Bypass geo-coherence: claim identity_country's geo (timezone + geolocation) REGARDLESS of the exit IP. Requires a pinned identity_country + geo_select tier. Default off (geo follows the exit; forcing may create an IP<->timezone mismatch).
+// SetGeoForce sets the geo_force property value. Advanced geo override for entitled accounts. When enabled, uses the pinned `identity_country` timezone and location even if it differs from the exit IP. Ignored when your account is not entitled. Default off, geo follows the exit; use `identity_country` for standard country pinning on plans that include it.
 func (m *ContentRequest) SetGeoForce(value *bool)() {
     m.geo_force = value
 }
@@ -734,6 +841,10 @@ func (m *ContentRequest) SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef
 // SetLanguage sets the language property value. Browser language tag override (e.g. 'en-US').
 func (m *ContentRequest) SetLanguage(value ContentRequest_ContentRequest_languageable)() {
     m.language = value
+}
+// SetMaxCredits sets the max_credits property value. Optional authorized credit cap for this request. If the charge would exceed it, the request is refused with 402 max_credits_exceeded and 0 credits are charged (never a partial debit). Estimate first via POST /v1/credits/estimate.
+func (m *ContentRequest) SetMaxCredits(value ContentRequest_ContentRequest_max_creditsable)() {
+    m.max_credits = value
 }
 // SetProfile sets the profile property value. Named persistent profile.
 func (m *ContentRequest) SetProfile(value ContentRequest_ContentRequest_profileable)() {
@@ -757,6 +868,7 @@ type ContentRequestable interface {
     GetIdentityCountry()(ContentRequest_ContentRequest_identity_countryable)
     GetIdentitySpec()(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)
     GetLanguage()(ContentRequest_ContentRequest_languageable)
+    GetMaxCredits()(ContentRequest_ContentRequest_max_creditsable)
     GetProfile()(ContentRequest_ContentRequest_profileable)
     GetProxy()(ContentRequest_ContentRequest_proxyable)
     GetUrl()(*string)
@@ -767,6 +879,7 @@ type ContentRequestable interface {
     SetIdentityCountry(value ContentRequest_ContentRequest_identity_countryable)()
     SetIdentitySpec(value i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable)()
     SetLanguage(value ContentRequest_ContentRequest_languageable)()
+    SetMaxCredits(value ContentRequest_ContentRequest_max_creditsable)()
     SetProfile(value ContentRequest_ContentRequest_profileable)()
     SetProxy(value ContentRequest_ContentRequest_proxyable)()
     SetUrl(value *string)()

@@ -2,39 +2,40 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 // Response format. 'html' (default): the fully rendered DOM. 'markdown': returns a {markdown, chunks, citations, token_estimate} envelope with prompt-injection-neutralized, token-budgeted output. 'pdf': returns application/pdf bytes. The PDF-capable engine is selected automatically for any requested engine (capability pin).
 type ScrapeRequest_format int
 
 const (
-    HTML_SCRAPEREQUEST_FORMAT ScrapeRequest_format = iota
-    MARKDOWN_SCRAPEREQUEST_FORMAT
-    PDF_SCRAPEREQUEST_FORMAT
+	HTML_SCRAPEREQUEST_FORMAT ScrapeRequest_format = iota
+	MARKDOWN_SCRAPEREQUEST_FORMAT
+	PDF_SCRAPEREQUEST_FORMAT
 )
 
 func (i ScrapeRequest_format) String() string {
-    return []string{"html", "markdown", "pdf"}[i]
+	return []string{"html", "markdown", "pdf"}[i]
 }
 func ParseScrapeRequest_format(v string) (any, error) {
-    result := HTML_SCRAPEREQUEST_FORMAT
-    switch v {
-        case "html":
-            result = HTML_SCRAPEREQUEST_FORMAT
-        case "markdown":
-            result = MARKDOWN_SCRAPEREQUEST_FORMAT
-        case "pdf":
-            result = PDF_SCRAPEREQUEST_FORMAT
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := HTML_SCRAPEREQUEST_FORMAT
+	switch v {
+	case "html":
+		result = HTML_SCRAPEREQUEST_FORMAT
+	case "markdown":
+		result = MARKDOWN_SCRAPEREQUEST_FORMAT
+	case "pdf":
+		result = PDF_SCRAPEREQUEST_FORMAT
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeScrapeRequest_format(values []ScrapeRequest_format) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i ScrapeRequest_format) isMultiValue() bool {
-    return false
+	return false
 }

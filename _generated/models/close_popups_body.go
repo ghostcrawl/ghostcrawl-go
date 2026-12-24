@@ -10,6 +10,10 @@ import (
 type ClosePopupsBody struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
+    // The detect_only property
+    detect_only *bool
+    // The interact property
+    interact *bool
     // The keep_host property
     keep_host ClosePopupsBody_ClosePopupsBody_keep_hostable
     // The profile_id property
@@ -190,6 +194,10 @@ func NewClosePopupsBody()(*ClosePopupsBody) {
     m := &ClosePopupsBody{
     }
     m.SetAdditionalData(make(map[string]any))
+    detect_onlyValue := false
+    m.SetDetectOnly(&detect_onlyValue)
+    interactValue := false
+    m.SetInteract(&interactValue)
     return m
 }
 // CreateClosePopupsBodyFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
@@ -202,10 +210,35 @@ func CreateClosePopupsBodyFromDiscriminatorValue(parseNode i878a80d2330e89d26896
 func (m *ClosePopupsBody) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
+// GetDetectOnly gets the detect_only property value. The detect_only property
+// returns a *bool when successful
+func (m *ClosePopupsBody) GetDetectOnly()(*bool) {
+    return m.detect_only
+}
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
 func (m *ClosePopupsBody) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["detect_only"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetDetectOnly(val)
+        }
+        return nil
+    }
+    res["interact"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetBoolValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetInteract(val)
+        }
+        return nil
+    }
     res["keep_host"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetObjectValue(CreateClosePopupsBody_ClosePopupsBody_keep_hostFromDiscriminatorValue)
         if err != nil {
@@ -238,6 +271,11 @@ func (m *ClosePopupsBody) GetFieldDeserializers()(map[string]func(i878a80d2330e8
     }
     return res
 }
+// GetInteract gets the interact property value. The interact property
+// returns a *bool when successful
+func (m *ClosePopupsBody) GetInteract()(*bool) {
+    return m.interact
+}
 // GetKeepHost gets the keep_host property value. The keep_host property
 // returns a ClosePopupsBody_ClosePopupsBody_keep_hostable when successful
 func (m *ClosePopupsBody) GetKeepHost()(ClosePopupsBody_ClosePopupsBody_keep_hostable) {
@@ -255,6 +293,18 @@ func (m *ClosePopupsBody) GetSessionId()(*string) {
 }
 // Serialize serializes information the current object
 func (m *ClosePopupsBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    {
+        err := writer.WriteBoolValue("detect_only", m.GetDetectOnly())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteBoolValue("interact", m.GetInteract())
+        if err != nil {
+            return err
+        }
+    }
     {
         err := writer.WriteObjectValue("keep_host", m.GetKeepHost())
         if err != nil {
@@ -285,6 +335,14 @@ func (m *ClosePopupsBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0
 func (m *ClosePopupsBody) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
+// SetDetectOnly sets the detect_only property value. The detect_only property
+func (m *ClosePopupsBody) SetDetectOnly(value *bool)() {
+    m.detect_only = value
+}
+// SetInteract sets the interact property value. The interact property
+func (m *ClosePopupsBody) SetInteract(value *bool)() {
+    m.interact = value
+}
 // SetKeepHost sets the keep_host property value. The keep_host property
 func (m *ClosePopupsBody) SetKeepHost(value ClosePopupsBody_ClosePopupsBody_keep_hostable)() {
     m.keep_host = value
@@ -300,9 +358,13 @@ func (m *ClosePopupsBody) SetSessionId(value *string)() {
 type ClosePopupsBodyable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetDetectOnly()(*bool)
+    GetInteract()(*bool)
     GetKeepHost()(ClosePopupsBody_ClosePopupsBody_keep_hostable)
     GetProfileId()(ClosePopupsBody_ClosePopupsBody_profile_idable)
     GetSessionId()(*string)
+    SetDetectOnly(value *bool)()
+    SetInteract(value *bool)()
     SetKeepHost(value ClosePopupsBody_ClosePopupsBody_keep_hostable)()
     SetProfileId(value ClosePopupsBody_ClosePopupsBody_profile_idable)()
     SetSessionId(value *string)()

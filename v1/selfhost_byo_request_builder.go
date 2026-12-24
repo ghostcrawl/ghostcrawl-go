@@ -4,38 +4,43 @@
 package v1
 
 import (
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // SelfhostByoRequestBuilder builds and executes requests for operations under \v1\selfhost\byo
 type SelfhostByoRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // Behavior the behavior property
 // returns a *SelfhostByoBehaviorRequestBuilder when successful
-func (m *SelfhostByoRequestBuilder) Behavior()(*SelfhostByoBehaviorRequestBuilder) {
-    return NewSelfhostByoBehaviorRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *SelfhostByoRequestBuilder) Behavior() *SelfhostByoBehaviorRequestBuilder {
+	return NewSelfhostByoBehaviorRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // NewSelfhostByoRequestBuilderInternal instantiates a new SelfhostByoRequestBuilder and sets the default values.
-func NewSelfhostByoRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*SelfhostByoRequestBuilder) {
-    m := &SelfhostByoRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/selfhost/byo", pathParameters),
-    }
-    return m
+func NewSelfhostByoRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SelfhostByoRequestBuilder {
+	m := &SelfhostByoRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/selfhost/byo", pathParameters),
+	}
+	return m
 }
+
 // NewSelfhostByoRequestBuilder instantiates a new SelfhostByoRequestBuilder and sets the default values.
-func NewSelfhostByoRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*SelfhostByoRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewSelfhostByoRequestBuilderInternal(urlParams, requestAdapter)
+func NewSelfhostByoRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *SelfhostByoRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewSelfhostByoRequestBuilderInternal(urlParams, requestAdapter)
 }
+
 // Identity the identity property
 // returns a *SelfhostByoIdentityRequestBuilder when successful
-func (m *SelfhostByoRequestBuilder) Identity()(*SelfhostByoIdentityRequestBuilder) {
-    return NewSelfhostByoIdentityRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *SelfhostByoRequestBuilder) Identity() *SelfhostByoIdentityRequestBuilder {
+	return NewSelfhostByoIdentityRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Proxy the proxy property
 // returns a *SelfhostByoProxyRequestBuilder when successful
-func (m *SelfhostByoRequestBuilder) Proxy()(*SelfhostByoProxyRequestBuilder) {
-    return NewSelfhostByoProxyRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *SelfhostByoRequestBuilder) Proxy() *SelfhostByoProxyRequestBuilder {
+	return NewSelfhostByoProxyRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }

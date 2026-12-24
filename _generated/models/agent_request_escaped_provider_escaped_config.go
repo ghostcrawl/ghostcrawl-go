@@ -38,10 +38,10 @@ func (m *AgentRequest_provider_config) GetBaseUrl()(*string) {
     return m.base_url
 }
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
 func (m *AgentRequest_provider_config) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["api_key"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error { // pragma: allowlist secret
+    res["api_key"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
             return err
@@ -102,7 +102,7 @@ func (m *AgentRequest_provider_config) Serialize(writer i878a80d2330e89d26896388
 }
 // SetApiKey sets the api_key property value. Your model-provider API key for this request.
 func (m *AgentRequest_provider_config) SetApiKey(value *string)() {
-    m.api_key = value // pragma: allowlist secret
+    m.api_key = value
 }
 // SetBaseUrl sets the base_url property value. OpenAI-compatible chat completions base URL.
 func (m *AgentRequest_provider_config) SetBaseUrl(value *string)() {

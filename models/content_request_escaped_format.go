@@ -2,36 +2,37 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 // Content format: rendered post-JS 'html' (default) or 'markdown'.
 type ContentRequest_format int
 
 const (
-    HTML_CONTENTREQUEST_FORMAT ContentRequest_format = iota
-    MARKDOWN_CONTENTREQUEST_FORMAT
+	HTML_CONTENTREQUEST_FORMAT ContentRequest_format = iota
+	MARKDOWN_CONTENTREQUEST_FORMAT
 )
 
 func (i ContentRequest_format) String() string {
-    return []string{"html", "markdown"}[i]
+	return []string{"html", "markdown"}[i]
 }
 func ParseContentRequest_format(v string) (any, error) {
-    result := HTML_CONTENTREQUEST_FORMAT
-    switch v {
-        case "html":
-            result = HTML_CONTENTREQUEST_FORMAT
-        case "markdown":
-            result = MARKDOWN_CONTENTREQUEST_FORMAT
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := HTML_CONTENTREQUEST_FORMAT
+	switch v {
+	case "html":
+		result = HTML_CONTENTREQUEST_FORMAT
+	case "markdown":
+		result = MARKDOWN_CONTENTREQUEST_FORMAT
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeContentRequest_format(values []ContentRequest_format) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i ContentRequest_format) isMultiValue() bool {
-    return false
+	return false
 }

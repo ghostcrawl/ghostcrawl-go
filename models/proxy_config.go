@@ -4,148 +4,160 @@
 package models
 
 import (
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 type ProxyConfig struct {
-    // The bypass property
-    bypass *string
-    // The password property
-    password *string
-    // Proxy URL with scheme and host:port.
-    server *string
-    // The username property
-    username *string
+	// The bypass property
+	bypass *string
+	// The password property
+	password *string
+	// Proxy URL with scheme and host:port.
+	server *string
+	// The username property
+	username *string
 }
+
 // NewProxyConfig instantiates a new ProxyConfig and sets the default values.
-func NewProxyConfig()(*ProxyConfig) {
-    m := &ProxyConfig{
-    }
-    return m
+func NewProxyConfig() *ProxyConfig {
+	m := &ProxyConfig{}
+	return m
 }
+
 // CreateProxyConfigFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateProxyConfigFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewProxyConfig(), nil
+func CreateProxyConfigFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewProxyConfig(), nil
 }
+
 // GetBypass gets the bypass property value. The bypass property
 // returns a *string when successful
-func (m *ProxyConfig) GetBypass()(*string) {
-    return m.bypass
+func (m *ProxyConfig) GetBypass() *string {
+	return m.bypass
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *ProxyConfig) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["bypass"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetBypass(val)
-        }
-        return nil
-    }
-    res["password"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetPassword(val)
-        }
-        return nil
-    }
-    res["server"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetServer(val)
-        }
-        return nil
-    }
-    res["username"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetUsername(val)
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *ProxyConfig) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["bypass"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetBypass(val)
+		}
+		return nil
+	}
+	res["password"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPassword(val)
+		}
+		return nil
+	}
+	res["server"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetServer(val)
+		}
+		return nil
+	}
+	res["username"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUsername(val)
+		}
+		return nil
+	}
+	return res
 }
+
 // GetPassword gets the password property value. The password property
 // returns a *string when successful
-func (m *ProxyConfig) GetPassword()(*string) {
-    return m.password
+func (m *ProxyConfig) GetPassword() *string {
+	return m.password
 }
+
 // GetServer gets the server property value. Proxy URL with scheme and host:port.
 // returns a *string when successful
-func (m *ProxyConfig) GetServer()(*string) {
-    return m.server
+func (m *ProxyConfig) GetServer() *string {
+	return m.server
 }
+
 // GetUsername gets the username property value. The username property
 // returns a *string when successful
-func (m *ProxyConfig) GetUsername()(*string) {
-    return m.username
+func (m *ProxyConfig) GetUsername() *string {
+	return m.username
 }
+
 // Serialize serializes information the current object
-func (m *ProxyConfig) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    {
-        err := writer.WriteStringValue("bypass", m.GetBypass())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("password", m.GetPassword())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("server", m.GetServer())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("username", m.GetUsername())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *ProxyConfig) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("bypass", m.GetBypass())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("password", m.GetPassword())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("server", m.GetServer())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("username", m.GetUsername())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetBypass sets the bypass property value. The bypass property
-func (m *ProxyConfig) SetBypass(value *string)() {
-    m.bypass = value
+func (m *ProxyConfig) SetBypass(value *string) {
+	m.bypass = value
 }
+
 // SetPassword sets the password property value. The password property
-func (m *ProxyConfig) SetPassword(value *string)() {
-    m.password = value
+func (m *ProxyConfig) SetPassword(value *string) {
+	m.password = value
 }
+
 // SetServer sets the server property value. Proxy URL with scheme and host:port.
-func (m *ProxyConfig) SetServer(value *string)() {
-    m.server = value
+func (m *ProxyConfig) SetServer(value *string) {
+	m.server = value
 }
+
 // SetUsername sets the username property value. The username property
-func (m *ProxyConfig) SetUsername(value *string)() {
-    m.username = value
+func (m *ProxyConfig) SetUsername(value *string) {
+	m.username = value
 }
+
 type ProxyConfigable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetBypass()(*string)
-    GetPassword()(*string)
-    GetServer()(*string)
-    GetUsername()(*string)
-    SetBypass(value *string)()
-    SetPassword(value *string)()
-    SetServer(value *string)()
-    SetUsername(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetBypass() *string
+	GetPassword() *string
+	GetServer() *string
+	GetUsername() *string
+	SetBypass(value *string)
+	SetPassword(value *string)
+	SetServer(value *string)
+	SetUsername(value *string)
 }

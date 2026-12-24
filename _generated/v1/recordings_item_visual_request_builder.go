@@ -6,7 +6,6 @@ package v1
 import (
     "context"
     i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
     ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
 )
 
@@ -40,9 +39,10 @@ func (m *RecordingsItemVisualRequestBuilder) Frames()(*RecordingsItemVisualFrame
     return NewRecordingsItemVisualFramesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 // Get get the HLS-style manifest pointer for a visual recording. Returns 200 {manifest_url, frame_count, status, engine} or 404 for
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use GetAsVisualGetResponse instead.
+// returns a RecordingsItemVisualResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *RecordingsItemVisualRequestBuilder) Get(ctx context.Context, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
+func (m *RecordingsItemVisualRequestBuilder) Get(ctx context.Context, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration)(RecordingsItemVisualResponseable, error) {
     requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
     if err != nil {
         return nil, err
@@ -50,14 +50,34 @@ func (m *RecordingsItemVisualRequestBuilder) Get(ctx context.Context, requestCon
     errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
         "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
     }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualResponseFromDiscriminatorValue, errorMapping)
     if err != nil {
         return nil, err
     }
     if res == nil {
         return nil, nil
     }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+    return res.(RecordingsItemVisualResponseable), nil
+}
+// GetAsVisualGetResponse get the HLS-style manifest pointer for a visual recording. Returns 200 {manifest_url, frame_count, status, engine} or 404 for
+// returns a RecordingsItemVisualGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *RecordingsItemVisualRequestBuilder) GetAsVisualGetResponse(ctx context.Context, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration)(RecordingsItemVisualGetResponseable, error) {
+    requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration);
+    if err != nil {
+        return nil, err
+    }
+    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
+        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+    }
+    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualGetResponseFromDiscriminatorValue, errorMapping)
+    if err != nil {
+        return nil, err
+    }
+    if res == nil {
+        return nil, nil
+    }
+    return res.(RecordingsItemVisualGetResponseable), nil
 }
 // Start the start property
 // returns a *RecordingsItemVisualStartRequestBuilder when successful

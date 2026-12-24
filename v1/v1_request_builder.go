@@ -4,138 +4,205 @@
 package v1
 
 import (
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // V1RequestBuilder builds and executes requests for operations under \v1
 type V1RequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // Agent the agent property
 // returns a *AgentRequestBuilder when successful
-func (m *V1RequestBuilder) Agent()(*AgentRequestBuilder) {
-    return NewAgentRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Agent() *AgentRequestBuilder {
+	return NewAgentRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// Auth the auth property
+// returns a *AuthRequestBuilder when successful
+func (m *V1RequestBuilder) Auth() *AuthRequestBuilder {
+	return NewAuthRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Billing the billing property
+// returns a *BillingRequestBuilder when successful
+func (m *V1RequestBuilder) Billing() *BillingRequestBuilder {
+	return NewBillingRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Cdp the cdp property
 // returns a *CdpRequestBuilder when successful
-func (m *V1RequestBuilder) Cdp()(*CdpRequestBuilder) {
-    return NewCdpRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Cdp() *CdpRequestBuilder {
+	return NewCdpRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // NewV1RequestBuilderInternal instantiates a new V1RequestBuilder and sets the default values.
-func NewV1RequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*V1RequestBuilder) {
-    m := &V1RequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1", pathParameters),
-    }
-    return m
+func NewV1RequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *V1RequestBuilder {
+	m := &V1RequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1", pathParameters),
+	}
+	return m
 }
+
 // NewV1RequestBuilder instantiates a new V1RequestBuilder and sets the default values.
-func NewV1RequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*V1RequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewV1RequestBuilderInternal(urlParams, requestAdapter)
+func NewV1RequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *V1RequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewV1RequestBuilderInternal(urlParams, requestAdapter)
 }
+
 // Content the content property
 // returns a *ContentRequestBuilder when successful
-func (m *V1RequestBuilder) Content()(*ContentRequestBuilder) {
-    return NewContentRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Content() *ContentRequestBuilder {
+	return NewContentRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Crawl the crawl property
 // returns a *CrawlRequestBuilder when successful
-func (m *V1RequestBuilder) Crawl()(*CrawlRequestBuilder) {
-    return NewCrawlRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Crawl() *CrawlRequestBuilder {
+	return NewCrawlRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // CrawlRuns the crawlRuns property
 // returns a *CrawlRunsRequestBuilder when successful
-func (m *V1RequestBuilder) CrawlRuns()(*CrawlRunsRequestBuilder) {
-    return NewCrawlRunsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) CrawlRuns() *CrawlRunsRequestBuilder {
+	return NewCrawlRunsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// Credits the credits property
+// returns a *CreditsRequestBuilder when successful
+func (m *V1RequestBuilder) Credits() *CreditsRequestBuilder {
+	return NewCreditsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Datasets the datasets property
 // returns a *DatasetsRequestBuilder when successful
-func (m *V1RequestBuilder) Datasets()(*DatasetsRequestBuilder) {
-    return NewDatasetsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Datasets() *DatasetsRequestBuilder {
+	return NewDatasetsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Downloads the downloads property
 // returns a *DownloadsRequestBuilder when successful
-func (m *V1RequestBuilder) Downloads()(*DownloadsRequestBuilder) {
-    return NewDownloadsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Downloads() *DownloadsRequestBuilder {
+	return NewDownloadsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Extract the extract property
 // returns a *ExtractRequestBuilder when successful
-func (m *V1RequestBuilder) Extract()(*ExtractRequestBuilder) {
-    return NewExtractRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Extract() *ExtractRequestBuilder {
+	return NewExtractRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// Keys the keys property
+// returns a *KeysRequestBuilder when successful
+func (m *V1RequestBuilder) Keys() *KeysRequestBuilder {
+	return NewKeysRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Kv the kv property
 // returns a *KvRequestBuilder when successful
-func (m *V1RequestBuilder) Kv()(*KvRequestBuilder) {
-    return NewKvRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Kv() *KvRequestBuilder {
+	return NewKvRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // MapEscaped the map property
 // returns a *MapRequestBuilder when successful
-func (m *V1RequestBuilder) MapEscaped()(*MapRequestBuilder) {
-    return NewMapRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) MapEscaped() *MapRequestBuilder {
+	return NewMapRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// Me the me property
+// returns a *MeRequestBuilder when successful
+func (m *V1RequestBuilder) Me() *MeRequestBuilder {
+	return NewMeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Newsletter the newsletter property
+// returns a *NewsletterRequestBuilder when successful
+func (m *V1RequestBuilder) Newsletter() *NewsletterRequestBuilder {
+	return NewNewsletterRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Page the page property
 // returns a *PageRequestBuilder when successful
-func (m *V1RequestBuilder) Page()(*PageRequestBuilder) {
-    return NewPageRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Page() *PageRequestBuilder {
+	return NewPageRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Pdf the pdf property
 // returns a *PdfRequestBuilder when successful
-func (m *V1RequestBuilder) Pdf()(*PdfRequestBuilder) {
-    return NewPdfRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Pdf() *PdfRequestBuilder {
+	return NewPdfRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Profiles the profiles property
 // returns a *ProfilesRequestBuilder when successful
-func (m *V1RequestBuilder) Profiles()(*ProfilesRequestBuilder) {
-    return NewProfilesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Profiles() *ProfilesRequestBuilder {
+	return NewProfilesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
+// Realtime the realtime property
+// returns a *RealtimeRequestBuilder when successful
+func (m *V1RequestBuilder) Realtime() *RealtimeRequestBuilder {
+	return NewRealtimeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Recordings the recordings property
 // returns a *RecordingsRequestBuilder when successful
-func (m *V1RequestBuilder) Recordings()(*RecordingsRequestBuilder) {
-    return NewRecordingsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Recordings() *RecordingsRequestBuilder {
+	return NewRecordingsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Schedules the schedules property
 // returns a *SchedulesRequestBuilder when successful
-func (m *V1RequestBuilder) Schedules()(*SchedulesRequestBuilder) {
-    return NewSchedulesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Schedules() *SchedulesRequestBuilder {
+	return NewSchedulesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Scrape the scrape property
 // returns a *ScrapeRequestBuilder when successful
-func (m *V1RequestBuilder) Scrape()(*ScrapeRequestBuilder) {
-    return NewScrapeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Scrape() *ScrapeRequestBuilder {
+	return NewScrapeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Screenshot the screenshot property
 // returns a *ScreenshotRequestBuilder when successful
-func (m *V1RequestBuilder) Screenshot()(*ScreenshotRequestBuilder) {
-    return NewScreenshotRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Screenshot() *ScreenshotRequestBuilder {
+	return NewScreenshotRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // ScreenshotBlobs the screenshotBlobs property
 // returns a *ScreenshotBlobsRequestBuilder when successful
-func (m *V1RequestBuilder) ScreenshotBlobs()(*ScreenshotBlobsRequestBuilder) {
-    return NewScreenshotBlobsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) ScreenshotBlobs() *ScreenshotBlobsRequestBuilder {
+	return NewScreenshotBlobsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Search the search property
 // returns a *SearchRequestBuilder when successful
-func (m *V1RequestBuilder) Search()(*SearchRequestBuilder) {
-    return NewSearchRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Search() *SearchRequestBuilder {
+	return NewSearchRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Selfhost the selfhost property
 // returns a *SelfhostRequestBuilder when successful
-func (m *V1RequestBuilder) Selfhost()(*SelfhostRequestBuilder) {
-    return NewSelfhostRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Selfhost() *SelfhostRequestBuilder {
+	return NewSelfhostRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Sessions the sessions property
 // returns a *SessionsRequestBuilder when successful
-func (m *V1RequestBuilder) Sessions()(*SessionsRequestBuilder) {
-    return NewSessionsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Sessions() *SessionsRequestBuilder {
+	return NewSessionsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // StorageStates the storageStates property
 // returns a *StorageStatesRequestBuilder when successful
-func (m *V1RequestBuilder) StorageStates()(*StorageStatesRequestBuilder) {
-    return NewStorageStatesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) StorageStates() *StorageStatesRequestBuilder {
+	return NewStorageStatesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Webhooks the webhooks property
 // returns a *WebhooksRequestBuilder when successful
-func (m *V1RequestBuilder) Webhooks()(*WebhooksRequestBuilder) {
-    return NewWebhooksRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *V1RequestBuilder) Webhooks() *WebhooksRequestBuilder {
+	return NewWebhooksRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }

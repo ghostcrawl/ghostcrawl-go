@@ -4,196 +4,337 @@
 package models
 
 import (
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
 )
 
 type UploadBody struct {
-    // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additionalData map[string]any
-    // The content_base64 property
-    content_base64 *string
-    // The filename property
-    filename *string
-    // The mime property
-    mime *string
-    // The profile_id property
-    profile_id *string
-    // The selector property
-    selector *string
+	// Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+	additionalData map[string]any
+	// The content_base64 property
+	content_base64 *string
+	// The filename property
+	filename *string
+	// The mime property
+	mime *string
+	// The profile_id property
+	profile_id UploadBody_UploadBody_profile_idable
+	// The selector property
+	selector *string
+	// The session_id property
+	session_id *string
 }
+
+// UploadBody_UploadBody_profile_id composed type wrapper for classes string, UploadBody_profile_idMember1able
+type UploadBody_UploadBody_profile_id struct {
+	// Composed type representation for type string
+	string *string
+	// Composed type representation for type UploadBody_profile_idMember1able
+	uploadBody_profile_idMember1 UploadBody_profile_idMember1able
+}
+
+// NewUploadBody_UploadBody_profile_id instantiates a new UploadBody_UploadBody_profile_id and sets the default values.
+func NewUploadBody_UploadBody_profile_id() *UploadBody_UploadBody_profile_id {
+	m := &UploadBody_UploadBody_profile_id{}
+	return m
+}
+
+// CreateUploadBody_UploadBody_profile_idFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
+// returns a Parsable when successful
+func CreateUploadBody_UploadBody_profile_idFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	result := NewUploadBody_UploadBody_profile_id()
+	if parseNode != nil {
+		if val, err := parseNode.GetStringValue(); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			result.SetString(val)
+		} else if val, err := parseNode.GetObjectValue(CreateUploadBody_profile_idMember1FromDiscriminatorValue); val != nil {
+			if err != nil {
+				return nil, err
+			}
+			if cast, ok := val.(UploadBody_profile_idMember1able); ok {
+				result.SetUploadBodyProfileIdMember1(cast)
+			}
+		}
+	}
+	return result, nil
+}
+
+// GetFieldDeserializers the deserialization information for the current model
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *UploadBody_UploadBody_profile_id) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	return make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+}
+
+// GetIsComposedType determines if the current object is a wrapper around a composed type
+// returns a bool when successful
+func (m *UploadBody_UploadBody_profile_id) GetIsComposedType() bool {
+	return true
+}
+
+// GetString gets the string property value. Composed type representation for type string
+// returns a *string when successful
+func (m *UploadBody_UploadBody_profile_id) GetString() *string {
+	return m.string
+}
+
+// GetUploadBodyProfileIdMember1 gets the UploadBody_profile_idMember1 property value. Composed type representation for type UploadBody_profile_idMember1able
+// returns a UploadBody_profile_idMember1able when successful
+func (m *UploadBody_UploadBody_profile_id) GetUploadBodyProfileIdMember1() UploadBody_profile_idMember1able {
+	return m.uploadBody_profile_idMember1
+}
+
+// Serialize serializes information the current object
+func (m *UploadBody_UploadBody_profile_id) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	if m.GetString() != nil {
+		err := writer.WriteStringValue("", m.GetString())
+		if err != nil {
+			return err
+		}
+	} else if m.GetUploadBodyProfileIdMember1() != nil {
+		err := writer.WriteObjectValue("", m.GetUploadBodyProfileIdMember1())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// SetString sets the string property value. Composed type representation for type string
+func (m *UploadBody_UploadBody_profile_id) SetString(value *string) {
+	m.string = value
+}
+
+// SetUploadBodyProfileIdMember1 sets the UploadBody_profile_idMember1 property value. Composed type representation for type UploadBody_profile_idMember1able
+func (m *UploadBody_UploadBody_profile_id) SetUploadBodyProfileIdMember1(value UploadBody_profile_idMember1able) {
+	m.uploadBody_profile_idMember1 = value
+}
+
+type UploadBody_UploadBody_profile_idable interface {
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetString() *string
+	GetUploadBodyProfileIdMember1() UploadBody_profile_idMember1able
+	SetString(value *string)
+	SetUploadBodyProfileIdMember1(value UploadBody_profile_idMember1able)
+}
+
 // NewUploadBody instantiates a new UploadBody and sets the default values.
-func NewUploadBody()(*UploadBody) {
-    m := &UploadBody{
-    }
-    m.SetAdditionalData(make(map[string]any))
-    return m
+func NewUploadBody() *UploadBody {
+	m := &UploadBody{}
+	m.SetAdditionalData(make(map[string]any))
+	return m
 }
+
 // CreateUploadBodyFromDiscriminatorValue creates a new instance of the appropriate class based on discriminator value
 // returns a Parsable when successful
-func CreateUploadBodyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
-    return NewUploadBody(), nil
+func CreateUploadBodyFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
+	return NewUploadBody(), nil
 }
+
 // GetAdditionalData gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
 // returns a map[string]any when successful
-func (m *UploadBody) GetAdditionalData()(map[string]any) {
-    return m.additionalData
+func (m *UploadBody) GetAdditionalData() map[string]any {
+	return m.additionalData
 }
+
 // GetContentBase64 gets the content_base64 property value. The content_base64 property
 // returns a *string when successful
-func (m *UploadBody) GetContentBase64()(*string) {
-    return m.content_base64
+func (m *UploadBody) GetContentBase64() *string {
+	return m.content_base64
 }
+
 // GetFieldDeserializers the deserialization information for the current model
-// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
-func (m *UploadBody) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
-    res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
-    res["content_base64"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetContentBase64(val)
-        }
-        return nil
-    }
-    res["filename"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetFilename(val)
-        }
-        return nil
-    }
-    res["mime"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetMime(val)
-        }
-        return nil
-    }
-    res["profile_id"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetProfileId(val)
-        }
-        return nil
-    }
-    res["selector"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetStringValue()
-        if err != nil {
-            return err
-        }
-        if val != nil {
-            m.SetSelector(val)
-        }
-        return nil
-    }
-    return res
+// returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91. ParseNode)(error) when successful
+func (m *UploadBody) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["content_base64"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetContentBase64(val)
+		}
+		return nil
+	}
+	res["filename"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFilename(val)
+		}
+		return nil
+	}
+	res["mime"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMime(val)
+		}
+		return nil
+	}
+	res["profile_id"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateUploadBody_UploadBody_profile_idFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetProfileId(val.(UploadBody_UploadBody_profile_idable))
+		}
+		return nil
+	}
+	res["selector"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSelector(val)
+		}
+		return nil
+	}
+	res["session_id"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetSessionId(val)
+		}
+		return nil
+	}
+	return res
 }
+
 // GetFilename gets the filename property value. The filename property
 // returns a *string when successful
-func (m *UploadBody) GetFilename()(*string) {
-    return m.filename
+func (m *UploadBody) GetFilename() *string {
+	return m.filename
 }
+
 // GetMime gets the mime property value. The mime property
 // returns a *string when successful
-func (m *UploadBody) GetMime()(*string) {
-    return m.mime
+func (m *UploadBody) GetMime() *string {
+	return m.mime
 }
+
 // GetProfileId gets the profile_id property value. The profile_id property
-// returns a *string when successful
-func (m *UploadBody) GetProfileId()(*string) {
-    return m.profile_id
+// returns a UploadBody_UploadBody_profile_idable when successful
+func (m *UploadBody) GetProfileId() UploadBody_UploadBody_profile_idable {
+	return m.profile_id
 }
+
 // GetSelector gets the selector property value. The selector property
 // returns a *string when successful
-func (m *UploadBody) GetSelector()(*string) {
-    return m.selector
+func (m *UploadBody) GetSelector() *string {
+	return m.selector
 }
+
+// GetSessionId gets the session_id property value. The session_id property
+// returns a *string when successful
+func (m *UploadBody) GetSessionId() *string {
+	return m.session_id
+}
+
 // Serialize serializes information the current object
-func (m *UploadBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
-    {
-        err := writer.WriteStringValue("content_base64", m.GetContentBase64())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("filename", m.GetFilename())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("mime", m.GetMime())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("profile_id", m.GetProfileId())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteStringValue("selector", m.GetSelector())
-        if err != nil {
-            return err
-        }
-    }
-    {
-        err := writer.WriteAdditionalData(m.GetAdditionalData())
-        if err != nil {
-            return err
-        }
-    }
-    return nil
+func (m *UploadBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
+	{
+		err := writer.WriteStringValue("content_base64", m.GetContentBase64())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("filename", m.GetFilename())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("mime", m.GetMime())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("profile_id", m.GetProfileId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("selector", m.GetSelector())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteStringValue("session_id", m.GetSessionId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteAdditionalData(m.GetAdditionalData())
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
+
 // SetAdditionalData sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-func (m *UploadBody) SetAdditionalData(value map[string]any)() {
-    m.additionalData = value
+func (m *UploadBody) SetAdditionalData(value map[string]any) {
+	m.additionalData = value
 }
+
 // SetContentBase64 sets the content_base64 property value. The content_base64 property
-func (m *UploadBody) SetContentBase64(value *string)() {
-    m.content_base64 = value
+func (m *UploadBody) SetContentBase64(value *string) {
+	m.content_base64 = value
 }
+
 // SetFilename sets the filename property value. The filename property
-func (m *UploadBody) SetFilename(value *string)() {
-    m.filename = value
+func (m *UploadBody) SetFilename(value *string) {
+	m.filename = value
 }
+
 // SetMime sets the mime property value. The mime property
-func (m *UploadBody) SetMime(value *string)() {
-    m.mime = value
+func (m *UploadBody) SetMime(value *string) {
+	m.mime = value
 }
+
 // SetProfileId sets the profile_id property value. The profile_id property
-func (m *UploadBody) SetProfileId(value *string)() {
-    m.profile_id = value
+func (m *UploadBody) SetProfileId(value UploadBody_UploadBody_profile_idable) {
+	m.profile_id = value
 }
+
 // SetSelector sets the selector property value. The selector property
-func (m *UploadBody) SetSelector(value *string)() {
-    m.selector = value
+func (m *UploadBody) SetSelector(value *string) {
+	m.selector = value
 }
+
+// SetSessionId sets the session_id property value. The session_id property
+func (m *UploadBody) SetSessionId(value *string) {
+	m.session_id = value
+}
+
 type UploadBodyable interface {
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetContentBase64()(*string)
-    GetFilename()(*string)
-    GetMime()(*string)
-    GetProfileId()(*string)
-    GetSelector()(*string)
-    SetContentBase64(value *string)()
-    SetFilename(value *string)()
-    SetMime(value *string)()
-    SetProfileId(value *string)()
-    SetSelector(value *string)()
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
+	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetContentBase64() *string
+	GetFilename() *string
+	GetMime() *string
+	GetProfileId() UploadBody_UploadBody_profile_idable
+	GetSelector() *string
+	GetSessionId() *string
+	SetContentBase64(value *string)
+	SetFilename(value *string)
+	SetMime(value *string)
+	SetProfileId(value UploadBody_UploadBody_profile_idable)
+	SetSelector(value *string)
+	SetSessionId(value *string)
 }

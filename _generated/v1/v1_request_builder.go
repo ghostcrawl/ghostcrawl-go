@@ -16,6 +16,16 @@ type V1RequestBuilder struct {
 func (m *V1RequestBuilder) Agent()(*AgentRequestBuilder) {
     return NewAgentRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+// Auth the auth property
+// returns a *AuthRequestBuilder when successful
+func (m *V1RequestBuilder) Auth()(*AuthRequestBuilder) {
+    return NewAuthRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Billing the billing property
+// returns a *BillingRequestBuilder when successful
+func (m *V1RequestBuilder) Billing()(*BillingRequestBuilder) {
+    return NewBillingRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
 // Cdp the cdp property
 // returns a *CdpRequestBuilder when successful
 func (m *V1RequestBuilder) Cdp()(*CdpRequestBuilder) {
@@ -49,6 +59,11 @@ func (m *V1RequestBuilder) Crawl()(*CrawlRequestBuilder) {
 func (m *V1RequestBuilder) CrawlRuns()(*CrawlRunsRequestBuilder) {
     return NewCrawlRunsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+// Credits the credits property
+// returns a *CreditsRequestBuilder when successful
+func (m *V1RequestBuilder) Credits()(*CreditsRequestBuilder) {
+    return NewCreditsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
 // Datasets the datasets property
 // returns a *DatasetsRequestBuilder when successful
 func (m *V1RequestBuilder) Datasets()(*DatasetsRequestBuilder) {
@@ -64,6 +79,11 @@ func (m *V1RequestBuilder) Downloads()(*DownloadsRequestBuilder) {
 func (m *V1RequestBuilder) Extract()(*ExtractRequestBuilder) {
     return NewExtractRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+// Keys the keys property
+// returns a *KeysRequestBuilder when successful
+func (m *V1RequestBuilder) Keys()(*KeysRequestBuilder) {
+    return NewKeysRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
 // Kv the kv property
 // returns a *KvRequestBuilder when successful
 func (m *V1RequestBuilder) Kv()(*KvRequestBuilder) {
@@ -73,6 +93,16 @@ func (m *V1RequestBuilder) Kv()(*KvRequestBuilder) {
 // returns a *MapRequestBuilder when successful
 func (m *V1RequestBuilder) MapEscaped()(*MapRequestBuilder) {
     return NewMapRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Me the me property
+// returns a *MeRequestBuilder when successful
+func (m *V1RequestBuilder) Me()(*MeRequestBuilder) {
+    return NewMeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Newsletter the newsletter property
+// returns a *NewsletterRequestBuilder when successful
+func (m *V1RequestBuilder) Newsletter()(*NewsletterRequestBuilder) {
+    return NewNewsletterRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 // Page the page property
 // returns a *PageRequestBuilder when successful
@@ -88,6 +118,11 @@ func (m *V1RequestBuilder) Pdf()(*PdfRequestBuilder) {
 // returns a *ProfilesRequestBuilder when successful
 func (m *V1RequestBuilder) Profiles()(*ProfilesRequestBuilder) {
     return NewProfilesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Realtime the realtime property
+// returns a *RealtimeRequestBuilder when successful
+func (m *V1RequestBuilder) Realtime()(*RealtimeRequestBuilder) {
+    return NewRealtimeRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 // Recordings the recordings property
 // returns a *RecordingsRequestBuilder when successful

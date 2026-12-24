@@ -2,35 +2,36 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 type AgentRequest_mode int
 
 const (
-    SYNC_AGENTREQUEST_MODE AgentRequest_mode = iota
-    ASYNC_AGENTREQUEST_MODE
+	SYNC_AGENTREQUEST_MODE AgentRequest_mode = iota
+	ASYNC_AGENTREQUEST_MODE
 )
 
 func (i AgentRequest_mode) String() string {
-    return []string{"sync", "async"}[i]
+	return []string{"sync", "async"}[i]
 }
 func ParseAgentRequest_mode(v string) (any, error) {
-    result := SYNC_AGENTREQUEST_MODE
-    switch v {
-        case "sync":
-            result = SYNC_AGENTREQUEST_MODE
-        case "async":
-            result = ASYNC_AGENTREQUEST_MODE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := SYNC_AGENTREQUEST_MODE
+	switch v {
+	case "sync":
+		result = SYNC_AGENTREQUEST_MODE
+	case "async":
+		result = ASYNC_AGENTREQUEST_MODE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeAgentRequest_mode(values []AgentRequest_mode) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i AgentRequest_mode) isMultiValue() bool {
-    return false
+	return false
 }

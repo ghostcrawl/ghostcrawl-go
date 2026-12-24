@@ -2,39 +2,40 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
+
 // Routing mode. auto (default) = we pick the cheapest network that succeeds and automatically escalate on a block. standard = normal targets only. premium = always use our premium network. Most callers should leave this at auto.
 type DeepCrawlBody_routing_mode int
 
 const (
-    AUTO_DEEPCRAWLBODY_ROUTING_MODE DeepCrawlBody_routing_mode = iota
-    STANDARD_DEEPCRAWLBODY_ROUTING_MODE
-    PREMIUM_DEEPCRAWLBODY_ROUTING_MODE
+	AUTO_DEEPCRAWLBODY_ROUTING_MODE DeepCrawlBody_routing_mode = iota
+	STANDARD_DEEPCRAWLBODY_ROUTING_MODE
+	PREMIUM_DEEPCRAWLBODY_ROUTING_MODE
 )
 
 func (i DeepCrawlBody_routing_mode) String() string {
-    return []string{"auto", "standard", "premium"}[i]
+	return []string{"auto", "standard", "premium"}[i]
 }
 func ParseDeepCrawlBody_routing_mode(v string) (any, error) {
-    result := AUTO_DEEPCRAWLBODY_ROUTING_MODE
-    switch v {
-        case "auto":
-            result = AUTO_DEEPCRAWLBODY_ROUTING_MODE
-        case "standard":
-            result = STANDARD_DEEPCRAWLBODY_ROUTING_MODE
-        case "premium":
-            result = PREMIUM_DEEPCRAWLBODY_ROUTING_MODE
-        default:
-            return nil, nil
-    }
-    return &result, nil
+	result := AUTO_DEEPCRAWLBODY_ROUTING_MODE
+	switch v {
+	case "auto":
+		result = AUTO_DEEPCRAWLBODY_ROUTING_MODE
+	case "standard":
+		result = STANDARD_DEEPCRAWLBODY_ROUTING_MODE
+	case "premium":
+		result = PREMIUM_DEEPCRAWLBODY_ROUTING_MODE
+	default:
+		return nil, nil
+	}
+	return &result, nil
 }
 func SerializeDeepCrawlBody_routing_mode(values []DeepCrawlBody_routing_mode) []string {
-    result := make([]string, len(values))
-    for i, v := range values {
-        result[i] = v.String()
-    }
-    return result
+	result := make([]string, len(values))
+	for i, v := range values {
+		result[i] = v.String()
+	}
+	return result
 }
 func (i DeepCrawlBody_routing_mode) isMultiValue() bool {
-    return false
+	return false
 }

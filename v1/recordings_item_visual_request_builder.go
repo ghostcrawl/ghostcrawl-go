@@ -4,88 +4,114 @@
 package v1
 
 import (
-    "context"
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
-    i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
-    ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	"context"
+	ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739 "github.com/GhostCrawl/ghostcrawl-go/v2/models"
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f "github.com/microsoft/kiota-abstractions-go"
 )
 
 // RecordingsItemVisualRequestBuilder builds and executes requests for operations under \v1\recordings\{recording_-id}\visual
 type RecordingsItemVisualRequestBuilder struct {
-    i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
+	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
+
 // RecordingsItemVisualRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type RecordingsItemVisualRequestBuilderGetRequestConfiguration struct {
-    // Request headers
-    Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
-    // Request options
-    Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request headers
+	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
+	// Request options
+	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
+
 // NewRecordingsItemVisualRequestBuilderInternal instantiates a new RecordingsItemVisualRequestBuilder and sets the default values.
-func NewRecordingsItemVisualRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*RecordingsItemVisualRequestBuilder) {
-    m := &RecordingsItemVisualRequestBuilder{
-        BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/recordings/{recording_%2Did}/visual", pathParameters),
-    }
-    return m
+func NewRecordingsItemVisualRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *RecordingsItemVisualRequestBuilder {
+	m := &RecordingsItemVisualRequestBuilder{
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/v1/recordings/{recording_%2Did}/visual", pathParameters),
+	}
+	return m
 }
+
 // NewRecordingsItemVisualRequestBuilder instantiates a new RecordingsItemVisualRequestBuilder and sets the default values.
-func NewRecordingsItemVisualRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*RecordingsItemVisualRequestBuilder) {
-    urlParams := make(map[string]string)
-    urlParams["request-raw-url"] = rawUrl
-    return NewRecordingsItemVisualRequestBuilderInternal(urlParams, requestAdapter)
+func NewRecordingsItemVisualRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *RecordingsItemVisualRequestBuilder {
+	urlParams := make(map[string]string)
+	urlParams["request-raw-url"] = rawUrl
+	return NewRecordingsItemVisualRequestBuilderInternal(urlParams, requestAdapter)
 }
+
 // Frames the frames property
 // returns a *RecordingsItemVisualFramesRequestBuilder when successful
-func (m *RecordingsItemVisualRequestBuilder) Frames()(*RecordingsItemVisualFramesRequestBuilder) {
-    return NewRecordingsItemVisualFramesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *RecordingsItemVisualRequestBuilder) Frames() *RecordingsItemVisualFramesRequestBuilder {
+	return NewRecordingsItemVisualFramesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Get get the HLS-style manifest pointer for a visual recording. Returns 200 {manifest_url, frame_count, status, engine} or 404 for
-// returns a UntypedNodeable when successful
+// Deprecated: This method is obsolete. Use GetAsVisualGetResponse instead.
+// returns a RecordingsItemVisualResponseable when successful
 // returns a ProblemDetails error when the service returns a 422 status code
-func (m *RecordingsItemVisualRequestBuilder) Get(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AuthContextable, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration)(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable, error) {
-    requestInfo, err := m.ToGetRequestInformation(ctx, body, requestConfiguration);
-    if err != nil {
-        return nil, err
-    }
-    errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings {
-        "422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
-    }
-    res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.CreateUntypedNodeFromDiscriminatorValue, errorMapping)
-    if err != nil {
-        return nil, err
-    }
-    if res == nil {
-        return nil, nil
-    }
-    return res.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.UntypedNodeable), nil
+func (m *RecordingsItemVisualRequestBuilder) Get(ctx context.Context, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration) (RecordingsItemVisualResponseable, error) {
+	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(RecordingsItemVisualResponseable), nil
 }
+
+// GetAsVisualGetResponse get the HLS-style manifest pointer for a visual recording. Returns 200 {manifest_url, frame_count, status, engine} or 404 for
+// returns a RecordingsItemVisualGetResponseable when successful
+// returns a ProblemDetails error when the service returns a 422 status code
+func (m *RecordingsItemVisualRequestBuilder) GetAsVisualGetResponse(ctx context.Context, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration) (RecordingsItemVisualGetResponseable, error) {
+	requestInfo, err := m.ToGetRequestInformation(ctx, requestConfiguration)
+	if err != nil {
+		return nil, err
+	}
+	errorMapping := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.ErrorMappings{
+		"422": ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.CreateProblemDetailsFromDiscriminatorValue,
+	}
+	res, err := m.BaseRequestBuilder.RequestAdapter.Send(ctx, requestInfo, CreateRecordingsItemVisualGetResponseFromDiscriminatorValue, errorMapping)
+	if err != nil {
+		return nil, err
+	}
+	if res == nil {
+		return nil, nil
+	}
+	return res.(RecordingsItemVisualGetResponseable), nil
+}
+
 // Start the start property
 // returns a *RecordingsItemVisualStartRequestBuilder when successful
-func (m *RecordingsItemVisualRequestBuilder) Start()(*RecordingsItemVisualStartRequestBuilder) {
-    return NewRecordingsItemVisualStartRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *RecordingsItemVisualRequestBuilder) Start() *RecordingsItemVisualStartRequestBuilder {
+	return NewRecordingsItemVisualStartRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // Stop the stop property
 // returns a *RecordingsItemVisualStopRequestBuilder when successful
-func (m *RecordingsItemVisualRequestBuilder) Stop()(*RecordingsItemVisualStopRequestBuilder) {
-    return NewRecordingsItemVisualStopRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+func (m *RecordingsItemVisualRequestBuilder) Stop() *RecordingsItemVisualStopRequestBuilder {
+	return NewRecordingsItemVisualStopRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+
 // ToGetRequestInformation get the HLS-style manifest pointer for a visual recording. Returns 200 {manifest_url, frame_count, status, engine} or 404 for
 // returns a *RequestInformation when successful
-func (m *RecordingsItemVisualRequestBuilder) ToGetRequestInformation(ctx context.Context, body ib5cfef42d548d9daa383ff1f301f0dd73d527176adc637b33779039e2d129739.AuthContextable, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration)(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
-    requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
-    if requestConfiguration != nil {
-        requestInfo.Headers.AddAll(requestConfiguration.Headers)
-        requestInfo.AddRequestOptions(requestConfiguration.Options)
-    }
-    requestInfo.Headers.TryAdd("Accept", "application/json")
-    err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/json", body)
-    if err != nil {
-        return nil, err
-    }
-    return requestInfo, nil
+func (m *RecordingsItemVisualRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *RecordingsItemVisualRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
+	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
+	if requestConfiguration != nil {
+		requestInfo.Headers.AddAll(requestConfiguration.Headers)
+		requestInfo.AddRequestOptions(requestConfiguration.Options)
+	}
+	requestInfo.Headers.TryAdd("Accept", "application/json")
+	return requestInfo, nil
 }
+
 // WithUrl returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
 // returns a *RecordingsItemVisualRequestBuilder when successful
-func (m *RecordingsItemVisualRequestBuilder) WithUrl(rawUrl string)(*RecordingsItemVisualRequestBuilder) {
-    return NewRecordingsItemVisualRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter);
+func (m *RecordingsItemVisualRequestBuilder) WithUrl(rawUrl string) *RecordingsItemVisualRequestBuilder {
+	return NewRecordingsItemVisualRequestBuilder(rawUrl, m.BaseRequestBuilder.RequestAdapter)
 }
