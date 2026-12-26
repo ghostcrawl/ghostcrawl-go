@@ -2700,6 +2700,18 @@ func (c *Client) SearchJob(ctx context.Context, jobID string) (map[string]interf
 	return c.req.do(ctx, abstractions.GET, "/v1/search/jobs/"+url.PathEscape(jobID), nil)
 }
 
+// GetJob fetches an async job snapshot (status + task/1 descriptor).
+// Delegates to GET /v1/jobs/{job_id} via the shared Kiota adapter.
+func (c *Client) GetJob(ctx context.Context, jobID string) (map[string]interface{}, error) {
+	return c.req.do(ctx, abstractions.GET, "/v1/jobs/"+url.PathEscape(jobID), nil)
+}
+
+// CancelJob cancels an async job (idempotent re-cancel).
+// Delegates to POST /v1/jobs/{job_id}/cancel via the shared Kiota adapter.
+func (c *Client) CancelJob(ctx context.Context, jobID string) (map[string]interface{}, error) {
+	return c.req.do(ctx, abstractions.POST, "/v1/jobs/"+url.PathEscape(jobID)+"/cancel", nil)
+}
+
 // CrawlStatus returns the current status of a deep crawl run.
 // Delegates to GET /v1/crawl/deep/{run_id} via the shared Kiota adapter. This is
 // the lightweight status poll for a run started with Crawl(); to block until the

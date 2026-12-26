@@ -5,10 +5,14 @@ Collect web data at scale — scrape, crawl, search, and extract structured data
 
 ## Install
 
-The current release is **2.4.1**, delivered as the Go module tag `v2.4.1`:
+The current release is **2.4.4**, delivered as the Go module tag `v2.4.4`:
+
+> **Do not use `v2.4.3`.** That published module does not compile (a stale duplicate
+> file in the public tree redeclared `AgentRequest_provider_config`); it is
+> retracted in `go.mod` from v2.4.4 onward. Use `v2.4.4` or later.
 
 ```bash
-go get github.com/GhostCrawl/ghostcrawl-go/v2@latest
+go get github.com/GhostCrawl/ghostcrawl-go/v2@v2.4.4
 ```
 
 Requires Go 1.26+ (set by the Kiota HTTP dependency). The real module path is

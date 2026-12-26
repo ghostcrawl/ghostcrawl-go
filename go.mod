@@ -1,11 +1,17 @@
 module github.com/GhostCrawl/ghostcrawl-go/v2
 
-// sdk-version: 2.4.3 (Go modules version by git tag, not an in-source constant;
+// sdk-version: 2.4.4 (Go modules version by git tag, not an in-source constant;
 // this comment line is the mechanical version-stamp gate source of truth for
-// check_version_stamp.sh — keep it in sync with the v2.4.3 tag on publish).
+// check_version_stamp.sh — keep it in sync with the v2.4.4 tag on publish).
 go 1.26.0
 
 retract [v2.2.0, v2.3.3] // superseded — upgrade to the latest release
+
+// v2.4.3 does not compile: the published tree carried a stale duplicate
+// models/agent_request_provider_config.go alongside the escaped-name file,
+// redeclaring AgentRequest_provider_config. Fixed by exact-tree sync
+// (ghostcrawl/scripts/sync_go_sdk_public.sh in the monorepo); use v2.4.4+.
+retract v2.4.3 // does not compile (duplicate AgentRequest_provider_config) — use v2.4.4+
 
 // v2.2.0 was published with an incomplete module tree; use the latest release.
 
